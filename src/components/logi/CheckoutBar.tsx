@@ -1,4 +1,5 @@
 import { cn } from "cn"
+import { useState } from "react"
 import { Button } from "#/components/ui/button"
 import AddToCartButton from "./AddToCartButton"
 import { QuantityStepper } from "./QuantityStepper"
@@ -6,8 +7,6 @@ import { QuantityStepper } from "./QuantityStepper"
 interface AddCheckoutBarProps {
 	variant: "add"
 	variantId: number
-	quantity?: number
-	onQuantityChange?(quantity: number): void
 }
 
 interface SummaryCheckoutBarProps {
@@ -23,6 +22,8 @@ type CheckoutBarProps = { className?: string } & (
 )
 
 export function CheckoutBar(props: CheckoutBarProps) {
+	const [quantity, setQuantity] = useState(1)
+
 	return (
 		<div
 			className={cn(
@@ -32,14 +33,11 @@ export function CheckoutBar(props: CheckoutBarProps) {
 		>
 			{props.variant === "add" ? (
 				<>
-					<AddToCartButton
-						variantId={props.variantId}
-						quantity={props.quantity ?? 1}
-					/>
+					<AddToCartButton variantId={props.variantId} quantity={quantity} />
 					<QuantityStepper
 						max={10}
-						defaultValue={props.quantity}
-						onValueChange={props.onQuantityChange}
+						value={quantity}
+						onValueChange={(newQuantity) => setQuantity(newQuantity)}
 					/>
 				</>
 			) : (
