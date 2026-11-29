@@ -3,7 +3,7 @@ import { Button } from "../ui/button"
 
 interface QuantityStepperButtonProps {
 	icon: LucideIcon
-	onClick: () => void
+	onClick(): void
 	disabled?: boolean
 }
 
@@ -17,7 +17,7 @@ export default function QuantityStepperButton({
 			variant="ghost"
 			size="icon-sm"
 			aria-label="הפחת"
-			className={"rounded-full bg-card shadow-xs hover:bg-card"}
+			className="rounded-full bg-card shadow-xs hover:bg-card"
 			disabled={disabled}
 			onClick={onClick}
 		>

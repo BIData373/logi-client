@@ -26,7 +26,9 @@ export function QuantityStepper({
 
 	function set(next: number) {
 		const clamped = clamp(next, min, max)
-		if (value === undefined) setInner(clamped)
+		if (value === undefined) {
+			setInner(clamped)
+		}
 		onValueChange?.(clamped)
 	}
 
