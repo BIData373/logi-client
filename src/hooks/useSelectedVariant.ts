@@ -15,7 +15,6 @@ export function useSelectedVariant(variants: VariantDto[] = []) {
 	}
 
 	// make sure there is always a variant selected
-	// biome-ignore lint/correctness/useExhaustiveDependencies: navigate is stable
 	useEffect(() => {
 		if (selectedVariantId !== undefined && selectedVariantId !== variantId) {
 			setVariant(selectedVariantId)
