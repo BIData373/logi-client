@@ -1,41 +1,23 @@
-import { useNavigate } from "@tanstack/react-router"
+import { getRouteApi, useNavigate } from "@tanstack/react-router"
 import { Search } from "lucide-react"
 import { type ChangeEvent, useState } from "react"
-import { useGetAllProducts } from "#/api"
+import { useGetAllCategories, useGetAllProducts } from "#/api"
+import type { CategoryWithImageDto } from "#/api/model"
 import { useFuse } from "#/hooks/useFuse"
 import { CategoryChip } from "../logi/CategoryChip"
 import { ProductCard } from "../logi/ProductCard"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "../ui/input-group"
 
-interface MockCategory {
-	id: string
-	label: string
-	imageSrc: string
-}
+const VISIBLE_CATEGORIES_COUNT = 3
 
-// TODO Remove when adding real categories
-const MOCK_CATEGORIES: MockCategory[] = [
-	{
-		id: "cleaning",
-		imageSrc: "/boots.png",
-		label: "מוצרי ניקיון",
-	},
-	{
-		id: "personal",
-		imageSrc: "/dog.jpg",
-		label: "ציוד לפרט",
-	},
-	{
-		id: "office",
-		imageSrc: "/diskit.jpg",
-		label: "ריהוט משרדי",
-	},
-]
+const routeApi = getRouteApi("/_app/_all-products")
 
 export default function AllProductsLayout() {
 	const navigate = useNavigate()
-	const [activeCategory, setActiveCategory] = useState<string | null>(null)
+	const { category: activeCategory } = routeApi.useSearch()
 	const [query, setQuery] = useState("")
+
+	const { data: categories = [] } = useGetAllCategories()
 
 	// TODO Filter for only products in the current workspace, when workspaces exist
 	const { data: allProducts = [] } = useGetAllProducts()
@@ -63,8 +45,14 @@ export default function AllProductsLayout() {
 		setQuery(e.target.value)
 	}
 
-	function handleChangeActiveCategory(category: MockCategory) {
-		setActiveCategory(activeCategory === category.id ? null : category.id)
+	function handleChangeActiveCategory(category: CategoryWithImageDto) {
+		navigate({
+			to: "/",
+			search: {
+				category: activeCategory === category.id ? undefined : category.id,
+			},
+			replace: true,
+		})
 	}
 
 	return (
@@ -80,11 +68,11 @@ export default function AllProductsLayout() {
 				</InputGroupAddon>
 			</InputGroup>
 			<div className="flex gap-2">
-				{MOCK_CATEGORIES.map((category) => (
+				{categories.slice(0, VISIBLE_CATEGORIES_COUNT).map((category) => (
 					<CategoryChip
 						key={category.id}
-						label={category.label}
-						imageSrc={category.imageSrc}
+						label={category.name}
+						imageSrc={category.image.url}
 						onClick={() => handleChangeActiveCategory(category)}
 						active={activeCategory === category.id}
 					/>
