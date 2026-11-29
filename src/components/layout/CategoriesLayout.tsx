@@ -11,21 +11,19 @@ export default function CategoriesLayout() {
 		navigate({ to: "/", search: { category: category.id } })
 	}
 
-	if (isLoading) {
-		return null
-	}
-
 	return (
-		<div className="flex flex-wrap gap-3 h-full justify-center items-center content-center">
-			{categories.map((category) => (
-				<CategoryChip
-					size="lg"
-					key={category.id}
-					label={category.name}
-					imageSrc={category.image.url}
-					onClick={() => handleSelectCategory(category)}
-				/>
-			))}
-		</div>
+		!isLoading && (
+			<div className="flex flex-wrap gap-3 h-full justify-center items-center content-center">
+				{categories.map((category) => (
+					<CategoryChip
+						size="lg"
+						key={category.id}
+						label={category.name}
+						imageSrc={category.image.url}
+						onClick={() => handleSelectCategory(category)}
+					/>
+				))}
+			</div>
+		)
 	)
 }
