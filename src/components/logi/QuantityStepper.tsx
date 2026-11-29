@@ -1,8 +1,8 @@
 import { cn } from "cn"
+import { clamp } from "lodash"
 import { Minus, Plus } from "lucide-react"
 import { useState } from "react"
 import QuantityStepperButton from "./QuantityStepperButton"
-import { clamp } from "lodash"
 
 interface QuantityStepperProps {
 	value?: number
