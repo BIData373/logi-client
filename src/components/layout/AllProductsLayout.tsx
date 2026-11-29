@@ -1,4 +1,4 @@
-import { getRouteApi, useNavigate } from "@tanstack/react-router"
+import { useNavigate, useSearch } from "@tanstack/react-router"
 import { Search } from "lucide-react"
 import { type ChangeEvent, useState } from "react"
 import { useGetAllCategories, useGetAllProducts } from "#/api"
@@ -10,11 +10,11 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from "../ui/input-group"
 
 const VISIBLE_CATEGORIES_COUNT = 3
 
-const routeApi = getRouteApi("/_app/_all-products")
-
 export default function AllProductsLayout() {
 	const navigate = useNavigate()
-	const { category: activeCategory } = routeApi.useSearch()
+	const { category: activeCategory } = useSearch({
+		from: "/_app/_all-products",
+	})
 	const [query, setQuery] = useState("")
 
 	const { data: categories = [] } = useGetAllCategories()
