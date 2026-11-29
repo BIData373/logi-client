@@ -23,7 +23,7 @@ export default function AllProductsLayout() {
 	const { data: allProducts = [] } = useGetAllProducts()
 	const filteredProducts = useFuse(allProducts, query, {
 		keys: ["name"],
-		threshold: 0.3,
+		threshold: 0.35,
 	})
 
 	function handleMoveToProductPage(productId: number) {
