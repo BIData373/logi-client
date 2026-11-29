@@ -30,7 +30,7 @@ export function ProductCard({ product, ...props }: ProductCardProps) {
 				)}
 			</div>
 			<div className="flex flex-1 flex-col items-start gap-2 px-1.5 pt-2.5 pb-2">
-				{<Badge className="bg-green-100 text-green-800">placeholder</Badge>}
+				<Badge className="bg-green-100 text-green-800">placeholder</Badge>
 				<h3 className="line-clamp-2 text-[15px] leading-[22px] font-medium">
 					{product.name}
 				</h3>

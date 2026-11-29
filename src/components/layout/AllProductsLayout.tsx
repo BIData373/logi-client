@@ -1,6 +1,6 @@
 import { useNavigate } from "@tanstack/react-router"
 import { Search } from "lucide-react"
-import { useState } from "react"
+import { type ChangeEvent, useState } from "react"
 import { useGetAllProducts } from "#/api"
 import { useFuse } from "#/hooks/useFuse"
 import { CategoryChip } from "../logi/CategoryChip"
@@ -13,6 +13,7 @@ interface MockCategory {
 	imageSrc: string
 }
 
+// TODO Remove when adding real categories
 const MOCK_CATEGORIES: MockCategory[] = [
 	{
 		id: "cleaning",
@@ -36,6 +37,7 @@ export default function AllProductsLayout() {
 	const [activeCategory, setActiveCategory] = useState<string | null>(null)
 	const [query, setQuery] = useState("")
 
+	// TODO Filter for only products in the current workspace, when workspaces exist
 	const { data: allProducts = [] } = useGetAllProducts()
 	const filteredProducts = useFuse(allProducts, query, {
 		keys: ["name"],
@@ -57,13 +59,21 @@ export default function AllProductsLayout() {
 		})
 	}
 
+	function handleOnSearchChange(e: ChangeEvent<HTMLInputElement>) {
+		setQuery(e.target.value)
+	}
+
+	function handleChangeActiveCategory(category: MockCategory) {
+		setActiveCategory(activeCategory === category.id ? null : category.id)
+	}
+
 	return (
 		<div className="flex flex-col gap-4 p-4">
 			<InputGroup className="bg-card">
 				<InputGroupInput
 					placeholder="חפש מוצר..."
 					value={query}
-					onChange={(e) => setQuery(e.target.value)}
+					onChange={handleOnSearchChange}
 				/>
 				<InputGroupAddon>
 					<Search />
@@ -75,11 +85,7 @@ export default function AllProductsLayout() {
 						key={category.id}
 						label={category.label}
 						imageSrc={category.imageSrc}
-						onClick={() => {
-							setActiveCategory(
-								activeCategory === category.id ? null : category.id,
-							)
-						}}
+						onClick={() => handleChangeActiveCategory(category)}
 						active={activeCategory === category.id}
 					/>
 				))}
