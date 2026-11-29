@@ -33,11 +33,15 @@ function AppLayout() {
 		})
 	}
 
+	function handleOpenDrawer() {
+		setDrawerOpen(true)
+	}
+
 	return (
 		<div className="flex h-screen flex-col" dir="rtl">
 			<Header
 				title={title}
-				onMenu={() => setDrawerOpen(true)}
+				onMenu={handleOpenDrawer}
 				actions={
 					<>
 						<IconButton icon={ShoppingBag} onClick={handleOpenCart} />
