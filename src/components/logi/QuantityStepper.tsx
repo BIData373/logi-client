@@ -2,6 +2,7 @@ import { cn } from "cn"
 import { Minus, Plus } from "lucide-react"
 import { useState } from "react"
 import QuantityStepperButton from "./QuantityStepperButton"
+import { clamp } from "lodash"
 
 interface QuantityStepperProps {
 	value?: number
@@ -24,7 +25,7 @@ export function QuantityStepper({
 	const current = value ?? inner
 
 	function set(next: number) {
-		const clamped = Math.max(min, Math.min(max, next))
+		const clamped = clamp(next, min, max)
 		if (value === undefined) setInner(clamped)
 		onValueChange?.(clamped)
 	}
