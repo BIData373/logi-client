@@ -2,7 +2,7 @@ import { getRouteApi } from "@tanstack/react-router"
 import { Heart, Share } from "lucide-react"
 import { useGetProductById } from "#/api"
 import { useSelectedVariant } from "#/hooks/useSelectedVariant"
-import { CheckoutBar } from "../logi/CheckoutBar"
+import { AddToCartBar } from "../logi/AddToCartBar"
 import { Header } from "../logi/Header"
 import IconButton from "../logi/IconButton"
 import ProductImagesCarousel from "../product/ProductImagesCarousel"
@@ -16,11 +16,11 @@ export default function ProductLayout() {
 	const navigate = routeApi.useNavigate()
 	const { productId } = routeApi.useParams()
 	const { data: product } = useGetProductById({ id: productId })
-	const { selectedVariant, selectVariant } = useSelectedVariant(
-		product?.variants,
-	)
+	const { selectedVariant, setVariant } = useSelectedVariant(product?.variants)
 
-	if (!product) return null
+	if (!product) {
+		return null
+	}
 
 	return (
 		<div className="flex flex-col h-screen" dir="rtl">
@@ -48,7 +48,7 @@ export default function ProductLayout() {
 					<VariantSelector
 						variants={product.variants}
 						selectedId={selectedVariant?.id}
-						onSelect={selectVariant}
+						onSelect={setVariant}
 					/>
 					<Card className="p-3" flat>
 						<h3 className="font-semibold text-[16px]">פרטים על המוצר</h3>
@@ -58,7 +58,7 @@ export default function ProductLayout() {
 					</Card>
 				</div>
 			</main>
-			<CheckoutBar variant="add" variantId={selectedVariant.id} />
+			<AddToCartBar variantId={selectedVariant.id} />
 		</div>
 	)
 }

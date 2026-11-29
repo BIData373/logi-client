@@ -10,7 +10,7 @@ export function useSelectedVariant(variants: VariantDto[] = []) {
 		variants.find((variant) => variant.id === variantId) ?? variants[0]
 	const selectedVariantId = selectedVariant?.id
 
-	function selectVariant(id: number) {
+	function setVariant(id: number) {
 		navigate({ search: { variant: id }, replace: true })
 	}
 
@@ -18,9 +18,9 @@ export function useSelectedVariant(variants: VariantDto[] = []) {
 	// biome-ignore lint/correctness/useExhaustiveDependencies: navigate is stable
 	useEffect(() => {
 		if (selectedVariantId !== undefined && selectedVariantId !== variantId) {
-			selectVariant(selectedVariantId)
+			setVariant(selectedVariantId)
 		}
 	}, [selectedVariantId, variantId])
 
-	return { selectedVariant, selectVariant }
+	return { selectedVariant, setVariant }
 }
