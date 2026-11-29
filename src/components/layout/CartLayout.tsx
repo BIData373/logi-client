@@ -2,9 +2,9 @@ import { useNavigate } from "@tanstack/react-router"
 import { ShoppingBasket, ThumbsUp, User } from "lucide-react"
 import { useGetUserCart } from "#/api"
 import { CartItem } from "../logi/CartItem"
-import { CheckoutBar } from "../logi/CheckoutBar"
 import { Header } from "../logi/Header"
 import { InfoRow } from "../logi/InfoRow"
+import { OrderSummaryBar } from "../logi/OrderSummaryBar"
 import { Card } from "../ui/card"
 import { Separator } from "../ui/separator"
 
@@ -49,8 +49,7 @@ export default function CartLayout() {
 							))}
 					</div>
 				</div>
-				<CheckoutBar
-					variant="summary"
+				<OrderSummaryBar
 					count={10}
 					onAction={() => {
 						handleGoToSummaryPage(1)
