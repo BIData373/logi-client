@@ -6,17 +6,29 @@ const OrderCompletedParamsSchema = z.object({
 	orderId: z.coerce.number().int().positive(),
 })
 
+type OrderCompletedParams = z.infer<typeof OrderCompletedParamsSchema>
+
+function withSchema<T>(schema: z.ZodType<T, unknown>) {
+	return (raw: Record<string, string>): T => {
+		const result = schema.safeParse(raw)
+
+		if (!result.success) {
+			throw notFound()
+		}
+
+		return result.data
+	}
+}
+
 export const Route = createFileRoute("/order-completed/$orderId")({
 	component: OrderCompletedLayout,
 	head: () => ({
 		meta: [{ title: "סיכום הזמנה | לוגי" }],
 	}),
 	params: {
-		parse: (raw) => {
-			const result = OrderCompletedParamsSchema.safeParse(raw)
-			if (!result.success) throw notFound()
-			return result.data
-		},
-		stringify: ({ orderId }) => ({ orderId: String(orderId) }),
+		parse: withSchema(OrderCompletedParamsSchema),
+		stringify: ({ orderId }: OrderCompletedParams) => ({
+			orderId: String(orderId),
+		}),
 	},
 })
