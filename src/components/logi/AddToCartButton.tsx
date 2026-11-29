@@ -1,5 +1,5 @@
 import { Check, ShoppingCartPlusIcon } from "lucide-react"
-import useAddToCart from "#/hooks/useAddToCart"
+import useCart from "#/hooks/useCart"
 import { Button } from "../ui/button"
 import { Spinner } from "../ui/spinner"
 
@@ -12,13 +12,17 @@ export default function AddToCartButton({
 	variantId,
 	quantity,
 }: AddToCartButtonProps) {
-	const { addToCart, isAdding } = useAddToCart()
+	const { addToCart, isAdding } = useCart()
+
+	function handleAddToCart() {
+		addToCart(variantId, quantity)
+	}
 
 	return (
 		<Button
 			size="lg"
 			className="flex-1 transition-all"
-			onClick={() => addToCart(variantId, quantity)}
+			onClick={handleAddToCart}
 			disabled={isAdding}
 			cooldownMs={3000}
 			cooldownContent={

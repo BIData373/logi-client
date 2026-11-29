@@ -1,16 +1,10 @@
-import { useQueryClient } from "@tanstack/react-query"
-import { useNavigate } from "@tanstack/react-router"
 import { cn } from "cn"
 import { Repeat, Trash2 } from "lucide-react"
-import {
-	getGetUserCartQueryKey,
-	useDeleteCartItem,
-	useUpdateCartItem,
-} from "#/api"
 import type { CartItemDto } from "#/api/model"
 import { Button } from "#/components/ui/button"
 import { Card } from "#/components/ui/card"
 import { Separator } from "#/components/ui/separator"
+import useCart from "#/hooks/useCart"
 import { OrderLineItem } from "./OrderLineItem"
 import { QuantityStepper } from "./QuantityStepper"
 
@@ -22,57 +16,18 @@ interface CartItemProps {
 }
 
 export function CartItem({ cartItem, className }: CartItemProps) {
-	const navigate = useNavigate()
-	const queryClient = useQueryClient()
-	const { mutate: mutateUpdate } = useUpdateCartItem({
-		mutation: {
-			onSuccess: () => {
-				queryClient.invalidateQueries({
-					queryKey: getGetUserCartQueryKey({ id: cartItem.createdBy }),
-				})
-			},
-		},
-	})
-
-	const { mutate: mutateDelete } = useDeleteCartItem({
-		mutation: {
-			onSuccess: () => {
-				queryClient.invalidateQueries({
-					queryKey: getGetUserCartQueryKey({ id: cartItem.createdBy }),
-				})
-			},
-		},
-	})
-
-	function handleQuantityChange(quantity: number) {
-		mutateUpdate({
-			pathParams: {
-				id: cartItem.id,
-			},
-			data: {
-				quantity,
-			},
-		})
-	}
+	const { changeCartItemQuantity, deleteCartItem } = useCart()
 
 	function handleDelete() {
-		mutateDelete({
-			pathParams: {
-				id: cartItem.id,
-			},
-		})
+		deleteCartItem(cartItem.id)
 	}
 
 	function handleChangeVariant() {
-		navigate({
-			to: "/products/$productId",
-			params: {
-				productId: cartItem.variant.product.id,
-			},
-			search: {
-				variant: cartItem.variant.id,
-			},
-		})
+		// TODO
+	}
+
+	function handleChangeQuantity(quantity: number) {
+		changeCartItemQuantity(cartItem.id, quantity)
 	}
 
 	return (
@@ -92,7 +47,7 @@ export function CartItem({ cartItem, className }: CartItemProps) {
 				</div>
 				<QuantityStepper
 					value={cartItem.quantity}
-					onValueChange={handleQuantityChange}
+					onValueChange={handleChangeQuantity}
 				/>
 			</div>
 		</Card>
