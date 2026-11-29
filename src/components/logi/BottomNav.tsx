@@ -18,7 +18,7 @@ export function BottomNav({ className }: BottomNavProps) {
 			)}
 		>
 			{PAGES.map((page) => {
-				const on = page.href === location.href
+				const on = page.href === location.pathname
 
 				return (
 					<button

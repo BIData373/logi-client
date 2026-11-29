@@ -33,7 +33,7 @@ export default function NavDrawer({ open, onOpenChange }: NavDrawerProps) {
 				<Separator />
 				<nav className="flex flex-col gap-1 p-2" dir="rtl">
 					{PAGES.map((page) => {
-						const active = location.href === page.href
+						const active = location.pathname === page.href
 						return (
 							<button
 								key={page.href}

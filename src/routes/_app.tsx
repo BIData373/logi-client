@@ -12,7 +12,7 @@ export const Route = createFileRoute("/_app")({
 function AppLayout() {
 	const location = useLocation()
 	const title =
-		PAGES.find((page) => page.href === location.href)?.label ?? "לוגי"
+		PAGES.find((page) => page.href === location.pathname)?.label ?? "לוגי"
 
 	const [drawerOpen, setDrawerOpen] = useState(false)
 
