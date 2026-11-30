@@ -1,6 +1,7 @@
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
+import { useEffect, useState } from "react"
 
 const buttonVariants = cva(
   "group/button inline-flex shrink-0 items-center justify-center gap-2 border border-transparent font-semibold whitespace-nowrap transition-colors outline-none select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-[18px]",
@@ -36,18 +37,46 @@ const buttonVariants = cva(
   }
 )
 
+interface CooldownProps {
+  cooldownMs?: number
+  cooldownContent?: React.ReactNode
+}
+
 function Button({
   className,
   variant = "default",
   size = "default",
+  cooldownMs,
+  cooldownContent,
+  onClick,
+  disabled,
+  children,
   ...props
-}: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {
+}: ButtonPrimitive.Props & VariantProps<typeof buttonVariants> & CooldownProps) {
+  const [isInCooldown, setIsInCooldown] = useState(false)
+
+  useEffect(() => {
+    if (!isInCooldown || !cooldownMs) return
+
+    const timeout = setTimeout(() => setIsInCooldown(false), cooldownMs)
+    return () => clearTimeout(timeout)
+  }, [isInCooldown, cooldownMs])
+
+  const handleClick: ButtonPrimitive.Props["onClick"] = (e) => {
+    onClick?.(e)
+    if (cooldownMs) setIsInCooldown(true)
+  }
+
   return (
     <ButtonPrimitive
       data-slot="button"
       className={cn(buttonVariants({ variant, size }), className)}
       {...props}
-    />
+      onClick={handleClick}
+      disabled={disabled || isInCooldown}
+    >
+      {isInCooldown && cooldownContent ? cooldownContent : children}
+    </ButtonPrimitive>
   )
 }
 
