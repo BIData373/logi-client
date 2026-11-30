@@ -20,6 +20,8 @@ export default function AllProductsLayout() {
 	const { data: categories = [] } = useGetAllCategories()
 
 	// TODO Filter for only products in the current workspace, when workspaces exist
+	//
+	// TODO Also filter products by current selected category when backend includes category in productDto
 	const { data: allProducts = [] } = useGetAllProducts()
 	const filteredProducts = useFuse(allProducts, query, {
 		keys: ["name"],
