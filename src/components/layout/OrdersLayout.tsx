@@ -9,7 +9,23 @@ export default function OrdersLayout() {
 	const [activeTab, setActiveTab] = useState<TabKey>("pending")
 
 	const { data: orders = [] } = useGetUserOrders({ id: 1 })
-	const orderItems = orders.flatMap((order) => order.orderItems)
+	const orderItems = orders
+		.flatMap((order) => order.orderItems)
+		.filter((orderItem) => {
+			switch (activeTab) {
+				case "done":
+					return orderItem.status === "הושלם"
+				case "pending":
+					return orderItem.status.startsWith("ממתין ל")
+				case "rejected":
+					return orderItem.status === "נדחה"
+				default: {
+					// this makes the build fail if i ever add a new variant to TabKey
+					const exhaustiveCheck: never = activeTab
+					return exhaustiveCheck
+				}
+			}
+		})
 
 	return (
 		<div className="flex flex-col gap-4 p-4">
