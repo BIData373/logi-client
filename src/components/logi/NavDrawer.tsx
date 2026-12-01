@@ -1,4 +1,4 @@
-import { useLocation, useNavigate } from "@tanstack/react-router"
+import { Link } from "@tanstack/react-router"
 import { cn } from "cn"
 import { Check } from "lucide-react"
 import { PAGES } from "#/consts/pages"
@@ -11,9 +11,6 @@ interface NavDrawerProps {
 }
 
 export default function NavDrawer({ open, onOpenChange }: NavDrawerProps) {
-	const navigate = useNavigate()
-	const location = useLocation()
-
 	return (
 		<Drawer swipeDirection="right" open={open} onOpenChange={onOpenChange}>
 			<DrawerContent className="shadow-raised">
@@ -32,40 +29,33 @@ export default function NavDrawer({ open, onOpenChange }: NavDrawerProps) {
 				</DrawerHeader>
 				<Separator />
 				<nav className="flex flex-col gap-1 p-2" dir="rtl">
-					{PAGES.map((page) => {
-						const active = location.pathname === page.href
-						return (
-							<button
-								key={page.href}
-								type="button"
-								aria-current={active ? "page" : undefined}
-								onClick={() => {
-									onOpenChange(false)
-									navigate({ to: page.href })
-								}}
-								className={cn(
-									"flex h-12 items-center gap-3 rounded-md px-3 text-start text-[15px] font-medium outline-none transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring",
-									active
-										? "bg-accent text-foreground"
-										: "text-muted-foreground",
-								)}
-							>
-								<page.icon
-									className={cn(
-										"size-[22px] shrink-0",
-										active && "text-primary-strong",
-									)}
-								/>
-								<span className="flex-1">{page.label}</span>
-								{active && (
-									<Check
-										className="size-5 text-primary-strong"
-										strokeWidth={2}
+					{PAGES.map((page) => (
+						<Link
+							key={page.href}
+							to={page.href}
+							activeOptions={{ exact: true }}
+							onClick={() => onOpenChange(false)}
+							className="flex h-12 items-center gap-3 rounded-md px-3 text-start text-[15px] font-medium text-muted-foreground outline-none transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring data-[status=active]:bg-accent data-[status=active]:text-foreground"
+						>
+							{({ isActive: active }) => (
+								<>
+									<page.icon
+										className={cn(
+											"size-[22px] shrink-0",
+											active && "text-primary-strong",
+										)}
 									/>
-								)}
-							</button>
-						)
-					})}
+									<span className="flex-1">{page.label}</span>
+									{active && (
+										<Check
+											className="size-5 text-primary-strong"
+											strokeWidth={2}
+										/>
+									)}
+								</>
+							)}
+						</Link>
+					))}
 				</nav>
 			</DrawerContent>
 		</Drawer>

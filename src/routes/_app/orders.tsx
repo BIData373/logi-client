@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router"
-import { pageTitle } from "#/consts/pages"
+import { pageLabel, pageTitle } from "#/consts/pages"
 
 export const Route = createFileRoute("/_app/orders")({
 	component: OrdersLayout,
+	staticData: { title: pageLabel("/orders") },
 	head: () => ({ meta: [{ title: pageTitle("/orders") }] }),
 })
 

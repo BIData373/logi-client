@@ -3,7 +3,7 @@ import { Grid2x2, House, type LucideIcon, Truck, User } from "lucide-react"
 interface Page {
 	icon: LucideIcon
 	label: string
-	href: string
+	href: "/" | "/categories" | "/orders" | "/profile"
 }
 
 export const PAGES: Page[] = [
@@ -29,10 +29,11 @@ export const PAGES: Page[] = [
 	},
 ]
 
-const APP_NAME = "לוגי"
+export function pageLabel(href: string) {
+	return PAGES.find((page) => page.href === href)?.label
+}
 
-/** Document title for a page, derived from PAGES so labels stay in one place. */
-export function pageTitle(href: string): string {
-	const label = PAGES.find((page) => page.href === href)?.label
-	return label ? `${label} | ${APP_NAME}` : APP_NAME
+export function pageTitle(href: string) {
+	const label = pageLabel(href)
+	return label ? `${label} | לוגי` : "לוגי"
 }
