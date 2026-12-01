@@ -37,16 +37,16 @@ export default function NavDrawer({ open, onOpenChange }: NavDrawerProps) {
 							onClick={() => onOpenChange(false)}
 							className="flex h-12 items-center gap-3 rounded-md px-3 text-start text-[15px] font-medium text-muted-foreground outline-none transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring data-[status=active]:bg-accent data-[status=active]:text-foreground"
 						>
-							{({ isActive: active }) => (
+							{({ isActive }) => (
 								<>
 									<page.icon
 										className={cn(
 											"size-[22px] shrink-0",
-											active && "text-primary-strong",
+											isActive && "text-primary-strong",
 										)}
 									/>
 									<span className="flex-1">{page.label}</span>
-									{active && (
+									{isActive && (
 										<Check
 											className="size-5 text-primary-strong"
 											strokeWidth={2}
