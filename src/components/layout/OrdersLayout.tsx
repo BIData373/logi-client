@@ -1,31 +1,35 @@
 import { useState } from "react"
 import { useGetUserOrders } from "#/api"
+import type { OrderItemDto } from "#/api/model"
 import { OrderCard } from "../logi/OrderCard"
 import { Tabs, TabsList, TabsTrigger } from "../ui/tabs"
 
-type TabKey = "done" | "pending" | "rejected"
+interface TabConfig {
+	key: string
+	label: string
+	filter(item: OrderItemDto): boolean
+}
+
+const tabs = [
+	{ key: "done", label: "הסתיים", filter: (item) => item.status === "הושלם" },
+	{
+		key: "pending",
+		label: "בהזמנה",
+		filter: (item) => item.status.startsWith("ממתין ל"),
+	},
+	{ key: "rejected", label: "נדחה", filter: (item) => item.status === "נדחה" },
+] as const satisfies TabConfig[]
+
+type TabKey = (typeof tabs)[number]["key"]
 
 export default function OrdersLayout() {
 	const [activeTab, setActiveTab] = useState<TabKey>("pending")
 
 	const { data: orders = [] } = useGetUserOrders({ id: 1 })
+	const activeFilter = tabs.find((tab) => tab.key === activeTab)?.filter
 	const orderItems = orders
 		.flatMap((order) => order.orderItems)
-		.filter((orderItem) => {
-			switch (activeTab) {
-				case "done":
-					return orderItem.status === "הושלם"
-				case "pending":
-					return orderItem.status.startsWith("ממתין ל")
-				case "rejected":
-					return orderItem.status === "נדחה"
-				default: {
-					// this makes the build fail if i ever add a new variant to TabKey
-					const exhaustiveCheck: never = activeTab
-					return exhaustiveCheck
-				}
-			}
-		})
+		.filter((item) => activeFilter?.(item) ?? true)
 
 	return (
 		<div className="flex flex-col gap-4 p-4">
@@ -34,9 +38,11 @@ export default function OrdersLayout() {
 				onValueChange={(value) => setActiveTab(value as TabKey)}
 			>
 				<TabsList>
-					<TabsTrigger value="done">הסתיים</TabsTrigger>
-					<TabsTrigger value="pending">בהזמנה</TabsTrigger>
-					<TabsTrigger value="rejected">נדחה</TabsTrigger>
+					{tabs.map((tab) => (
+						<TabsTrigger key={tab.key} value={tab.key}>
+							{tab.label}
+						</TabsTrigger>
+					))}
 				</TabsList>
 			</Tabs>
 			<div className="flex flex-col gap-2">

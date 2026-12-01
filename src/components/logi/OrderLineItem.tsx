@@ -7,9 +7,13 @@ export interface OrderLineItemProps {
 	className?: string
 }
 
-export function OrderLineItem({ item, className }: OrderLineItemProps) {
-	const variant = item.variant
-	const product = variant.product
+export function OrderLineItem({
+	item: {
+		variant,
+		variant: { product },
+	},
+	className,
+}: OrderLineItemProps) {
 	const thumbImage = product.images[0]
 
 	return (
