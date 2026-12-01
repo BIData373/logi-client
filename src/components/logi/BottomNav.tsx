@@ -1,14 +1,24 @@
-import { useLocation, useNavigate } from "@tanstack/react-router"
+import { Link, useRouter } from "@tanstack/react-router"
 import { cn } from "cn"
-import { PAGES } from "#/consts/pages"
+import type { FileRoutesByFullPath } from "#/routeTree.gen"
+
+const NAV_ROUTES = [
+	"/",
+	"/categories",
+	"/orders",
+	"/profile",
+] as const satisfies (keyof FileRoutesByFullPath)[]
 
 interface BottomNavProps {
 	className?: string
 }
 
 export function BottomNav({ className }: BottomNavProps) {
-	const location = useLocation()
-	const navigate = useNavigate()
+	const { routesByPath } = useRouter()
+	const routesWithMeta = NAV_ROUTES.map((to) => ({
+		to,
+		...routesByPath[to].options.staticData,
+	}))
 
 	return (
 		<nav
@@ -17,35 +27,36 @@ export function BottomNav({ className }: BottomNavProps) {
 				className,
 			)}
 		>
-			{PAGES.map((page) => {
-				const on = page.href === location.href
-
-				return (
-					<button
-						key={page.href}
-						type="button"
-						aria-current={on ? "page" : undefined}
-						onClick={() => navigate({ to: page.href })}
-						className={cn(
-							"flex flex-col flex-1 items-center gap-1 rounded-md py-1 text-xs leading-4 font-medium outline-none transition-all focus-visible:ring-2 focus-visible:ring-ring",
-							on ? "font-semibold text-foreground" : "text-muted-foreground",
-						)}
-					>
-						<span
-							className={cn(
-								"flex h-[30px] w-14 items-center justify-center rounded-full transition-colors",
-								on && "bg-primary-soft",
-							)}
-						>
-							<page.icon
-								className={cn("size-[22px]", on && "text-primary-strong")}
-								strokeWidth={on ? 2 : 1.75}
-							/>
-						</span>
-						<span>{page.label}</span>
-					</button>
-				)
-			})}
+			{routesWithMeta.map(({ to, icon: Icon, label }) => (
+				<Link
+					key={to}
+					to={to}
+					activeOptions={{ exact: true }}
+					className="flex flex-1 flex-col items-center gap-1 rounded-md py-1 text-xs leading-4 font-medium text-muted-foreground outline-none transition-all focus-visible:ring-2 focus-visible:ring-ring data-[status=active]:font-semibold data-[status=active]:text-foreground"
+				>
+					{({ isActive }) => (
+						<>
+							<span
+								className={cn(
+									"flex h-[30px] w-14 items-center justify-center rounded-full transition-colors",
+									isActive && "bg-primary-soft",
+								)}
+							>
+								{Icon && (
+									<Icon
+										className={cn(
+											"size-[22px]",
+											isActive && "text-primary-strong",
+										)}
+										strokeWidth={isActive ? 2 : 1.75}
+									/>
+								)}
+							</span>
+							<span>{label}</span>
+						</>
+					)}
+				</Link>
+			))}
 		</nav>
 	)
 }

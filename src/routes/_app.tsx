@@ -1,18 +1,24 @@
-import { createFileRoute, Outlet, useLocation } from "@tanstack/react-router"
+import {
+	createFileRoute,
+	isMatch,
+	Outlet,
+	useMatches,
+} from "@tanstack/react-router"
 import { useState } from "react"
 import { BottomNav } from "#/components/logi/BottomNav"
 import { Header } from "#/components/logi/Header"
 import NavDrawer from "#/components/logi/NavDrawer"
-import { PAGES } from "#/consts/pages"
 
 export const Route = createFileRoute("/_app")({
 	component: AppLayout,
 })
 
 function AppLayout() {
-	const location = useLocation()
-	const title =
-		PAGES.find((page) => page.href === location.href)?.label ?? "לוגי"
+	const title = useMatches({
+		select: (matches) =>
+			matches.filter((match) => isMatch(match, "staticData.label")).at(-1)
+				?.staticData.label ?? "לוגי",
+	})
 
 	const [drawerOpen, setDrawerOpen] = useState(false)
 

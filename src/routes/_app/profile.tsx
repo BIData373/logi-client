@@ -1,11 +1,17 @@
+import { pageTitle } from "#/utils/page-title"
 import { createFileRoute } from "@tanstack/react-router"
-import { pageTitle } from "#/consts/pages"
+import { User } from "lucide-react"
+
+const staticData = { label: "האיזור האישי", icon: User }
 
 export const Route = createFileRoute("/_app/profile")({
-	component: ProfileLayout,
-	head: () => ({ meta: [{ title: pageTitle("/profile") }] }),
+  staticData,
+  component: ProfileLayout,
+  head: () => ({
+    meta: [{ title: pageTitle(staticData.label) }],
+  }),
 })
 
 function ProfileLayout() {
-	return <div></div>
+  return <div></div>
 }
