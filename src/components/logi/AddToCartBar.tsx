@@ -14,11 +14,7 @@ export function AddToCartBar({ variantId, className }: AddToCartBarProps) {
 	return (
 		<CheckoutBar className={className}>
 			<AddToCartButton variantId={variantId} quantity={quantity} />
-			<QuantityStepper
-				max={10}
-				value={quantity}
-				onValueChange={(newQuantity) => setQuantity(newQuantity)}
-			/>
+			<QuantityStepper max={10} value={quantity} onValueChange={setQuantity} />
 		</CheckoutBar>
 	)
 }
