@@ -19,7 +19,7 @@ export default function AddToCartButton({
 	function handleAddToCart() {
 		try {
 			addToCart(variantId, quantity)
-		} catch (e) {
+		} catch (_e) {
 			setIsError(true)
 		}
 	}
