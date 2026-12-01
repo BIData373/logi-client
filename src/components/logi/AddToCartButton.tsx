@@ -1,7 +1,8 @@
-import { Check, ShoppingCartPlusIcon } from "lucide-react"
+import { Check, ShoppingCartPlusIcon, X } from "lucide-react"
 import useCart from "#/hooks/useCart"
 import { Button } from "../ui/button"
 import { Spinner } from "../ui/spinner"
+import { useState } from "react"
 
 interface AddToCartButtonProps {
 	variantId: number
@@ -13,9 +14,18 @@ export default function AddToCartButton({
 	quantity,
 }: AddToCartButtonProps) {
 	const { addToCart, isAdding } = useCart()
+	const [isError, setIsError] = useState(false)
 
 	function handleAddToCart() {
-		addToCart(variantId, quantity)
+		try {
+			addToCart(variantId, quantity)
+		} catch (e) {
+			setIsError(true)
+		}
+	}
+
+	function handleResetErrorState() {
+		setIsError(false)
 	}
 
 	return (
@@ -25,11 +35,19 @@ export default function AddToCartButton({
 			onClick={handleAddToCart}
 			disabled={isAdding}
 			cooldownMs={3000}
+			onCooldownEnd={handleResetErrorState}
 			cooldownContent={
-				<>
-					<Check />
-					נוסף לסל בהצלחה!
-				</>
+				isError ? (
+					<>
+						<X />
+						זה לא עבד
+					</>
+				) : (
+					<>
+						<Check />
+						נוסף לסל בהצלחה!
+					</>
+				)
 			}
 		>
 			{isAdding ? <Spinner /> : <ShoppingCartPlusIcon />}

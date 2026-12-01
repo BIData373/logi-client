@@ -44,6 +44,7 @@ const buttonVariants = cva(
 )
 
 interface CooldownProps {
+<<<<<<< HEAD
 	cooldownMs?: number
 	cooldownContent?: React.ReactNode
 }
@@ -62,12 +63,35 @@ function Button({
 	VariantProps<typeof buttonVariants> &
 	CooldownProps) {
 	const [isInCooldown, setIsInCooldown] = useState(false)
+=======
+  cooldownMs?: number
+  cooldownContent?: React.ReactNode
+  onCooldownStart?(): void
+  onCooldownEnd?(): void
+}
+
+function Button({
+  className,
+  variant = "default",
+  size = "default",
+  cooldownMs,
+  cooldownContent,
+  onCooldownStart,
+  onCooldownEnd,
+  onClick,
+  disabled,
+  children,
+  ...props
+}: ButtonPrimitive.Props & VariantProps<typeof buttonVariants> & CooldownProps) {
+  const [isInCooldown, setIsInCooldown] = useState(false)
+>>>>>>> 30e9797 (basic error handling in add to cart button)
 
 	useEffect(() => {
 		if (!(isInCooldown && cooldownMs)) {
 			return
 		}
 
+<<<<<<< HEAD
 		const timeout = setTimeout(() => setIsInCooldown(false), cooldownMs)
 		return () => clearTimeout(timeout)
 	}, [isInCooldown, cooldownMs])
@@ -78,6 +102,23 @@ function Button({
 			setIsInCooldown(true)
 		}
 	}
+=======
+    const timeout = setTimeout(() => {
+      setIsInCooldown(false)
+      onCooldownEnd?.()
+    }, cooldownMs)
+
+    return () => clearTimeout(timeout)
+  }, [isInCooldown, cooldownMs])
+
+  const handleClick: ButtonPrimitive.Props["onClick"] = (e) => {
+    onClick?.(e)
+    if (cooldownMs) {
+      setIsInCooldown(true)
+      onCooldownStart?.()
+    }
+  }
+>>>>>>> 30e9797 (basic error handling in add to cart button)
 
 	return (
 		<ButtonPrimitive
