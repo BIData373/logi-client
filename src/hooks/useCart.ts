@@ -19,17 +19,17 @@ export default function useCart() {
 		},
 	}
 
-	const { mutate: mutateCreate, isPending: isAdding } =
+	const { mutateAsync: createCartItem, isPending: isAdding } =
 		useCreateCartItem(cartMutationOptions)
 
-	const { mutate: mutateUpdate, isPending: isUpdating } =
+	const { mutateAsync: updateCartItem, isPending: isUpdating } =
 		useUpdateCartItem(cartMutationOptions)
 
-	const { mutate: mutateDelete, isPending: isDeleting } =
+	const { mutateAsync: removeCartItem, isPending: isDeleting } =
 		useDeleteCartItem(cartMutationOptions)
 
 	function addToCart(variantId: number, quantity: number) {
-		mutateCreate({
+		return createCartItem({
 			pathParams: {
 				variantId,
 			},
@@ -40,7 +40,7 @@ export default function useCart() {
 	}
 
 	function deleteCartItem(id: number) {
-		mutateDelete({
+		return removeCartItem({
 			pathParams: {
 				id,
 			},
@@ -48,7 +48,7 @@ export default function useCart() {
 	}
 
 	function changeCartItemVariant(cartItemId: number, _variantId: number) {
-		mutateUpdate({
+		return updateCartItem({
 			pathParams: {
 				id: cartItemId,
 			},
@@ -59,7 +59,7 @@ export default function useCart() {
 	}
 
 	function changeCartItemQuantity(cartItemId: number, quantity: number) {
-		mutateUpdate({
+		return updateCartItem({
 			pathParams: {
 				id: cartItemId,
 			},
