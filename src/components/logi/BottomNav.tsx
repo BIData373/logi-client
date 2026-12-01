@@ -21,17 +21,20 @@ export function BottomNav({ className }: BottomNavProps) {
 					activeOptions={{ exact: true }}
 					className="flex flex-1 flex-col items-center gap-1 rounded-md py-1 text-xs leading-4 font-medium text-muted-foreground outline-none transition-all focus-visible:ring-2 focus-visible:ring-ring data-[status=active]:font-semibold data-[status=active]:text-foreground"
 				>
-					{({ isActive: on }) => (
+					{({ isActive }) => (
 						<>
 							<span
 								className={cn(
 									"flex h-[30px] w-14 items-center justify-center rounded-full transition-colors",
-									on && "bg-primary-soft",
+									isActive && "bg-primary-soft",
 								)}
 							>
 								<page.icon
-									className={cn("size-[22px]", on && "text-primary-strong")}
-									strokeWidth={on ? 2 : 1.75}
+									className={cn(
+										"size-[22px]",
+										isActive && "text-primary-strong",
+									)}
+									strokeWidth={isActive ? 2 : 1.75}
 								/>
 							</span>
 							<span>{page.label}</span>
