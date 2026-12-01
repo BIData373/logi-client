@@ -4,6 +4,7 @@ import type { OrderItemDto } from "#/api/model"
 import { Badge } from "#/components/ui/badge"
 import { Card } from "#/components/ui/card"
 import { Separator } from "#/components/ui/separator"
+import { formatDate } from "#/utils/date-utils"
 import { InfoRow } from "./InfoRow"
 import { OrderLineItem } from "./OrderLineItem"
 
@@ -21,7 +22,7 @@ export function OrderCard({ item, className }: OrderCardProps) {
 			<Separator />
 			<div className="flex flex-wrap items-center justify-between gap-2 p-4">
 				<InfoRow icon={Calendar}>
-					תאריך הזמנה: {new Date(item.createdAt).toLocaleDateString()}
+					תאריך הזמנה: {formatDate(item.createdAt)}
 				</InfoRow>
 				<Badge>{item.status}</Badge>
 			</div>
