@@ -49,12 +49,7 @@ export default function CartLayout() {
 							))}
 					</div>
 				</div>
-				<OrderSummaryBar
-					count={10}
-					onAction={() => {
-						handleGoToSummaryPage(1)
-					}}
-				/>
+				<OrderSummaryBar count={10} onAction={() => handleGoToSummaryPage(1)} />
 			</div>
 		)
 	)
