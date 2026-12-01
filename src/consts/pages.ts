@@ -1,9 +1,13 @@
 import { Grid2x2, House, type LucideIcon, Truck, User } from "lucide-react"
+import type { FileRouteTypes } from "../routeTree.gen"
+
+// extract top-level routes (without "$") from route gen
+type StaticRoute = Exclude<FileRouteTypes["to"], `${string}$${string}`>
 
 interface Page {
 	icon: LucideIcon
 	label: string
-	href: "/" | "/categories" | "/orders" | "/profile"
+	href: StaticRoute
 }
 
 export const PAGES: Page[] = [
