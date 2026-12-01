@@ -1,11 +1,17 @@
+import { pageTitle } from "#/utils/page-title"
 import { createFileRoute } from "@tanstack/react-router"
-import { pageTitle } from "#/consts/pages"
+import { Truck } from "lucide-react"
+
+const staticData = { label: "ההזמנות שלי", icon: Truck }
 
 export const Route = createFileRoute("/_app/orders")({
-	component: OrdersLayout,
-	head: () => ({ meta: [{ title: pageTitle("/orders") }] }),
+  staticData,
+  component: OrdersLayout,
+  head: () => ({
+    meta: [{ title: pageTitle(staticData.label) }],
+  }),
 })
 
 function OrdersLayout() {
-	return <div></div>
+  return <div></div>
 }
