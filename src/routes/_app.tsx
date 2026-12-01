@@ -1,4 +1,9 @@
-import { createFileRoute, Outlet, useMatches } from "@tanstack/react-router"
+import {
+	createFileRoute,
+	isMatch,
+	Outlet,
+	useMatches,
+} from "@tanstack/react-router"
 import { useState } from "react"
 import { BottomNav } from "#/components/logi/BottomNav"
 import { Header } from "#/components/logi/Header"
@@ -10,7 +15,9 @@ export const Route = createFileRoute("/_app")({
 
 function AppLayout() {
 	const title = useMatches({
-		select: (matches) => matches.at(-1)?.staticData.title ?? "לוגי",
+		select: (matches) =>
+			matches.filter((match) => isMatch(match, "staticData.label")).at(-1)
+				?.staticData.label ?? "לוגי",
 	})
 
 	const [drawerOpen, setDrawerOpen] = useState(false)

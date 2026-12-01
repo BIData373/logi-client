@@ -1,4 +1,5 @@
 import { createRouter as createTanStackRouter } from "@tanstack/react-router"
+import type { LucideIcon } from "lucide-react"
 import { routeTree } from "./routeTree.gen"
 
 export function getRouter() {
@@ -15,7 +16,8 @@ export function getRouter() {
 
 declare module "@tanstack/react-router" {
 	interface StaticDataRouteOption {
-		title?: string
+		label?: string
+		icon?: LucideIcon
 	}
 
 	interface Register {

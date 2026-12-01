@@ -1,17 +1,20 @@
 import { createFileRoute } from "@tanstack/react-router"
+import { House } from "lucide-react"
 import { z } from "zod"
 import AllProductsLayout from "#/components/layout/AllProductsLayout"
-import { pageLabel, pageTitle } from "#/consts/pages"
+import { pageTitle } from "#/utils/page-title"
 
 const AllProductsSearchParamsSchema = z.object({
 	category: z.number().int().positive().optional(),
 })
 
+const staticData = { label: "דף הבית", icon: House }
+
 export const Route = createFileRoute("/_app/_all-products")({
+	staticData,
 	component: AllProductsLayout,
 	validateSearch: AllProductsSearchParamsSchema,
-	staticData: { title: pageLabel("/") },
 	head: () => ({
-		meta: [{ title: pageTitle("/") }],
+		meta: [{ title: pageTitle(staticData.label) }],
 	}),
 })

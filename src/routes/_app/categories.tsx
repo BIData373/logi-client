@@ -1,9 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router"
+import { Grid2x2 } from "lucide-react"
 import CategoriesLayout from "#/components/layout/CategoriesLayout"
-import { pageLabel, pageTitle } from "#/consts/pages"
+import { pageTitle } from "#/utils/page-title"
+
+const staticData = { label: "קטגוריות", icon: Grid2x2 }
 
 export const Route = createFileRoute("/_app/categories")({
+	staticData,
 	component: CategoriesLayout,
-	staticData: { title: pageLabel("/categories") },
-	head: () => ({ meta: [{ title: pageTitle("/categories") }] }),
+	head: () => ({ meta: [{ title: pageTitle(staticData.label) }] }),
 })
