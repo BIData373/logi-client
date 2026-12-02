@@ -1,28 +1,23 @@
-import { createFileRoute, notFound } from "@tanstack/react-router"
+import { createFileRoute } from "@tanstack/react-router"
 import { z } from "zod"
 import ProductLayout from "#/components/layout/ProductLayout"
+import { withSchema } from "#/utils/route-utils"
 
 const ProductParamsSchema = z.object({
 	productId: z.coerce.number().int().positive(),
 })
 
+type ProductParams = z.infer<typeof ProductParamsSchema>
+
 const ProductSearchParamsSchema = z.object({
 	variant: z.number().int().positive().optional(),
 })
 
-function parseProductParams(raw: Record<string, string>) {
-	const result = ProductParamsSchema.safeParse(raw)
-	if (!result.success) {
-		throw notFound()
-	}
-	return result.data
-}
-
 export const Route = createFileRoute("/products/$productId")({
 	component: ProductLayout,
 	params: {
-		parse: parseProductParams,
-		stringify: ({ productId }) => ({ productId: String(productId) }),
+		parse: withSchema(ProductParamsSchema),
+		stringify: ({ productId }: ProductParams) => ({ productId: String(productId) }),
 	},
 	validateSearch: ProductSearchParamsSchema,
 	head: () => ({

@@ -1,3 +1,4 @@
+import OrdersLayout from "#/components/layout/OrdersLayout"
 import { pageTitle } from "#/utils/page-title"
 import { createFileRoute } from "@tanstack/react-router"
 import { Truck } from "lucide-react"
@@ -11,7 +12,3 @@ export const Route = createFileRoute("/_app/orders")({
     meta: [{ title: pageTitle(staticData.label) }],
   }),
 })
-
-function OrdersLayout() {
-  return <div></div>
-}

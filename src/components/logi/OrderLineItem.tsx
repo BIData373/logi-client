@@ -1,24 +1,26 @@
 import { cn } from "cn"
+import type { VariantDto } from "#/api/model"
 import { Thumb } from "./Thumb"
 
 export interface OrderLineItemProps {
-	title: string
-	imageSrc?: string
+	variant: VariantDto
 	quantity?: number
 	className?: string
 }
 
 export function OrderLineItem({
-	title,
-	imageSrc,
+	variant,
 	quantity,
 	className,
 }: OrderLineItemProps) {
+	const thumbImage = variant.product.images[0]
+
 	return (
 		<div className={cn("flex items-center gap-3", className)}>
-			<Thumb src={imageSrc} />
-			<div className="flex min-w-0 flex-col gap-1">
-				<h3 className="text-base leading-[22px] font-medium">{title}</h3>
+			{thumbImage && <Thumb src={thumbImage.url} />}
+			<div className="flex min-w-0 flex-col">
+				<h3 className="text-base font-medium">{variant.product.name}</h3>
+				{<h4 className="text-sm">{variant.name}</h4>}
 				{quantity && (
 					<span className="text-sm leading-5 text-muted-foreground">
 						כמות: <span className="tabular-nums">{quantity}</span>

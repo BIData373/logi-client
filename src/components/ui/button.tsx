@@ -46,6 +46,8 @@ const buttonVariants = cva(
 interface CooldownProps {
 	cooldownMs?: number
 	cooldownContent?: React.ReactNode
+	onCooldownStart?(): void
+	onCooldownEnd?(): void
 }
 
 function Button({
@@ -54,6 +56,8 @@ function Button({
 	size = "default",
 	cooldownMs,
 	cooldownContent,
+	onCooldownStart,
+	onCooldownEnd,
 	onClick,
 	disabled,
 	children,
@@ -68,14 +72,19 @@ function Button({
 			return
 		}
 
-		const timeout = setTimeout(() => setIsInCooldown(false), cooldownMs)
+		const timeout = setTimeout(() => {
+			setIsInCooldown(false)
+			onCooldownEnd?.()
+		}, cooldownMs)
+
 		return () => clearTimeout(timeout)
-	}, [isInCooldown, cooldownMs])
+	}, [isInCooldown, cooldownMs, onCooldownEnd])
 
 	const handleClick: ButtonPrimitive.Props["onClick"] = (e) => {
 		onClick?.(e)
 		if (cooldownMs) {
 			setIsInCooldown(true)
+			onCooldownStart?.()
 		}
 	}
 

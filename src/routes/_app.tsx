@@ -3,10 +3,13 @@ import {
 	isMatch,
 	Outlet,
 	useMatches,
+	useNavigate,
 } from "@tanstack/react-router"
+import { Bell, ShoppingBag } from "lucide-react"
 import { useState } from "react"
 import { BottomNav } from "#/components/logi/BottomNav"
 import { Header } from "#/components/logi/Header"
+import IconButton from "#/components/logi/IconButton"
 import NavDrawer from "#/components/logi/NavDrawer"
 
 export const Route = createFileRoute("/_app")({
@@ -14,6 +17,8 @@ export const Route = createFileRoute("/_app")({
 })
 
 function AppLayout() {
+	const navigate = useNavigate()
+
 	const title = useMatches({
 		select: (matches) =>
 			matches.filter((match) => isMatch(match, "staticData.label")).at(-1)
@@ -22,9 +27,28 @@ function AppLayout() {
 
 	const [drawerOpen, setDrawerOpen] = useState(false)
 
+	function handleOpenCart() {
+		navigate({
+			to: `/cart`,
+		})
+	}
+
+	function handleOpenDrawer() {
+		setDrawerOpen(true)
+	}
+
 	return (
 		<div className="flex h-screen flex-col" dir="rtl">
-			<Header title={title} onMenu={() => setDrawerOpen(true)} />
+			<Header
+				title={title}
+				onMenu={handleOpenDrawer}
+				actions={
+					<>
+						<IconButton icon={ShoppingBag} onClick={handleOpenCart} />
+						<IconButton icon={Bell} />
+					</>
+				}
+			/>
 			<NavDrawer onOpenChange={setDrawerOpen} open={drawerOpen} />
 
 			<main className="flex-1 overflow-scroll">
