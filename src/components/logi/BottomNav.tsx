@@ -1,23 +1,16 @@
 import { Link, useRouter } from "@tanstack/react-router"
 import { cn } from "cn"
-import type { FileRoutesByFullPath } from "#/routeTree.gen"
-
-const NAV_ROUTES = [
-	"/",
-	"/categories",
-	"/orders",
-	"/profile",
-] as const satisfies (keyof FileRoutesByFullPath)[]
+import { NAV_ROUTES } from "./nav-routes"
 
 interface BottomNavProps {
 	className?: string
 }
 
 export function BottomNav({ className }: BottomNavProps) {
-	const { routesByPath } = useRouter()
-	const routesWithMeta = NAV_ROUTES.map((to) => ({
+	const { routesById } = useRouter()
+	const routesWithMeta = NAV_ROUTES.map(({ to, id }) => ({
 		to,
-		...routesByPath[to].options.staticData,
+		...routesById[id].options.staticData,
 	}))
 
 	return (
