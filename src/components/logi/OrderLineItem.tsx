@@ -9,8 +9,7 @@ export interface OrderLineItemProps {
 
 export function OrderLineItem({
 	item: {
-		variant,
-		variant: { product },
+		variant: { product, name },
 	},
 	className,
 }: OrderLineItemProps) {
@@ -21,7 +20,7 @@ export function OrderLineItem({
 			{thumbImage && <Thumb src={thumbImage.url} />}
 			<div className="flex min-w-0 flex-col">
 				<h3 className="text-base font-medium">{product.name}</h3>
-				{<h4 className="text-sm">{variant.name}</h4>}
+				{<h4 className="text-sm">{name}</h4>}
 				{
 					<span className="text-sm leading-5 text-muted-foreground">
 						כמות: <span className="tabular-nums">{999}</span>

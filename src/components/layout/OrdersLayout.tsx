@@ -4,8 +4,9 @@ import type { OrderItemDto } from "#/api/model"
 import { OrderCard } from "../logi/OrderCard"
 import { Tabs, TabsList, TabsTrigger } from "../ui/tabs"
 
+type TabKey = "done" | "pending" | "rejected"
 interface TabConfig {
-	key: string
+	key: TabKey
 	label: string
 	filter(item: OrderItemDto): boolean
 }
@@ -19,8 +20,6 @@ const tabs = [
 	},
 	{ key: "rejected", label: "נדחה", filter: (item) => item.status === "נדחה" },
 ] as const satisfies TabConfig[]
-
-type TabKey = (typeof tabs)[number]["key"]
 
 export default function OrdersLayout() {
 	const [activeTab, setActiveTab] = useState<TabKey>("pending")
