@@ -1,11 +1,11 @@
 import { useGetProductById } from "#/api"
-import { Spinner } from "../../ui/spinner"
 import {
 	Dialog,
 	DialogContent,
 	DialogHeader,
 	DialogTitle,
 } from "../../ui/dialog"
+import { Spinner } from "../../ui/spinner"
 import { ProductForm } from "./ProductForm"
 
 interface ProductDialogProps {
@@ -23,7 +23,7 @@ export function ProductDialog({
 	const isEdit = productId !== undefined
 	const { data: product, isLoading } = useGetProductById(
 		{ id: productId ?? 0 },
-		{ query: { enabled: open && isEdit, gcTime: 0 } },
+		{ query: { enabled: open && isEdit } },
 	)
 
 	const ready = !isEdit || (product && !isLoading)

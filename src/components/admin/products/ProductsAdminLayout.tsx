@@ -1,44 +1,36 @@
-import { useQueryClient } from "@tanstack/react-query"
-import { Pencil, Plus, Trash2 } from "lucide-react"
+import { Plus } from "lucide-react"
 import { useState } from "react"
-import {
-	getGetAllProductsQueryKey,
-	useDeleteProduct,
-	useGetAllProducts,
-} from "#/api"
+import { useGetAllProducts } from "#/api"
 import type { ProductDto } from "#/api/model"
 import { Button } from "../../ui/button"
 import { Card } from "../../ui/card"
 import { Spinner } from "../../ui/spinner"
-import {
-	Table,
-	TableBody,
-	TableCell,
-	TableHead,
-	TableHeader,
-	TableRow,
-} from "../../ui/table"
-import { ConfirmDialog } from "../ConfirmDialog"
 import { getErrorMessage } from "../errors"
 import { PageHeader } from "../PageHeader"
+import { DeleteProductDialog } from "./DeleteProductDialog"
 import { ProductDialog } from "./ProductDialog"
+import { ProductsTable } from "./ProductsTable"
 
 type DialogState = { mode: "create" } | { mode: "edit"; id: number } | null
 
 export default function ProductsAdminLayout() {
-	const queryClient = useQueryClient()
 	const { data: products = [], isLoading, error } = useGetAllProducts()
 	const [dialog, setDialog] = useState<DialogState>(null)
 	const [deleting, setDeleting] = useState<ProductDto | null>(null)
 
-	const deleteProduct = useDeleteProduct({
-		mutation: {
-			onSuccess: () => {
-				queryClient.invalidateQueries({ queryKey: getGetAllProductsQueryKey() })
-				setDeleting(null)
-			},
-		},
-	})
+	function openCreateDialog() {
+		return setDialog({ mode: "create" })
+	}
+
+	function openEditDialog(product: ProductDto) {
+		return setDialog({ mode: "edit", id: product.id })
+	}
+	function closeDialog() {
+		return setDialog(null)
+	}
+	function closeDeleteDialog() {
+		return setDeleting(null)
+	}
 
 	return (
 		<>
@@ -46,7 +38,7 @@ export default function ProductsAdminLayout() {
 				title="מוצרים"
 				description="הוספה, עריכה ומחיקה של מוצרים והסוגים שלהם"
 				actions={
-					<Button onClick={() => setDialog({ mode: "create" })}>
+					<Button onClick={openCreateDialog}>
 						<Plus />
 						מוצר חדש
 					</Button>
@@ -67,90 +59,21 @@ export default function ProductsAdminLayout() {
 						אין מוצרים עדיין
 					</p>
 				) : (
-					<div className="min-h-0 flex-1 overflow-y-auto">
-						<Table>
-							<TableHeader>
-								<TableRow>
-									<TableHead className="w-20">תמונה</TableHead>
-									<TableHead>שם</TableHead>
-									<TableHead>תיאור</TableHead>
-									<TableHead className="w-28" />
-								</TableRow>
-							</TableHeader>
-							<TableBody>
-								{products.map((product) => (
-									<TableRow key={product.id}>
-										<TableCell>
-											<span className="flex size-12 items-center justify-center overflow-hidden rounded-sm bg-secondary">
-												{product.images[0] && (
-													<img
-														src={product.images[0].url}
-														alt=""
-														className="size-full object-cover"
-													/>
-												)}
-											</span>
-										</TableCell>
-										<TableCell className="font-medium">
-											{product.name}
-										</TableCell>
-										<TableCell className="max-w-md truncate text-muted-foreground">
-											{product.description}
-										</TableCell>
-										<TableCell>
-											<div className="flex justify-end gap-1">
-												<Button
-													variant="ghost"
-													size="icon-sm"
-													aria-label="עריכה"
-													onClick={() =>
-														setDialog({ mode: "edit", id: product.id })
-													}
-												>
-													<Pencil />
-												</Button>
-												<Button
-													variant="destructive-soft"
-													size="icon-sm"
-													aria-label="מחיקה"
-													onClick={() => setDeleting(product)}
-												>
-													<Trash2 />
-												</Button>
-											</div>
-										</TableCell>
-									</TableRow>
-								))}
-							</TableBody>
-						</Table>
-					</div>
+					<ProductsTable
+						products={products}
+						onEdit={openEditDialog}
+						onDelete={setDeleting}
+					/>
 				)}
 			</Card>
 
 			<ProductDialog
 				open={dialog !== null}
 				productId={dialog?.mode === "edit" ? dialog.id : undefined}
-				onOpenChange={(open) => !open && setDialog(null)}
+				onOpenChange={(open) => !open && closeDialog()}
 			/>
 
-			<ConfirmDialog
-				open={deleting !== null}
-				title="מחיקת מוצר"
-				description={`האם למחוק את "${deleting?.name}"? פעולה זו אינה ניתנת לביטול.`}
-				pending={deleteProduct.isPending}
-				error={
-					deleteProduct.error ? getErrorMessage(deleteProduct.error) : undefined
-				}
-				onConfirm={() =>
-					deleting && deleteProduct.mutate({ pathParams: { id: deleting.id } })
-				}
-				onOpenChange={(open) => {
-					if (!open) {
-						setDeleting(null)
-						deleteProduct.reset()
-					}
-				}}
-			/>
+			<DeleteProductDialog product={deleting} onClose={closeDeleteDialog} />
 		</>
 	)
 }
