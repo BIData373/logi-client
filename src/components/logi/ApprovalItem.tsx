@@ -7,8 +7,8 @@ import { OrderLineItem, type OrderLineItemProps } from "./OrderLineItem"
 
 interface ApprovalItemProps {
 	item: OrderLineItemProps
-	onApprove?: () => void
-	onReject?: () => void
+	onApprove?(): void
+	onReject?(): void
 	approveLabel?: string
 	rejectLabel?: string
 	className?: string
