@@ -8,6 +8,7 @@ import { ORDER_STATUS } from "#/utils/order-status"
 import { CURRENT_USER_ID } from "../admin/current-user"
 import { getErrorMessage } from "../admin/errors"
 import { ApprovalItem } from "../logi/ApprovalItem"
+import ApprovalItemDetails from "../logi/ApprovalItemDetails"
 import ApprovalItemGroup from "../logi/ApprovalItemGroup"
 import { Accordion } from "../ui/accordion"
 import { Spinner } from "../ui/spinner"
@@ -69,6 +70,9 @@ export default function ApprovalsLayout() {
 								<ApprovalItem
 									key={item.id}
 									item={item}
+									details={
+										<ApprovalItemDetails item={item} groupedBy={groupedBy} />
+									}
 									onApprove={() => approveOrderItem(item.id)}
 									onReject={() => rejectOrderItem(item.id)}
 								/>
