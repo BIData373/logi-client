@@ -1,16 +1,9 @@
 import { Link, useRouter } from "@tanstack/react-router"
 import { cn } from "cn"
 import { Check } from "lucide-react"
-import type { FileRoutesByFullPath } from "#/routeTree.gen"
 import { Drawer, DrawerContent, DrawerHeader, DrawerTitle } from "../ui/drawer"
 import { Separator } from "../ui/separator"
-
-const NAV_ROUTES = [
-	"/",
-	"/categories",
-	"/orders",
-	"/profile",
-] as const satisfies (keyof FileRoutesByFullPath)[]
+import { NAV_ROUTES } from "./nav-routes"
 
 interface NavDrawerProps {
 	open?: boolean
@@ -18,10 +11,10 @@ interface NavDrawerProps {
 }
 
 export default function NavDrawer({ open, onOpenChange }: NavDrawerProps) {
-	const { routesByPath } = useRouter()
-	const routesWithMeta = NAV_ROUTES.map((to) => ({
+	const { routesById } = useRouter()
+	const routesWithMeta = NAV_ROUTES.map(({ to, id }) => ({
 		to,
-		...routesByPath[to].options.staticData,
+		...routesById[id].options.staticData,
 	}))
 
 	return (

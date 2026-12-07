@@ -41,7 +41,7 @@ export default function ProductImagesCarousel({
 			<Carousel setApi={setApi}>
 				<CarouselContent>
 					{images.map((image) => (
-						<CarouselItem key={image.url}>
+						<CarouselItem key={image.id}>
 							<img
 								src={image.url}
 								alt={image.name}
@@ -58,7 +58,7 @@ export default function ProductImagesCarousel({
 							"h-0.5 w-6 rounded-full transition-colors",
 							i === currentIndex ? "bg-foreground" : "bg-input",
 						)}
-						key={image.name}
+						key={image.id}
 					/>
 				))}
 			</div>
