@@ -9,30 +9,25 @@ import { Spinner } from "../../ui/spinner"
 import { ProductForm } from "./ProductForm"
 
 interface ProductDialogProps {
-	open: boolean
 	/** Undefined means creating a new product. */
 	productId?: number
-	onOpenChange(open: boolean): void
+	onClose(): void
 }
 
-export function ProductDialog({
-	open,
-	productId,
-	onOpenChange,
-}: ProductDialogProps) {
+export function ProductDialog({ productId, onClose }: ProductDialogProps) {
 	const isEdit = productId !== undefined
 	const { data: product, isLoading } = useGetProductById(
 		{ id: productId ?? 0 },
-		{ query: { enabled: open && isEdit } },
+		{ query: { enabled: isEdit } },
 	)
 
 	const ready = !isEdit || (product && !isLoading)
 
 	return (
-		<Dialog open={open} onOpenChange={onOpenChange}>
+		<Dialog open onOpenChange={(open) => !open && onClose()}>
 			<DialogContent className="max-w-3xl">
 				{ready ? (
-					<ProductForm product={product} onDone={() => onOpenChange(false)} />
+					<ProductForm product={product} onDone={onClose} />
 				) : (
 					<>
 						<DialogHeader>

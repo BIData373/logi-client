@@ -1,5 +1,5 @@
+import { Outlet, useNavigate } from "@tanstack/react-router"
 import { Plus } from "lucide-react"
-import { useState } from "react"
 import { useGetAllProducts } from "#/api"
 import type { ProductDto } from "#/api/model"
 import { Button } from "../../ui/button"
@@ -7,29 +7,28 @@ import { Card } from "../../ui/card"
 import { Spinner } from "../../ui/spinner"
 import { getErrorMessage } from "../errors"
 import { PageHeader } from "../PageHeader"
-import { DeleteProductDialog } from "./DeleteProductDialog"
-import { ProductDialog } from "./ProductDialog"
 import { ProductsTable } from "./ProductsTable"
-
-type DialogState = { mode: "create" } | { mode: "edit"; id: number } | null
 
 export default function ProductsAdminLayout() {
 	const { data: products = [], isLoading, error } = useGetAllProducts()
-	const [dialog, setDialog] = useState<DialogState>(null)
-	const [deleting, setDeleting] = useState<ProductDto | null>(null)
+	const navigate = useNavigate()
 
 	function openCreateDialog() {
-		return setDialog({ mode: "create" })
+		navigate({ to: "/admin/products/new" })
 	}
 
 	function openEditDialog(product: ProductDto) {
-		return setDialog({ mode: "edit", id: product.id })
+		navigate({
+			to: "/admin/products/$productId",
+			params: { productId: String(product.id) },
+		})
 	}
-	function closeDialog() {
-		return setDialog(null)
-	}
-	function closeDeleteDialog() {
-		return setDeleting(null)
+
+	function openDeleteDialog(product: ProductDto) {
+		navigate({
+			to: "/admin/products/$productId/delete",
+			params: { productId: String(product.id) },
+		})
 	}
 
 	return (
@@ -44,7 +43,6 @@ export default function ProductsAdminLayout() {
 					</Button>
 				}
 			/>
-
 			<Card className="min-h-0">
 				{isLoading ? (
 					<div className="flex justify-center p-12">
@@ -62,18 +60,11 @@ export default function ProductsAdminLayout() {
 					<ProductsTable
 						products={products}
 						onEdit={openEditDialog}
-						onDelete={setDeleting}
+						onDelete={openDeleteDialog}
 					/>
 				)}
 			</Card>
-
-			<ProductDialog
-				open={dialog !== null}
-				productId={dialog?.mode === "edit" ? dialog.id : undefined}
-				onOpenChange={(open) => !open && closeDialog()}
-			/>
-
-			<DeleteProductDialog product={deleting} onClose={closeDeleteDialog} />
+			<Outlet />
 		</>
 	)
 }

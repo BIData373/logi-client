@@ -20,6 +20,9 @@ import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminProductsRouteImport } from './routes/admin/products'
 import { Route as OrderCompletedOrderIdRouteImport } from './routes/order-completed/$orderId'
 import { Route as ProductsProductIdRouteImport } from './routes/products/$productId'
+import { Route as AdminProductsNewRouteImport } from './routes/admin/products/new'
+import { Route as AdminProductsProductIdIndexRouteImport } from './routes/admin/products/$productId/index'
+import { Route as AdminProductsProductIdDeleteRouteImport } from './routes/admin/products/$productId/delete'
 
 const AppRoute = AppRouteImport.update({
   id: '/_app',
@@ -74,6 +77,23 @@ const ProductsProductIdRoute = ProductsProductIdRouteImport.update({
   path: '/products/$productId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminProductsNewRoute = AdminProductsNewRouteImport.update({
+  id: '/new',
+  path: '/new',
+  getParentRoute: () => AdminProductsRoute,
+} as any)
+const AdminProductsProductIdIndexRoute =
+  AdminProductsProductIdIndexRouteImport.update({
+    id: '/$productId/',
+    path: '/$productId/',
+    getParentRoute: () => AdminProductsRoute,
+  } as any)
+const AdminProductsProductIdDeleteRoute =
+  AdminProductsProductIdDeleteRouteImport.update({
+    id: '/$productId/delete',
+    path: '/$productId/delete',
+    getParentRoute: () => AdminProductsRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AppAllProductsRoute
@@ -82,10 +102,13 @@ export interface FileRoutesByFullPath {
   '/categories': typeof AppCategoriesRoute
   '/orders': typeof AppOrdersRoute
   '/profile': typeof AppProfileRoute
-  '/admin/products': typeof AdminProductsRoute
+  '/admin/products': typeof AdminProductsRouteWithChildren
   '/order-completed/$orderId': typeof OrderCompletedOrderIdRoute
   '/products/$productId': typeof ProductsProductIdRoute
   '/admin/': typeof AdminIndexRoute
+  '/admin/products/new': typeof AdminProductsNewRoute
+  '/admin/products/$productId/delete': typeof AdminProductsProductIdDeleteRoute
+  '/admin/products/$productId/': typeof AdminProductsProductIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof AppAllProductsRoute
@@ -93,10 +116,13 @@ export interface FileRoutesByTo {
   '/categories': typeof AppCategoriesRoute
   '/orders': typeof AppOrdersRoute
   '/profile': typeof AppProfileRoute
-  '/admin/products': typeof AdminProductsRoute
+  '/admin/products': typeof AdminProductsRouteWithChildren
   '/order-completed/$orderId': typeof OrderCompletedOrderIdRoute
   '/products/$productId': typeof ProductsProductIdRoute
   '/admin': typeof AdminIndexRoute
+  '/admin/products/new': typeof AdminProductsNewRoute
+  '/admin/products/$productId/delete': typeof AdminProductsProductIdDeleteRoute
+  '/admin/products/$productId': typeof AdminProductsProductIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -107,10 +133,13 @@ export interface FileRoutesById {
   '/_app/categories': typeof AppCategoriesRoute
   '/_app/orders': typeof AppOrdersRoute
   '/_app/profile': typeof AppProfileRoute
-  '/admin/products': typeof AdminProductsRoute
+  '/admin/products': typeof AdminProductsRouteWithChildren
   '/order-completed/$orderId': typeof OrderCompletedOrderIdRoute
   '/products/$productId': typeof ProductsProductIdRoute
   '/admin/': typeof AdminIndexRoute
+  '/admin/products/new': typeof AdminProductsNewRoute
+  '/admin/products/$productId/delete': typeof AdminProductsProductIdDeleteRoute
+  '/admin/products/$productId/': typeof AdminProductsProductIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -125,6 +154,9 @@ export interface FileRouteTypes {
     | '/order-completed/$orderId'
     | '/products/$productId'
     | '/admin/'
+    | '/admin/products/new'
+    | '/admin/products/$productId/delete'
+    | '/admin/products/$productId/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -136,6 +168,9 @@ export interface FileRouteTypes {
     | '/order-completed/$orderId'
     | '/products/$productId'
     | '/admin'
+    | '/admin/products/new'
+    | '/admin/products/$productId/delete'
+    | '/admin/products/$productId'
   id:
     | '__root__'
     | '/_app'
@@ -149,6 +184,9 @@ export interface FileRouteTypes {
     | '/order-completed/$orderId'
     | '/products/$productId'
     | '/admin/'
+    | '/admin/products/new'
+    | '/admin/products/$productId/delete'
+    | '/admin/products/$productId/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -238,6 +276,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductsProductIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/products/new': {
+      id: '/admin/products/new'
+      path: '/new'
+      fullPath: '/admin/products/new'
+      preLoaderRoute: typeof AdminProductsNewRouteImport
+      parentRoute: typeof AdminProductsRoute
+    }
+    '/admin/products/$productId/': {
+      id: '/admin/products/$productId/'
+      path: '/$productId'
+      fullPath: '/admin/products/$productId/'
+      preLoaderRoute: typeof AdminProductsProductIdIndexRouteImport
+      parentRoute: typeof AdminProductsRoute
+    }
+    '/admin/products/$productId/delete': {
+      id: '/admin/products/$productId/delete'
+      path: '/$productId/delete'
+      fullPath: '/admin/products/$productId/delete'
+      preLoaderRoute: typeof AdminProductsProductIdDeleteRouteImport
+      parentRoute: typeof AdminProductsRoute
+    }
   }
 }
 
@@ -257,13 +316,29 @@ const AppRouteChildren: AppRouteChildren = {
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
 
+interface AdminProductsRouteChildren {
+  AdminProductsNewRoute: typeof AdminProductsNewRoute
+  AdminProductsProductIdDeleteRoute: typeof AdminProductsProductIdDeleteRoute
+  AdminProductsProductIdIndexRoute: typeof AdminProductsProductIdIndexRoute
+}
+
+const AdminProductsRouteChildren: AdminProductsRouteChildren = {
+  AdminProductsNewRoute: AdminProductsNewRoute,
+  AdminProductsProductIdDeleteRoute: AdminProductsProductIdDeleteRoute,
+  AdminProductsProductIdIndexRoute: AdminProductsProductIdIndexRoute,
+}
+
+const AdminProductsRouteWithChildren = AdminProductsRoute._addFileChildren(
+  AdminProductsRouteChildren,
+)
+
 interface AdminRouteChildren {
-  AdminProductsRoute: typeof AdminProductsRoute
+  AdminProductsRoute: typeof AdminProductsRouteWithChildren
   AdminIndexRoute: typeof AdminIndexRoute
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
-  AdminProductsRoute: AdminProductsRoute,
+  AdminProductsRoute: AdminProductsRouteWithChildren,
   AdminIndexRoute: AdminIndexRoute,
 }
 

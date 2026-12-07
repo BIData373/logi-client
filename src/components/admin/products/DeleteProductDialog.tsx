@@ -5,7 +5,7 @@ import { ConfirmDialog } from "../ConfirmDialog"
 import { getErrorMessage } from "../errors"
 
 interface DeleteProductDialogProps {
-	product: ProductDto | null
+	product: ProductDto
 	onClose(): void
 }
 
@@ -25,20 +25,18 @@ export function DeleteProductDialog({
 	})
 
 	function handleConfirm() {
-		if (product) deleteProduct.mutate({ pathParams: { id: product.id } })
+		deleteProduct.mutate({ pathParams: { id: product.id } })
 	}
 
 	function handleOpenChange(open: boolean) {
-		if (open) return
-		onClose()
-		deleteProduct.reset()
+		if (!open) onClose()
 	}
 
 	return (
 		<ConfirmDialog
-			open={product !== null}
+			open
 			title="מחיקת מוצר"
-			description={`האם למחוק את "${product?.name}"? פעולה זו אינה ניתנת לביטול.`}
+			description={`האם למחוק את "${product.name}"? פעולה זו אינה ניתנת לביטול.`}
 			pending={deleteProduct.isPending}
 			error={
 				deleteProduct.error ? getErrorMessage(deleteProduct.error) : undefined
