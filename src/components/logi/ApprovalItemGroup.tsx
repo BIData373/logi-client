@@ -1,7 +1,6 @@
-import { Calendar, Package, Ticket, User } from "lucide-react"
+import { Package } from "lucide-react"
 import type { ReactNode } from "react"
 import type { OrderItemDto } from "#/api/model"
-import { formatDate } from "#/utils/date-utils"
 import type { GroupedBy } from "#/utils/order-grouping"
 import {
 	AccordionContent,
@@ -10,6 +9,7 @@ import {
 } from "../ui/accordion"
 import { Card } from "../ui/card"
 import { InfoRow } from "./InfoRow"
+import { GROUP_DETAILS, getOrderDetails } from "./order-details"
 
 interface ApprovalItemGroupProps {
 	groupedBy: GroupedBy
@@ -23,20 +23,15 @@ export default function ApprovalItemGroup({
 	groupedBy,
 	sample,
 }: ApprovalItemGroupProps) {
-	const details = {
-		order_id: { icon: Ticket, text: `מספר הזמנה: ${sample.orderId}` },
-		order_date: {
-			icon: Calendar,
-			text: `תאריך הזמנה: ${formatDate(sample.createdAt)}`,
-		},
-		// TODO: show the user's name once the backend can return users
-		created_by: { icon: User, text: `הזמנה בעבור: ${sample.createdBy}` },
-		product: { icon: Package, text: `מוצר: ${sample.variant.product.name}` },
+	const details = getOrderDetails(sample)
+	const productTitle = {
+		icon: Package,
+		text: `מוצר: ${sample.variant.product.name}`,
 	}
-	const title = details[groupedBy]
-	// only an order's items are guaranteed to share the other details
-	const subtitles =
-		groupedBy === "order_id" ? [details.order_date, details.created_by] : []
+	// grouping by product shares no order detail, so the product is the title
+	const [title = productTitle, ...subtitles] = GROUP_DETAILS[groupedBy].map(
+		(detail) => details[detail],
+	)
 
 	return (
 		<AccordionItem>

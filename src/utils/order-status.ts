@@ -1,3 +1,4 @@
+// NOTE shold be an enum in the database? 'waiting' | 'done' | 'rejected' | .. ?
 export const ORDER_STATUS = {
 	done: "הושלם",
 	pendingApproval: "ממתין לאישור",
@@ -5,5 +6,4 @@ export const ORDER_STATUS = {
 	rejected: "נדחה",
 } as const
 
-// every status that is still waiting on something starts with this
 export const PENDING_STATUS_PREFIX = "ממתין ל"
