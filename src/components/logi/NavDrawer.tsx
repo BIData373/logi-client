@@ -39,7 +39,7 @@ export default function NavDrawer({ open, onOpenChange }: NavDrawerProps) {
 						<Link
 							key={to}
 							to={to}
-							activeOptions={{ exact: true }}
+							activeOptions={{ exact: true, includeSearch: false }}
 							onClick={() => onOpenChange(false)}
 							className="flex h-12 items-center gap-3 rounded-md px-3 text-start text-[15px] font-medium text-muted-foreground outline-none transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring data-[status=active]:bg-accent data-[status=active]:text-foreground"
 						>
