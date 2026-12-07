@@ -4,6 +4,8 @@ import { ORDER_STATUS } from "#/utils/order-status"
 import { CURRENT_USER_ID } from "../admin/current-user"
 import { getErrorMessage } from "../admin/errors"
 import { ApprovalItem } from "../logi/ApprovalItem"
+import ApprovalItemGroup from "../logi/ApprovalItemGroup"
+import { Accordion } from "../ui/accordion"
 import { Spinner } from "../ui/spinner"
 
 export default function ApprovalsLayout() {
@@ -48,14 +50,18 @@ export default function ApprovalsLayout() {
 					אין הזמנות הממתינות לאישור
 				</p>
 			) : (
-				pendingItems.map((item) => (
-					<ApprovalItem
-						key={item.id}
-						item={item}
-						onApprove={() => approveOrderItem(item.id)}
-						onReject={() => rejectOrderItem(item.id)}
-					/>
-				))
+				<Accordion>
+					<ApprovalItemGroup groupedBy="order_id">
+						{pendingItems.map((item) => (
+							<ApprovalItem
+								key={item.id}
+								item={item}
+								onApprove={() => approveOrderItem(item.id)}
+								onReject={() => rejectOrderItem(item.id)}
+							/>
+						))}
+					</ApprovalItemGroup>
+				</Accordion>
 			)}
 		</div>
 	)
