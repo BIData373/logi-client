@@ -6,7 +6,7 @@ import { Button } from "#/components/ui/button"
 interface FavoriteButtonProps {
 	active?: boolean
 	defaultActive?: boolean
-	onChange?: (active: boolean) => void
+	onChange?(active: boolean): void
 	className?: string
 }
 
