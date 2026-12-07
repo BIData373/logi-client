@@ -1,5 +1,5 @@
+import { Outlet, useNavigate } from "@tanstack/react-router"
 import { Plus } from "lucide-react"
-import { useState } from "react"
 import { useGetAllCategories } from "#/api"
 import type { CategoryWithImageDto } from "#/api/model"
 import { Button } from "../../ui/button"
@@ -8,33 +8,27 @@ import { Spinner } from "../../ui/spinner"
 import { getErrorMessage } from "../errors"
 import { PageHeader } from "../PageHeader"
 import { CategoriesTable } from "./CategoriesTable"
-import { CategoryDialog } from "./CategoryDialog"
-import { DeleteCategoryDialog } from "./DeleteCategoryDialog"
-
-type DialogState =
-	| { mode: "create" }
-	| { mode: "edit"; category: CategoryWithImageDto }
-	| null
 
 export default function CategoriesAdminLayout() {
 	const { data: categories = [], isLoading, error } = useGetAllCategories()
-	const [dialog, setDialog] = useState<DialogState>(null)
-	const [deleting, setDeleting] = useState<CategoryWithImageDto | null>(null)
+	const navigate = useNavigate()
 
 	function openCreateDialog() {
-		setDialog({ mode: "create" })
+		navigate({ to: "/admin/categories/new" })
 	}
 
 	function openEditDialog(category: CategoryWithImageDto) {
-		setDialog({ mode: "edit", category })
+		navigate({
+			to: "/admin/categories/$categoryId",
+			params: { categoryId: category.id },
+		})
 	}
 
-	function closeDialog() {
-		setDialog(null)
-	}
-
-	function closeDeleteDialog() {
-		setDeleting(null)
+	function openDeleteDialog(category: CategoryWithImageDto) {
+		navigate({
+			to: "/admin/categories/$categoryId/delete",
+			params: { categoryId: category.id },
+		})
 	}
 
 	return (
@@ -67,18 +61,12 @@ export default function CategoriesAdminLayout() {
 					<CategoriesTable
 						categories={categories}
 						onEdit={openEditDialog}
-						onDelete={setDeleting}
+						onDelete={openDeleteDialog}
 					/>
 				)}
 			</Card>
 
-			<CategoryDialog
-				open={dialog !== null}
-				category={dialog?.mode === "edit" ? dialog.category : undefined}
-				onOpenChange={(open) => !open && closeDialog()}
-			/>
-
-			<DeleteCategoryDialog category={deleting} onClose={closeDeleteDialog} />
+			<Outlet />
 		</>
 	)
 }

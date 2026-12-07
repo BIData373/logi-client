@@ -5,7 +5,7 @@ import { ConfirmDialog } from "../ConfirmDialog"
 import { getErrorMessage } from "../errors"
 
 interface DeleteCategoryDialogProps {
-	category: CategoryWithImageDto | null
+	category: CategoryWithImageDto
 	onClose(): void
 }
 
@@ -27,20 +27,18 @@ export function DeleteCategoryDialog({
 	})
 
 	function handleConfirm() {
-		if (category) deleteCategory.mutate({ pathParams: { id: category.id } })
+		deleteCategory.mutate({ pathParams: { id: category.id } })
 	}
 
 	function handleOpenChange(open: boolean) {
-		if (open) return
-		onClose()
-		deleteCategory.reset()
+		if (!open) onClose()
 	}
 
 	return (
 		<ConfirmDialog
-			open={category !== null}
+			open
 			title="מחיקת קטגוריה"
-			description={`האם למחוק את "${category?.name}"?`}
+			description={`האם למחוק את "${category.name}"?`}
 			pending={deleteCategory.isPending}
 			error={
 				deleteCategory.error ? getErrorMessage(deleteCategory.error) : undefined

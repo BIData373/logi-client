@@ -37,21 +37,16 @@ const schema = z.object({
 type FormValues = z.infer<typeof schema>
 
 interface CategoryDialogProps {
-	open: boolean
 	/** Undefined means creating a new category. */
 	category?: CategoryWithImageDto
-	onOpenChange(open: boolean): void
+	onClose(): void
 }
 
-export function CategoryDialog({
-	open,
-	category,
-	onOpenChange,
-}: CategoryDialogProps) {
+export function CategoryDialog({ category, onClose }: CategoryDialogProps) {
 	return (
-		<Dialog open={open} onOpenChange={onOpenChange}>
+		<Dialog open onOpenChange={(open) => !open && onClose()}>
 			<DialogContent className="max-w-md">
-				<CategoryForm category={category} onDone={() => onOpenChange(false)} />
+				<CategoryForm category={category} onDone={onClose} />
 			</DialogContent>
 		</Dialog>
 	)
