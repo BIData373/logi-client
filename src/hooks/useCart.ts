@@ -13,7 +13,7 @@ export default function useCart() {
 		mutation: {
 			onSuccess: (cartItem: CartItemDto) => {
 				queryClient.invalidateQueries({
-					queryKey: getGetUserCartQueryKey({ id: cartItem.id }),
+					queryKey: getGetUserCartQueryKey({ id: cartItem.createdBy }),
 				})
 			},
 		},
