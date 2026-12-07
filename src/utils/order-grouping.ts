@@ -1,7 +1,14 @@
 import type { OrderItemDto } from "#/api/model"
 import { formatDate } from "./date-utils"
 
-export type GroupedBy = "order_id" | "order_date" | "created_by" | "product"
+export const GROUPED_BY_OPTIONS = [
+	"order_id",
+	"order_date",
+	"created_by",
+	"product",
+] as const
+
+export type GroupedBy = (typeof GROUPED_BY_OPTIONS)[number]
 
 export const GROUP_KEYS: Record<
 	GroupedBy,
