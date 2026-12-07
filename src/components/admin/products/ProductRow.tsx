@@ -9,8 +9,13 @@ interface ProductRowProps {
 	onDelete(product: ProductDto): void
 }
 
-export function ProductRow({ product, onEdit, onDelete }: ProductRowProps) {
-	const [thumbnail] = product.images
+export function ProductRow({
+	product: { name, images, description },
+	product,
+	onEdit,
+	onDelete,
+}: ProductRowProps) {
+	const thumbnail = images[0]
 
 	return (
 		<TableRow>
@@ -25,9 +30,9 @@ export function ProductRow({ product, onEdit, onDelete }: ProductRowProps) {
 					)}
 				</span>
 			</TableCell>
-			<TableCell className="font-medium">{product.name}</TableCell>
+			<TableCell className="font-medium">{name}</TableCell>
 			<TableCell className="max-w-md truncate text-muted-foreground">
-				{product.description}
+				{description}
 			</TableCell>
 			<TableCell>
 				<div className="flex justify-end gap-1">
