@@ -24,7 +24,7 @@ export function BottomNav({ className }: BottomNavProps) {
 				<Link
 					key={to}
 					to={to}
-					activeOptions={{ exact: true }}
+					activeOptions={{ exact: true, includeSearch: false }}
 					className="flex flex-1 flex-col items-center gap-1 rounded-md py-1 text-xs leading-4 font-medium text-muted-foreground outline-none transition-all focus-visible:ring-2 focus-visible:ring-ring data-[status=active]:font-semibold data-[status=active]:text-foreground"
 				>
 					{({ isActive }) => (
