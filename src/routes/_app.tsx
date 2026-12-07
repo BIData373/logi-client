@@ -25,6 +25,10 @@ function AppLayout() {
 				?.staticData.label ?? "לוגי",
 	})
 
+	const HeaderAction = useMatches({
+		select: (matches) => matches.at(-1)?.staticData.HeaderAction,
+	})
+
 	const [drawerOpen, setDrawerOpen] = useState(false)
 
 	function handleOpenCart() {
@@ -44,6 +48,7 @@ function AppLayout() {
 				onMenu={handleOpenDrawer}
 				actions={
 					<>
+						{HeaderAction && <HeaderAction />}
 						<IconButton icon={ShoppingBag} onClick={handleOpenCart} />
 						<IconButton icon={Bell} />
 					</>
