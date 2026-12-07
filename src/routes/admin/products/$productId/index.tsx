@@ -13,5 +13,5 @@ function EditProduct() {
 		navigate({ to: "/admin/products" })
 	}
 
-	return <ProductDialog productId={Number(productId)} onClose={handleClose} />
+	return <ProductDialog productId={productId} onClose={handleClose} />
 }

@@ -11,7 +11,7 @@ function DeleteProduct() {
 	const { data: products = [] } = useGetAllProducts()
 	const navigate = useNavigate()
 
-	const product = products.find(({ id }) => id === Number(productId))
+	const product = products.find(({ id }) => id === productId)
 
 	function handleClose() {
 		navigate({ to: "/admin/products" })

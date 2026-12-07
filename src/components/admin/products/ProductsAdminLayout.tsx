@@ -20,14 +20,14 @@ export default function ProductsAdminLayout() {
 	function openEditDialog(product: ProductDto) {
 		navigate({
 			to: "/admin/products/$productId",
-			params: { productId: String(product.id) },
+			params: { productId: product.id },
 		})
 	}
 
 	function openDeleteDialog(product: ProductDto) {
 		navigate({
 			to: "/admin/products/$productId/delete",
-			params: { productId: String(product.id) },
+			params: { productId: product.id },
 		})
 	}
 
