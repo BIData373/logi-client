@@ -8,6 +8,7 @@ export const Route = createFileRoute("/admin/categories/$categoryId/")({
 
 function EditCategory() {
 	const { categoryId } = Route.useParams()
+	// TODO: fetch the category by id once the backend has get category by id
 	const { data: categories = [] } = useGetAllCategories()
 	const navigate = useNavigate()
 
