@@ -62,8 +62,19 @@ function CategoryForm({
 	const queryClient = useQueryClient()
 	const [submitError, setSubmitError] = useState<string>()
 	const createImage = useCreateImage()
-	const createCategory = useCreateCategory()
-	const updateCategory = useUpdateCategory()
+
+	const mutationOptions = {
+		mutation: {
+			onSuccess: () => {
+				queryClient.invalidateQueries({
+					queryKey: getGetAllCategoriesQueryKey(),
+				})
+			},
+		},
+	}
+
+	const createCategory = useCreateCategory(mutationOptions)
+	const updateCategory = useUpdateCategory(mutationOptions)
 
 	const {
 		register,
@@ -105,9 +116,6 @@ function CategoryForm({
 				})
 			}
 
-			await queryClient.invalidateQueries({
-				queryKey: getGetAllCategoriesQueryKey(),
-			})
 			onDone()
 		} catch (error) {
 			setSubmitError(getErrorMessage(error))
