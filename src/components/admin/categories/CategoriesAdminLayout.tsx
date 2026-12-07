@@ -1,7 +1,7 @@
-import { Outlet, useNavigate } from "@tanstack/react-router"
+import { Outlet } from "@tanstack/react-router"
 import { Plus } from "lucide-react"
 import { useGetAllCategories } from "#/api"
-import type { CategoryWithImageDto } from "#/api/model"
+import { useCategoryActions } from "#/hooks/useCategoryActions"
 import { Button } from "../../ui/button"
 import { Card } from "../../ui/card"
 import { Spinner } from "../../ui/spinner"
@@ -11,25 +11,8 @@ import { CategoriesTable } from "./CategoriesTable"
 
 export default function CategoriesAdminLayout() {
 	const { data: categories = [], isLoading, error } = useGetAllCategories()
-	const navigate = useNavigate()
-
-	function openCreateDialog() {
-		navigate({ to: "/admin/categories/new" })
-	}
-
-	function openEditDialog(category: CategoryWithImageDto) {
-		navigate({
-			to: "/admin/categories/$categoryId",
-			params: { categoryId: category.id },
-		})
-	}
-
-	function openDeleteDialog(category: CategoryWithImageDto) {
-		navigate({
-			to: "/admin/categories/$categoryId/delete",
-			params: { categoryId: category.id },
-		})
-	}
+	const { openCreateDialog, openEditDialog, openDeleteDialog } =
+		useCategoryActions()
 
 	return (
 		<>
