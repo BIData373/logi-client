@@ -38,6 +38,7 @@ export function ChangeVariantDrawer({
 		onOpenChange(nextOpen)
 	}
 
+	// NOTE: doesn't work yet the backend doesn't support changing variants (see useCart)
 	function handleConfirm() {
 		changeCartItemVariant(cartItem.id, selectedId)
 		handleOpenChange(false)
