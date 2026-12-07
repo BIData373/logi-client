@@ -13,6 +13,7 @@ import { Route as AppRouteImport } from './routes/_app'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as AppAllProductsRouteImport } from './routes/_app/_all-products'
+import { Route as AppApprovalsRouteImport } from './routes/_app/approvals'
 import { Route as AppCategoriesRouteImport } from './routes/_app/categories'
 import { Route as AppOrdersRouteImport } from './routes/_app/orders'
 import { Route as AppProfileRouteImport } from './routes/_app/profile'
@@ -46,6 +47,11 @@ const CartRoute = CartRouteImport.update({
 } as any)
 const AppAllProductsRoute = AppAllProductsRouteImport.update({
   id: '/_all-products',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppApprovalsRoute = AppApprovalsRouteImport.update({
+  id: '/approvals',
+  path: '/approvals',
   getParentRoute: () => AppRoute,
 } as any)
 const AppCategoriesRoute = AppCategoriesRouteImport.update({
@@ -138,6 +144,7 @@ export interface FileRoutesByFullPath {
   '/': typeof AppAllProductsRoute
   '/admin': typeof AdminRouteWithChildren
   '/cart': typeof CartRoute
+  '/approvals': typeof AppApprovalsRoute
   '/categories': typeof AppCategoriesRoute
   '/orders': typeof AppOrdersRoute
   '/profile': typeof AppProfileRoute
@@ -158,6 +165,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof AppAllProductsRoute
   '/cart': typeof CartRoute
+  '/approvals': typeof AppApprovalsRoute
   '/categories': typeof AppCategoriesRoute
   '/orders': typeof AppOrdersRoute
   '/profile': typeof AppProfileRoute
@@ -179,6 +187,7 @@ export interface FileRoutesById {
   '/admin': typeof AdminRouteWithChildren
   '/cart': typeof CartRoute
   '/_app/_all-products': typeof AppAllProductsRoute
+  '/_app/approvals': typeof AppApprovalsRoute
   '/_app/categories': typeof AppCategoriesRoute
   '/_app/orders': typeof AppOrdersRoute
   '/_app/profile': typeof AppProfileRoute
@@ -202,6 +211,7 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/cart'
+    | '/approvals'
     | '/categories'
     | '/orders'
     | '/profile'
@@ -222,6 +232,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/cart'
+    | '/approvals'
     | '/categories'
     | '/orders'
     | '/profile'
@@ -242,6 +253,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/cart'
     | '/_app/_all-products'
+    | '/_app/approvals'
     | '/_app/categories'
     | '/_app/orders'
     | '/_app/profile'
@@ -296,6 +308,13 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof AppAllProductsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/approvals': {
+      id: '/_app/approvals'
+      path: '/approvals'
+      fullPath: '/approvals'
+      preLoaderRoute: typeof AppApprovalsRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/categories': {
@@ -415,6 +434,7 @@ declare module '@tanstack/react-router' {
 
 interface AppRouteChildren {
   AppAllProductsRoute: typeof AppAllProductsRoute
+  AppApprovalsRoute: typeof AppApprovalsRoute
   AppCategoriesRoute: typeof AppCategoriesRoute
   AppOrdersRoute: typeof AppOrdersRoute
   AppProfileRoute: typeof AppProfileRoute
@@ -422,6 +442,7 @@ interface AppRouteChildren {
 
 const AppRouteChildren: AppRouteChildren = {
   AppAllProductsRoute: AppAllProductsRoute,
+  AppApprovalsRoute: AppApprovalsRoute,
   AppCategoriesRoute: AppCategoriesRoute,
   AppOrdersRoute: AppOrdersRoute,
   AppProfileRoute: AppProfileRoute,
