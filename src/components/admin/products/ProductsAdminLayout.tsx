@@ -1,7 +1,7 @@
-import { Outlet, useNavigate } from "@tanstack/react-router"
+import { Outlet } from "@tanstack/react-router"
 import { Plus } from "lucide-react"
 import { useGetAllProducts } from "#/api"
-import type { ProductDto } from "#/api/model"
+import { useProductActions } from "#/hooks/useProductActions"
 import { Button } from "../../ui/button"
 import { Card } from "../../ui/card"
 import { Spinner } from "../../ui/spinner"
@@ -11,25 +11,8 @@ import { ProductsTable } from "./ProductsTable"
 
 export default function ProductsAdminLayout() {
 	const { data: products = [], isLoading, error } = useGetAllProducts()
-	const navigate = useNavigate()
-
-	function openCreateDialog() {
-		navigate({ to: "/admin/products/new" })
-	}
-
-	function openEditDialog(product: ProductDto) {
-		navigate({
-			to: "/admin/products/$productId",
-			params: { productId: product.id },
-		})
-	}
-
-	function openDeleteDialog(product: ProductDto) {
-		navigate({
-			to: "/admin/products/$productId/delete",
-			params: { productId: product.id },
-		})
-	}
+	const { openCreateDialog, openEditDialog, openDeleteDialog } =
+		useProductActions()
 
 	return (
 		<>
