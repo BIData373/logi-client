@@ -1,8 +1,9 @@
+import { useSearch } from "@tanstack/react-router"
 import { groupBy } from "lodash"
 import { useGetUserOrders } from "#/api"
 import type { OrderItemDto } from "#/api/model"
 import { useOrderApproval } from "#/hooks/useOrderApproval"
-import { GROUP_KEYS, type GroupedBy } from "#/utils/order-grouping"
+import { GROUP_KEYS } from "#/utils/order-grouping"
 import { ORDER_STATUS } from "#/utils/order-status"
 import { CURRENT_USER_ID } from "../admin/current-user"
 import { getErrorMessage } from "../admin/errors"
@@ -11,10 +12,8 @@ import ApprovalItemGroup from "../logi/ApprovalItemGroup"
 import { Accordion } from "../ui/accordion"
 import { Spinner } from "../ui/spinner"
 
-// TODO: replace with the user's choice once there is a "group by" button
-const GROUP_BY: GroupedBy = "product"
-
 export default function ApprovalsLayout() {
+	const { groupBy: groupedBy } = useSearch({ from: "/_app/approvals" })
 	// TODO: fetch the orders awaiting this user's approval once the backend
 	// supports it, for now these are the mock user's own orders
 	const {
@@ -28,7 +27,7 @@ export default function ApprovalsLayout() {
 		.flatMap((order) => order.orderItems)
 		.filter((item) => item.status === ORDER_STATUS.pendingApproval)
 
-	const groups = groupBy(pendingItems, GROUP_KEYS[GROUP_BY])
+	const groups = groupBy(pendingItems, GROUP_KEYS[groupedBy])
 
 	if (isLoading) {
 		return (
@@ -61,8 +60,8 @@ export default function ApprovalsLayout() {
 				<Accordion>
 					{Object.entries(groups).map(([groupKey, items]) => (
 						<ApprovalItemGroup
-							key={`${GROUP_BY}-${groupKey}`}
-							groupedBy={GROUP_BY}
+							key={`${groupedBy}-${groupKey}`}
+							groupedBy={groupedBy}
 							// groupBy never creates an empty group
 							sample={items[0] as OrderItemDto}
 						>
