@@ -1,10 +1,12 @@
 import { cn } from "cn"
 import { Repeat, Trash2 } from "lucide-react"
+import { useState } from "react"
 import type { CartItemDto } from "#/api/model"
 import { Button } from "#/components/ui/button"
 import { Card } from "#/components/ui/card"
 import { Separator } from "#/components/ui/separator"
 import useCart from "#/hooks/useCart"
+import { ChangeVariantDrawer } from "./ChangeVariantDrawer"
 import { OrderLineItem } from "./OrderLineItem"
 import { QuantityStepper } from "./QuantityStepper"
 
@@ -17,13 +19,14 @@ interface CartItemProps {
 
 export function CartItem({ cartItem, className }: CartItemProps) {
 	const { changeCartItemQuantity, deleteCartItem } = useCart()
+	const [isVariantDrawerOpen, setIsVariantDrawerOpen] = useState(false)
 
 	function handleDelete() {
 		deleteCartItem(cartItem.id)
 	}
 
 	function handleChangeVariant() {
-		// TODO
+		setIsVariantDrawerOpen(true)
 	}
 
 	function handleChangeQuantity(quantity: number) {
@@ -50,6 +53,11 @@ export function CartItem({ cartItem, className }: CartItemProps) {
 					onValueChange={handleChangeQuantity}
 				/>
 			</div>
+			<ChangeVariantDrawer
+				cartItem={cartItem}
+				open={isVariantDrawerOpen}
+				onOpenChange={setIsVariantDrawerOpen}
+			/>
 		</Card>
 	)
 }
