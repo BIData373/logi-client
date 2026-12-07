@@ -11,7 +11,13 @@ import type { GroupedBy } from "#/utils/order-grouping"
 import { Button } from "../ui/button"
 import { Drawer, DrawerClose, DrawerContent, DrawerTitle } from "../ui/drawer"
 
-const OPTIONS: { value: GroupedBy; label: string; icon: LucideIcon }[] = [
+interface GroupByOption {
+	value: GroupedBy
+	label: string
+	icon: LucideIcon
+}
+
+const OPTIONS: GroupByOption[] = [
 	{ value: "created_by", label: "מזמין", icon: Users },
 	{ value: "product", label: "סוג מוצר", icon: Box },
 	{ value: "order_id", label: "מס' הזמנה", icon: Ticket },
