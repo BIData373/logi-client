@@ -10,7 +10,7 @@ interface ProductRowProps {
 }
 
 export function ProductRow({ product, onEdit, onDelete }: ProductRowProps) {
-	const thumbnail = product.images[0]
+	const [thumbnail] = product.images
 
 	return (
 		<TableRow>
