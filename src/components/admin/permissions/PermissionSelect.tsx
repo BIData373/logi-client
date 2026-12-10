@@ -31,13 +31,13 @@ export function PermissionSelect({
 		>
 			<SelectTrigger
 				aria-label="סוג הרשאה"
-				className={cn("h-10! w-36 rounded-md", className)}
+				className={cn("h-10! w-36 rounded-md ps-3 pe-2.5", className)}
 			>
 				<SelectValue />
 			</SelectTrigger>
-			<SelectContent>
+			<SelectContent className="p-1">
 				{PERMISSION_SELECT_ITEMS.map(({ value, label }) => (
-					<SelectItem key={value} value={value}>
+					<SelectItem key={value} value={value} className="py-2 ps-2.5">
 						{label}
 					</SelectItem>
 				))}
