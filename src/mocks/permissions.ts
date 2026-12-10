@@ -1,0 +1,138 @@
+// In-memory stand-in for the permissions & users endpoints, which the server
+// doesn't implement yet. The functions mirror the shape orval generates, so
+// once the real endpoints exist, `usePermissions` can swap these imports for
+// the generated ones (and these types for the generated models).
+import type { UserDto } from "#/api/model"
+
+export type PermissionType =
+	(typeof PermissionType)[keyof typeof PermissionType]
+
+export const PermissionType = {
+	MEMBER: "MEMBER",
+	APPROVER: "APPROVER",
+	MANAGER: "MANAGER",
+} as const
+
+export interface PermissionDto {
+	user: UserDto
+	workspaceId: number
+	type: PermissionType
+}
+
+export interface UpsertPermissionDto {
+	username: string
+	workspaceId: number
+	type: PermissionType
+}
+
+export interface ListPermissionsParams {
+	workspaceId: number
+}
+
+export interface DeletePermissionParams {
+	username: string
+	workspaceId: number
+}
+
+const MOCK_LATENCY_MS = 300
+
+function delay() {
+	return new Promise((resolve) => setTimeout(resolve, MOCK_LATENCY_MS))
+}
+
+const users: UserDto[] = [
+	["noa.levi", "נועה לוי"],
+	["yossi.cohen", "יוסי כהן"],
+	["dana.mizrahi", "דנה מזרחי"],
+	["avi.peretz", "אבי פרץ"],
+	["michal.biton", "מיכל ביטון"],
+	["omer.friedman", "עומר פרידמן"],
+	["shira.avraham", "שירה אברהם"],
+	["itay.katz", "איתי כץ"],
+	["tamar.shapira", "תמר שפירא"],
+	["eitan.golan", "איתן גולן"],
+	["maya.dahan", "מאיה דהן"],
+	["roy.azoulay", "רועי אזולאי"],
+].map(([username, name]) => ({
+	username: username as string,
+	name: name as string,
+	email: `${username}@logi.co.il`,
+}))
+
+const permissions: PermissionDto[] = (
+	[
+		["noa.levi", PermissionType.MANAGER],
+		["yossi.cohen", PermissionType.APPROVER],
+		["dana.mizrahi", PermissionType.MEMBER],
+		["avi.peretz", PermissionType.MEMBER],
+		["michal.biton", PermissionType.APPROVER],
+	] as const
+).map(([username, type]) => ({
+	user: findUser(username),
+	workspaceId: 1,
+	type,
+}))
+
+function findUser(username: string) {
+	const user = users.find((u) => u.username === username)
+	if (!user) throw new Error(`משתמש ${username} לא נמצא`)
+	return user
+}
+
+export async function getAllUsers(): Promise<UserDto[]> {
+	await delay()
+	return [...users]
+}
+
+export async function listPermissions({
+	workspaceId,
+}: ListPermissionsParams): Promise<PermissionDto[]> {
+	await delay()
+	return permissions.filter((p) => p.workspaceId === workspaceId)
+}
+
+export async function upsertPermission({
+	data,
+}: {
+	data: UpsertPermissionDto
+}): Promise<PermissionDto> {
+	await delay()
+	const existing = permissions.find(
+		(p) =>
+			p.workspaceId === data.workspaceId && p.user.username === data.username,
+	)
+	if (existing) {
+		existing.type = data.type
+		return existing
+	}
+
+	const created: PermissionDto = {
+		user: findUser(data.username),
+		workspaceId: data.workspaceId,
+		type: data.type,
+	}
+	permissions.push(created)
+	return created
+}
+
+export async function deletePermission({
+	params,
+}: {
+	params: DeletePermissionParams
+}): Promise<void> {
+	await delay()
+	const index = permissions.findIndex(
+		(p) =>
+			p.workspaceId === params.workspaceId &&
+			p.user.username === params.username,
+	)
+	if (index !== -1) permissions.splice(index, 1)
+}
+
+export function getListPermissionsQueryKey(params: ListPermissionsParams) {
+	return ["listPermissions", params] as const
+}
+
+export function getGetAllUsersQueryKey() {
+	return ["getAllUsers"] as const
+}
