@@ -25,9 +25,6 @@ export function UserPermissionRow({
 
 	return (
 		<li className="flex items-center gap-3 border-b border-border px-4 py-3 last:border-b-0">
-			<span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary-soft font-semibold text-primary-strong">
-				{user.name.charAt(0)}
-			</span>
 			<div className="flex min-w-0 flex-1 flex-col gap-0.5">
 				<div className="flex items-center gap-2">
 					<span className="truncate font-medium" title={user.name}>
