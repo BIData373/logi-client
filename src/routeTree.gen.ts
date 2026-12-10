@@ -18,6 +18,7 @@ import { Route as AppOrdersRouteImport } from './routes/_app/orders'
 import { Route as AppProfileRouteImport } from './routes/_app/profile'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminCategoriesRouteImport } from './routes/admin/categories'
+import { Route as AdminPermissionsRouteImport } from './routes/admin/permissions'
 import { Route as AdminProductsRouteImport } from './routes/admin/products'
 import { Route as OrderCompletedOrderIdRouteImport } from './routes/order-completed/$orderId'
 import { Route as ProductsProductIdRouteImport } from './routes/products/$productId'
@@ -71,6 +72,11 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
 const AdminCategoriesRoute = AdminCategoriesRouteImport.update({
   id: '/categories',
   path: '/categories',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPermissionsRoute = AdminPermissionsRouteImport.update({
+  id: '/permissions',
+  path: '/permissions',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminProductsRoute = AdminProductsRouteImport.update({
@@ -142,6 +148,7 @@ export interface FileRoutesByFullPath {
   '/orders': typeof AppOrdersRoute
   '/profile': typeof AppProfileRoute
   '/admin/categories': typeof AdminCategoriesRouteWithChildren
+  '/admin/permissions': typeof AdminPermissionsRoute
   '/admin/products': typeof AdminProductsRouteWithChildren
   '/order-completed/$orderId': typeof OrderCompletedOrderIdRoute
   '/products/$productId': typeof ProductsProductIdRoute
@@ -162,6 +169,7 @@ export interface FileRoutesByTo {
   '/orders': typeof AppOrdersRoute
   '/profile': typeof AppProfileRoute
   '/admin/categories': typeof AdminCategoriesRouteWithChildren
+  '/admin/permissions': typeof AdminPermissionsRoute
   '/admin/products': typeof AdminProductsRouteWithChildren
   '/order-completed/$orderId': typeof OrderCompletedOrderIdRoute
   '/products/$productId': typeof ProductsProductIdRoute
@@ -183,6 +191,7 @@ export interface FileRoutesById {
   '/_app/orders': typeof AppOrdersRoute
   '/_app/profile': typeof AppProfileRoute
   '/admin/categories': typeof AdminCategoriesRouteWithChildren
+  '/admin/permissions': typeof AdminPermissionsRoute
   '/admin/products': typeof AdminProductsRouteWithChildren
   '/order-completed/$orderId': typeof OrderCompletedOrderIdRoute
   '/products/$productId': typeof ProductsProductIdRoute
@@ -206,6 +215,7 @@ export interface FileRouteTypes {
     | '/orders'
     | '/profile'
     | '/admin/categories'
+    | '/admin/permissions'
     | '/admin/products'
     | '/order-completed/$orderId'
     | '/products/$productId'
@@ -226,6 +236,7 @@ export interface FileRouteTypes {
     | '/orders'
     | '/profile'
     | '/admin/categories'
+    | '/admin/permissions'
     | '/admin/products'
     | '/order-completed/$orderId'
     | '/products/$productId'
@@ -246,6 +257,7 @@ export interface FileRouteTypes {
     | '/_app/orders'
     | '/_app/profile'
     | '/admin/categories'
+    | '/admin/permissions'
     | '/admin/products'
     | '/order-completed/$orderId'
     | '/products/$productId'
@@ -331,6 +343,13 @@ declare module '@tanstack/react-router' {
       path: '/categories'
       fullPath: '/admin/categories'
       preLoaderRoute: typeof AdminCategoriesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/permissions': {
+      id: '/admin/permissions'
+      path: '/permissions'
+      fullPath: '/admin/permissions'
+      preLoaderRoute: typeof AdminPermissionsRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/products': {
@@ -491,12 +510,14 @@ const AdminProductsRouteWithChildren = AdminProductsRoute._addFileChildren(
 
 interface AdminRouteChildren {
   AdminCategoriesRoute: typeof AdminCategoriesRouteWithChildren
+  AdminPermissionsRoute: typeof AdminPermissionsRoute
   AdminProductsRoute: typeof AdminProductsRouteWithChildren
   AdminIndexRoute: typeof AdminIndexRoute
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
   AdminCategoriesRoute: AdminCategoriesRouteWithChildren,
+  AdminPermissionsRoute: AdminPermissionsRoute,
   AdminProductsRoute: AdminProductsRouteWithChildren,
   AdminIndexRoute: AdminIndexRoute,
 }
