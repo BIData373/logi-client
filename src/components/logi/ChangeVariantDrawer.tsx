@@ -17,7 +17,7 @@ import useCart from "#/hooks/useCart"
 interface ChangeVariantDrawerProps {
 	cartItem: CartItemDto
 	open: boolean
-	onOpenChange: (open: boolean) => void
+	onOpenChange(open: boolean): void
 }
 
 export function ChangeVariantDrawer({
@@ -34,7 +34,9 @@ export function ChangeVariantDrawer({
 	)
 
 	function handleOpenChange(nextOpen: boolean) {
-		if (!nextOpen) setSelectedId(cartItem.variant.id)
+		if (!nextOpen) {
+			setSelectedId(cartItem.variant.id)
+		}
 		onOpenChange(nextOpen)
 	}
 
