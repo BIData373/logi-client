@@ -1,14 +1,19 @@
 import { useNavigate, useSearch } from "@tanstack/react-router"
-import { Search } from "lucide-react"
-import { type ChangeEvent, useState } from "react"
+import type { IFuseOptions } from "fuse.js"
+import { useState } from "react"
 import { useGetAllCategories, useGetAllProducts } from "#/api"
-import type { CategoryWithImageDto } from "#/api/model"
+import type { CategoryWithImageDto, ProductDto } from "#/api/model"
 import { useFuse } from "#/hooks/useFuse"
+import { FUSE_THRESHOLD } from "#/utils/fuse-utils"
 import { CategoryChip } from "../logi/CategoryChip"
 import { ProductCard } from "../logi/ProductCard"
-import { InputGroup, InputGroupAddon, InputGroupInput } from "../ui/input-group"
+import { SearchBar } from "../logi/SearchBar"
 
 const VISIBLE_CATEGORIES_COUNT = 3
+const FUSE_OPTIONS = {
+	keys: ["name"],
+	threshold: FUSE_THRESHOLD,
+} satisfies IFuseOptions<ProductDto>
 
 export default function AllProductsLayout() {
 	const navigate = useNavigate()
@@ -23,10 +28,7 @@ export default function AllProductsLayout() {
 	//
 	// TODO Also filter products by current selected category when backend includes category in productDto
 	const { data: allProducts = [] } = useGetAllProducts()
-	const filteredProducts = useFuse(allProducts, query, {
-		keys: ["name"],
-		threshold: 0.35,
-	})
+	const filteredProducts = useFuse(allProducts, query, FUSE_OPTIONS)
 
 	function handleMoveToProductPage(productId: number) {
 		navigate({
@@ -43,10 +45,6 @@ export default function AllProductsLayout() {
 		})
 	}
 
-	function handleOnSearchChange(e: ChangeEvent<HTMLInputElement>) {
-		setQuery(e.target.value)
-	}
-
 	function handleChangeActiveCategory(category: CategoryWithImageDto) {
 		navigate({
 			to: "/",
@@ -59,16 +57,7 @@ export default function AllProductsLayout() {
 
 	return (
 		<div className="flex flex-col gap-4 p-4">
-			<InputGroup className="bg-card">
-				<InputGroupInput
-					placeholder="חפש מוצר..."
-					value={query}
-					onChange={handleOnSearchChange}
-				/>
-				<InputGroupAddon>
-					<Search />
-				</InputGroupAddon>
-			</InputGroup>
+			<SearchBar value={query} placeholder="חפש מוצר..." onChange={setQuery} />
 			<div className="flex gap-2">
 				{categories.slice(0, VISIBLE_CATEGORIES_COUNT).map((category) => (
 					<CategoryChip

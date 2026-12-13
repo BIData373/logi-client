@@ -1,24 +1,31 @@
 import { Search } from "lucide-react"
+import { cn } from "#/lib/utils"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "../ui/input-group"
 
-interface AdminSearchBarProps {
+interface SearchBarProps {
 	value: string
 	placeholder: string
+	className?: string
 	onChange(value: string): void
 }
 
-export function AdminSearchBar({
+export function SearchBar({
 	value,
 	placeholder,
+	className,
 	onChange,
-}: AdminSearchBarProps) {
+}: SearchBarProps) {
+	function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
+		onChange(e.target.value)
+	}
+
 	return (
-		<InputGroup className="mb-4 h-10 max-w-sm shrink-0 rounded-md bg-card">
+		<InputGroup className={cn("bg-card", className)}>
 			<InputGroupInput
 				type="search"
 				placeholder={placeholder}
 				value={value}
-				onChange={(e) => onChange(e.target.value)}
+				onChange={handleChange}
 			/>
 			<InputGroupAddon>
 				<Search />
