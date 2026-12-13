@@ -34,6 +34,12 @@ export interface DeletePermissionParams {
 	workspaceId: number
 }
 
+const LEVEL_ORDER: PermissionType[] = [
+	PermissionType.MANAGER,
+	PermissionType.APPROVER,
+	PermissionType.MEMBER,
+]
+
 const MOCK_LATENCY_MS = 300
 
 function delay() {
@@ -88,7 +94,14 @@ export async function listPermissions({
 	workspaceId,
 }: ListPermissionsParams): Promise<PermissionDto[]> {
 	await delay()
-	return permissions.filter((p) => p.workspaceId === workspaceId)
+	// Ordering is the server's job (the client doesn't sort): mimic it here
+	return permissions
+		.filter((p) => p.workspaceId === workspaceId)
+		.sort(
+			(a, b) =>
+				LEVEL_ORDER.indexOf(a.type) - LEVEL_ORDER.indexOf(b.type) ||
+				a.user.name.localeCompare(b.user.name, "he"),
+		)
 }
 
 export async function upsertPermission({

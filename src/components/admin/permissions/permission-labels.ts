@@ -12,15 +12,12 @@ export const PERMISSION_PLURAL_LABEL: Record<PermissionType, string> = {
 	[PermissionType.MEMBER]: "חברים",
 }
 
-export const PERMISSION_ORDER: Record<PermissionType, number> = {
-	[PermissionType.MANAGER]: 0,
-	[PermissionType.APPROVER]: 1,
-	[PermissionType.MEMBER]: 2,
-}
-
-export const PERMISSION_TYPES = Object.values(PermissionType).sort(
-	(a, b) => PERMISSION_ORDER[a] - PERMISSION_ORDER[b],
-)
+// Order the permission levels are shown in (tabs, dropdowns)
+export const PERMISSION_TYPES: PermissionType[] = [
+	PermissionType.MANAGER,
+	PermissionType.APPROVER,
+	PermissionType.MEMBER,
+]
 
 export const PERMISSION_SELECT_ITEMS = PERMISSION_TYPES.map((value) => ({
 	value,

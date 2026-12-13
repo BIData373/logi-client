@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react"
 import { usePermissions } from "#/hooks/usePermissions"
-import type { PermissionDto, PermissionType } from "#/mocks/permissions"
+import type { PermissionType } from "#/mocks/permissions"
 import { Card } from "../../ui/card"
 import { Spinner } from "../../ui/spinner"
 import { Tabs, TabsList, TabsTrigger } from "../../ui/tabs"
@@ -8,23 +8,12 @@ import { CURRENT_USERNAME, CURRENT_WORKSPACE_ID } from "../current-user"
 import { getErrorMessage } from "../errors"
 import { PageHeader } from "../PageHeader"
 import { AddPermissionBar } from "./AddPermissionBar"
-import {
-	PERMISSION_ORDER,
-	PERMISSION_PLURAL_LABEL,
-	PERMISSION_TYPES,
-} from "./permission-labels"
+import { PERMISSION_PLURAL_LABEL, PERMISSION_TYPES } from "./permission-labels"
 import TabCount from "./TabCount"
 import { UserPermissionRow } from "./UserPermissionRow"
 
 const ALL_TAB = "ALL"
 type PermissionsTab = typeof ALL_TAB | PermissionType
-
-function sortPermissions(a: PermissionDto, b: PermissionDto) {
-	return (
-		PERMISSION_ORDER[a.type] - PERMISSION_ORDER[b.type] ||
-		a.user.name.localeCompare(b.user.name, "he")
-	)
-}
 
 export default function PermissionsAdminLayout() {
 	const {
@@ -39,9 +28,7 @@ export default function PermissionsAdminLayout() {
 
 	const visiblePermissions = useMemo(
 		() =>
-			permissions
-				.filter((p) => activeTab === ALL_TAB || p.type === activeTab)
-				.sort(sortPermissions),
+			permissions.filter((p) => activeTab === ALL_TAB || p.type === activeTab),
 		[permissions, activeTab],
 	)
 
