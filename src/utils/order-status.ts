@@ -7,3 +7,5 @@ export const ORDER_STATUS = {
 } as const
 
 export const PENDING_STATUS_PREFIX = "ממתין ל"
+
+export type OrderStatus = (typeof ORDER_STATUS)[keyof typeof ORDER_STATUS]

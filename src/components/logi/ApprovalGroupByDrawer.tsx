@@ -1,28 +1,12 @@
 import { cn } from "cn"
+import { Check } from "lucide-react"
 import {
-	Box,
-	Calendar,
-	Check,
-	type LucideIcon,
-	Ticket,
-	Users,
-} from "lucide-react"
-import type { GroupedBy } from "#/utils/order-grouping"
+	GROUP_BY_CONFIG,
+	GROUPED_BY_OPTIONS,
+	type GroupedBy,
+} from "#/utils/order-grouping"
 import { Button } from "../ui/button"
 import { Drawer, DrawerClose, DrawerContent, DrawerTitle } from "../ui/drawer"
-
-interface GroupByOption {
-	value: GroupedBy
-	label: string
-	icon: LucideIcon
-}
-
-const OPTIONS: GroupByOption[] = [
-	{ value: "created_by", label: "מזמין", icon: Users },
-	{ value: "product", label: "סוג מוצר", icon: Box },
-	{ value: "order_id", label: "מס' הזמנה", icon: Ticket },
-	{ value: "order_date", label: "תאריך הזמנה", icon: Calendar },
-]
 
 interface ApprovalGroupByDrawerProps {
 	open: boolean
@@ -49,30 +33,33 @@ export default function ApprovalGroupByDrawer({
 					<DrawerTitle className="mb-2 px-2 text-lg font-semibold">
 						קבץ לפי
 					</DrawerTitle>
-					{OPTIONS.map(({ value: option, label, icon: Icon }) => (
-						<button
-							key={option}
-							type="button"
-							aria-pressed={option === value}
-							onClick={() => onSelect(option)}
-							className={cn(
-								"flex h-12 shrink-0 items-center gap-3 rounded-md px-3 text-[15px] outline-none focus-visible:ring-2 focus-visible:ring-ring",
-								option === value && "bg-accent font-medium",
-							)}
-						>
-							<Icon
-								className="size-[22px] text-muted-foreground"
-								strokeWidth={1.75}
-							/>
-							{label}
-							{option === value && (
-								<Check
-									className="ms-auto size-5 text-primary-strong"
-									strokeWidth={2}
+					{GROUPED_BY_OPTIONS.map((option) => {
+						const { label, icon: Icon } = GROUP_BY_CONFIG[option]
+						return (
+							<button
+								key={option}
+								type="button"
+								aria-pressed={option === value}
+								onClick={() => onSelect(option)}
+								className={cn(
+									"flex h-12 shrink-0 items-center gap-3 rounded-md px-3 text-[15px] outline-none focus-visible:ring-2 focus-visible:ring-ring",
+									option === value && "bg-accent font-medium",
+								)}
+							>
+								<Icon
+									className="size-[22px] text-muted-foreground"
+									strokeWidth={1.75}
 								/>
-							)}
-						</button>
-					))}
+								{label}
+								{option === value && (
+									<Check
+										className="ms-auto size-5 text-primary-strong"
+										strokeWidth={2}
+									/>
+								)}
+							</button>
+						)
+					})}
 				</div>
 			</DrawerContent>
 		</Drawer>

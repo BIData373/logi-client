@@ -1,4 +1,3 @@
-import { cn } from "cn"
 import { Check, X } from "lucide-react"
 import type { ReactNode } from "react"
 import { Button } from "#/components/ui/button"
@@ -11,8 +10,7 @@ interface ApprovalItemProps {
 	details?: ReactNode
 	onApprove?(): void
 	onReject?(): void
-	approveLabel?: string
-	rejectLabel?: string
+	disabled?: boolean
 	className?: string
 }
 
@@ -21,25 +19,28 @@ export function ApprovalItem({
 	details,
 	onApprove,
 	onReject,
-	approveLabel = "אישור",
-	rejectLabel = "דחה",
+	disabled,
 	className,
 }: ApprovalItemProps) {
 	return (
-		<Card className={cn(className)}>
+		<Card className={className}>
 			<div className="flex flex-col gap-3 p-4">
 				<OrderLineItem {...item} />
 				{details}
 			</div>
 			<Separator />
 			<div className="grid grid-cols-2 gap-3 p-4">
-				<Button variant="destructive-soft" onClick={onReject}>
+				<Button
+					variant="destructive-soft"
+					disabled={disabled}
+					onClick={onReject}
+				>
 					<X strokeWidth={2} />
-					{rejectLabel}
+					דחה
 				</Button>
-				<Button variant="success" onClick={onApprove}>
+				<Button variant="success" disabled={disabled} onClick={onApprove}>
 					<Check strokeWidth={2} />
-					{approveLabel}
+					אישור
 				</Button>
 			</div>
 		</Card>

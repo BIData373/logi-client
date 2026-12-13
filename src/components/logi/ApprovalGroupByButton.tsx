@@ -1,6 +1,6 @@
+import { useDisclosure } from "@mantine/hooks"
 import { useNavigate, useSearch } from "@tanstack/react-router"
 import { ListFilter } from "lucide-react"
-import { useState } from "react"
 import type { GroupedBy } from "#/utils/order-grouping"
 import ApprovalGroupByDrawer from "./ApprovalGroupByDrawer"
 import IconButton from "./IconButton"
@@ -8,11 +8,7 @@ import IconButton from "./IconButton"
 export default function ApprovalGroupByButton() {
 	const navigate = useNavigate()
 	const { groupBy } = useSearch({ from: "/_app/approvals" })
-	const [open, setOpen] = useState(false)
-
-	function handleOpen() {
-		setOpen(true)
-	}
+	const [opened, { open, close, toggle }] = useDisclosure(false)
 
 	function handleSelect(value: GroupedBy) {
 		navigate({
@@ -20,15 +16,15 @@ export default function ApprovalGroupByButton() {
 			search: { groupBy: value },
 			replace: true,
 		})
-		setOpen(false)
+		close()
 	}
 
 	return (
 		<>
-			<IconButton icon={ListFilter} aria-label="קבץ לפי" onClick={handleOpen} />
+			<IconButton icon={ListFilter} aria-label="קבץ לפי" onClick={open} />
 			<ApprovalGroupByDrawer
-				open={open}
-				onOpenChange={setOpen}
+				open={opened}
+				onOpenChange={toggle}
 				value={groupBy}
 				onSelect={handleSelect}
 			/>
