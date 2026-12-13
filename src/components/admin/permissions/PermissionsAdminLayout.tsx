@@ -13,6 +13,7 @@ import {
 	PERMISSION_PLURAL_LABEL,
 	PERMISSION_TYPES,
 } from "./permission-labels"
+import TabCount from "./TabCount"
 import { UserPermissionRow } from "./UserPermissionRow"
 
 const ALL_TAB = "ALL"
@@ -76,12 +77,12 @@ export default function PermissionsAdminLayout() {
 					<TabsList className="w-fit">
 						<TabsTrigger value={ALL_TAB}>
 							הכל
-							<TabCount count={permissions.length} />
+							<TabCount>{permissions.length}</TabCount>
 						</TabsTrigger>
 						{PERMISSION_TYPES.map((type) => (
 							<TabsTrigger key={type} value={type}>
 								{PERMISSION_PLURAL_LABEL[type]}
-								<TabCount count={countOf(type)} />
+								<TabCount>{countOf(type)}</TabCount>
 							</TabsTrigger>
 						))}
 					</TabsList>
@@ -113,13 +114,5 @@ export default function PermissionsAdminLayout() {
 				</Card>
 			</div>
 		</>
-	)
-}
-
-function TabCount({ count }: { count: number }) {
-	return (
-		<span className="rounded-full bg-secondary px-1.5 text-xs text-muted-foreground">
-			{count}
-		</span>
 	)
 }
