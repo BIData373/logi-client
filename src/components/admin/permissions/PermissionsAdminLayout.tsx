@@ -1,3 +1,4 @@
+import { countBy } from "lodash"
 import { useMemo, useState } from "react"
 import { usePermissions } from "#/hooks/usePermissions"
 import type { PermissionType } from "#/mocks/permissions"
@@ -26,15 +27,9 @@ export default function PermissionsAdminLayout() {
 	} = usePermissions(CURRENT_WORKSPACE_ID)
 	const [activeTab, setActiveTab] = useState<PermissionsTab>(ALL_TAB)
 
-	const visiblePermissions = useMemo(
-		() =>
-			permissions.filter((p) => activeTab === ALL_TAB || p.type === activeTab),
-		[permissions, activeTab],
+	const visiblePermissions = permissions.filter(
+		(p) => activeTab === ALL_TAB || p.type === activeTab,
 	)
-
-	function countOf(type: PermissionType) {
-		return permissions.filter((p) => p.type === type).length
-	}
 
 	return (
 		<>
@@ -69,7 +64,7 @@ export default function PermissionsAdminLayout() {
 						{PERMISSION_TYPES.map((type) => (
 							<TabsTrigger key={type} value={type}>
 								{PERMISSION_PLURAL_LABEL[type]}
-								<TabCount>{countOf(type)}</TabCount>
+								<TabCount>{countBy(permissions, "type")[type]}</TabCount>
 							</TabsTrigger>
 						))}
 					</TabsList>
