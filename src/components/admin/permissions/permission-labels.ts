@@ -1,15 +1,23 @@
 import { PermissionType } from "#/mocks/permissions"
 
-export const PERMISSION_LABEL: Record<PermissionType, string> = {
-	[PermissionType.MANAGER]: "מנהל",
-	[PermissionType.APPROVER]: "גורם מאשר",
-	[PermissionType.MEMBER]: "חבר",
+interface PermissionLabels {
+	singular: string
+	plural: string
 }
 
-export const PERMISSION_PLURAL_LABEL: Record<PermissionType, string> = {
-	[PermissionType.MANAGER]: "מנהלים",
-	[PermissionType.APPROVER]: "גורמים מאשרים",
-	[PermissionType.MEMBER]: "חברים",
+export const PERMISSION_LABELS: Record<PermissionType, PermissionLabels> = {
+	[PermissionType.MANAGER]: {
+		singular: "מנהל",
+		plural: "מנהלים",
+	},
+	[PermissionType.APPROVER]: {
+		singular: "גורם מאשר",
+		plural: "גורמים מאשרים",
+	},
+	[PermissionType.MEMBER]: {
+		singular: "חבר",
+		plural: "חברים",
+	},
 }
 
 // Order the permission levels are shown in (tabs, dropdowns)
@@ -21,5 +29,5 @@ export const PERMISSION_TYPES: PermissionType[] = [
 
 export const PERMISSION_SELECT_ITEMS = PERMISSION_TYPES.map((value) => ({
 	value,
-	label: PERMISSION_LABEL[value],
+	label: PERMISSION_LABELS[value].singular,
 }))

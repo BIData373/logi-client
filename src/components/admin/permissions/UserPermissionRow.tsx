@@ -1,16 +1,16 @@
 import { cn } from "cn"
 import { Trash2 } from "lucide-react"
-import type { PermissionDto, PermissionType } from "#/mocks/permissions"
 import { Badge } from "../../ui/badge"
 import { Button } from "../../ui/button"
 import { PermissionSelect } from "./PermissionSelect"
+import type { PermissionDto, PermissionType } from "#/mocks/permissions"
 
 interface UserPermissionRowProps {
 	permission: PermissionDto
 	isCurrentUser: boolean
 	disabled?: boolean
-	onTypeChange(permission: PermissionDto, type: PermissionType): void
-	onDelete(permission: PermissionDto): void
+	onTypeChange(type: PermissionType): void
+	onDelete(): void
 }
 
 export function UserPermissionRow({
@@ -45,7 +45,7 @@ export function UserPermissionRow({
 			<PermissionSelect
 				value={type}
 				disabled={locked}
-				onChange={(t) => onTypeChange(permission, t)}
+				onChange={onTypeChange}
 			/>
 			<Button
 				variant="destructive-soft"
@@ -54,7 +54,7 @@ export function UserPermissionRow({
 				title="הסרת הרשאות"
 				disabled={locked}
 				className={cn(isCurrentUser && "invisible")}
-				onClick={() => onDelete(permission)}
+				onClick={onDelete}
 			>
 				<Trash2 />
 			</Button>

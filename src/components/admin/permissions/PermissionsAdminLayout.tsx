@@ -1,7 +1,7 @@
 import { countBy } from "lodash"
-import { useMemo, useState } from "react"
+import { useState } from "react"
+import { Badge } from "#/components/ui/badge"
 import { usePermissions } from "#/hooks/usePermissions"
-import type { PermissionType } from "#/mocks/permissions"
 import { Card } from "../../ui/card"
 import { Spinner } from "../../ui/spinner"
 import { Tabs, TabsList, TabsTrigger } from "../../ui/tabs"
@@ -9,12 +9,17 @@ import { CURRENT_USERNAME, CURRENT_WORKSPACE_ID } from "../current-user"
 import { getErrorMessage } from "../errors"
 import { PageHeader } from "../PageHeader"
 import { AddPermissionBar } from "./AddPermissionBar"
-import { PERMISSION_PLURAL_LABEL, PERMISSION_TYPES } from "./permission-labels"
-import TabCount from "./TabCount"
+import { PERMISSION_LABELS, PERMISSION_TYPES } from "./permission-labels"
+import type { PermissionType } from "#/mocks/permissions"
 import { UserPermissionRow } from "./UserPermissionRow"
 
 const ALL_TAB = "ALL"
 type PermissionsTab = typeof ALL_TAB | PermissionType
+const TABS: PermissionsTab[] = [ALL_TAB, ...PERMISSION_TYPES]
+
+function isPermissionsTab(value: unknown): value is PermissionsTab {
+	return TABS.some((tab) => tab === value)
+}
 
 export default function PermissionsAdminLayout() {
 	const {
@@ -30,6 +35,8 @@ export default function PermissionsAdminLayout() {
 	const visiblePermissions = permissions.filter(
 		(p) => activeTab === ALL_TAB || p.type === activeTab,
 	)
+
+	const permissionCounts = countBy(permissions, "type")
 
 	return (
 		<>
@@ -54,17 +61,21 @@ export default function PermissionsAdminLayout() {
 
 				<Tabs
 					value={activeTab}
-					onValueChange={(tab) => setActiveTab(tab as PermissionsTab)}
+					onValueChange={(tab) => {
+						if (isPermissionsTab(tab)) {
+							setActiveTab(tab)
+						}
+					}}
 				>
 					<TabsList className="w-fit">
 						<TabsTrigger value={ALL_TAB}>
 							הכל
-							<TabCount>{permissions.length}</TabCount>
+							<Badge variant="secondary">{permissions.length}</Badge>
 						</TabsTrigger>
 						{PERMISSION_TYPES.map((type) => (
 							<TabsTrigger key={type} value={type}>
-								{PERMISSION_PLURAL_LABEL[type]}
-								<TabCount>{countBy(permissions, "type")[type]}</TabCount>
+								{PERMISSION_LABELS[type].plural}
+								<Badge variant="secondary">{permissionCounts[type]}</Badge>
 							</TabsTrigger>
 						))}
 					</TabsList>
@@ -87,8 +98,10 @@ export default function PermissionsAdminLayout() {
 									permission={permission}
 									isCurrentUser={permission.user.username === CURRENT_USERNAME}
 									disabled={isPending}
-									onTypeChange={(p, type) => grantPermission(p.user, type)}
-									onDelete={(p) => revokePermission(p.user)}
+									onTypeChange={(type) =>
+										grantPermission(permission.user, type)
+									}
+									onDelete={() => revokePermission(permission.user)}
 								/>
 							))}
 						</ul>
