@@ -38,7 +38,7 @@ function AppLayout() {
 	}
 
 	return (
-		<div className="flex h-screen flex-col" dir="rtl">
+		<div className="flex h-screen flex-col">
 			<Header
 				title={title}
 				onMenu={handleOpenDrawer}

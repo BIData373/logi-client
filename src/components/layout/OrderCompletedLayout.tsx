@@ -21,7 +21,7 @@ export default function OrderCompletedLayout() {
 
 	return (
 		!isLoading && (
-			<div className="flex flex-col h-screen" dir="rtl">
+			<div className="flex flex-col h-screen">
 				<div className="flex flex-col flex-1 gap-4 pt-20 items-center p-4">
 					<CheckCircle2 className="size-30 text-primary" strokeWidth={1} />
 					<h1 className="text-3xl font-medium leading-2">תודה רבה!</h1>
