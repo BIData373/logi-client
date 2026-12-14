@@ -41,22 +41,25 @@ export function AddPermissionBar({
 	const { data: users = [] } = useAllUsers()
 	const [selectedUser, setSelectedUser] = useState<UserDto | null>(null)
 	const [type, setType] = useState<PermissionType>(PermissionType.MEMBER)
-
-	const existing = permissions.find(
-		(p) => p.user.username === selectedUser?.username,
-	)
+	const existing = findPermission(selectedUser)
 	const isSelf = selectedUser?.username === currentUsername
+	const isAddButtonDisabled =
+		disabled || !selectedUser || isSelf || existing?.type === type
+
+	function findPermission(user: UserDto | null) {
+		return permissions.find((p) => p.user.username === user?.username)
+	}
 
 	function handleUserChange(user: UserDto | null) {
 		setSelectedUser(user)
-		const userPermission = permissions.find(
-			(p) => p.user.username === user?.username,
-		)
+		const userPermission = findPermission(user)
 		setType(userPermission?.type ?? PermissionType.MEMBER)
 	}
 
 	function handleSubmit() {
-		if (!selectedUser) return
+		if (!selectedUser) {
+			return
+		}
 		onSubmit(selectedUser, type)
 		handleUserChange(null)
 	}
@@ -100,12 +103,7 @@ export function AddPermissionBar({
 				onChange={setType}
 			/>
 
-			<Button
-				disabled={
-					disabled || !selectedUser || isSelf || existing?.type === type
-				}
-				onClick={handleSubmit}
-			>
+			<Button disabled={isAddButtonDisabled} onClick={handleSubmit}>
 				{existing ? (
 					"עדכון"
 				) : (
