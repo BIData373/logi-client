@@ -4,11 +4,11 @@ import { z } from "zod"
 import { CAN_APPROVE_ORDERS } from "#/components/admin/current-user"
 import ApprovalsLayout from "#/components/layout/ApprovalsLayout"
 import ApprovalGroupByButton from "#/components/logi/ApprovalGroupByButton"
-import { GROUPED_BY_OPTIONS } from "#/utils/order-grouping"
+import { GroupedBy } from "#/utils/order-grouping"
 import { pageTitle } from "#/utils/page-title"
 
 const ApprovalsSearchParamsSchema = z.object({
-	groupBy: z.enum(GROUPED_BY_OPTIONS).default("product"),
+	groupBy: z.enum(GroupedBy).default(GroupedBy.PRODUCT),
 })
 
 const staticData = {

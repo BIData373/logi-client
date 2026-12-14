@@ -1,10 +1,9 @@
-import { cn } from "cn"
-import { Check } from "lucide-react"
 import {
 	GROUP_BY_CONFIG,
 	GROUPED_BY_OPTIONS,
 	type GroupedBy,
 } from "#/utils/order-grouping"
+import GroupByOption from "../logi/GroupByOption"
 import { Button } from "../ui/button"
 import { Drawer, DrawerClose, DrawerContent, DrawerTitle } from "../ui/drawer"
 
@@ -34,30 +33,13 @@ export default function ApprovalGroupByDrawer({
 						קבץ לפי
 					</DrawerTitle>
 					{GROUPED_BY_OPTIONS.map((option) => {
-						const { label, icon: Icon } = GROUP_BY_CONFIG[option]
 						return (
-							<button
+							<GroupByOption
 								key={option}
-								type="button"
-								aria-pressed={option === value}
+								config={GROUP_BY_CONFIG[option]}
+								isSelected={option === value}
 								onClick={() => onSelect(option)}
-								className={cn(
-									"flex h-12 shrink-0 items-center gap-3 rounded-md px-3 text-[15px] outline-none focus-visible:ring-2 focus-visible:ring-ring",
-									option === value && "bg-accent font-medium",
-								)}
-							>
-								<Icon
-									className="size-[22px] text-muted-foreground"
-									strokeWidth={1.75}
-								/>
-								{label}
-								{option === value && (
-									<Check
-										className="ms-auto size-5 text-primary-strong"
-										strokeWidth={2}
-									/>
-								)}
-							</button>
+							/>
 						)
 					})}
 				</div>

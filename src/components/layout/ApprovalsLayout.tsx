@@ -26,13 +26,18 @@ export default function ApprovalsLayout() {
 		.flatMap((order) => order.orderItems)
 		.filter((item) => item.status === ORDER_STATUS.pendingApproval)
 
+	// split orders into groups (by order id, product id, etc..)
 	const groups = groupBy(pendingItems, GROUP_BY_CONFIG[groupedBy].getKey)
 
-	return isLoading ? (
-		<div className="flex justify-center p-12">
-			<Spinner className="size-6" />
-		</div>
-	) : (
+	if (isLoading) {
+		return (
+			<div className="flex justify-center p-12">
+				<Spinner className="size-6" />
+			</div>
+		)
+	}
+
+	return (
 		<div className="flex flex-col gap-2 p-4">
 			{error && (
 				<p className="text-center text-destructive-strong">

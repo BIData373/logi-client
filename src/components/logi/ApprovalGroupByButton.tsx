@@ -8,7 +8,7 @@ import IconButton from "./IconButton"
 export default function ApprovalGroupByButton() {
 	const navigate = useNavigate()
 	const { groupBy } = useSearch({ from: "/_app/approvals" })
-	const [opened, { open, close, toggle }] = useDisclosure(false)
+	const [opened, handlers] = useDisclosure(false)
 
 	function handleSelect(value: GroupedBy) {
 		navigate({
@@ -16,15 +16,19 @@ export default function ApprovalGroupByButton() {
 			search: { groupBy: value },
 			replace: true,
 		})
-		close()
+		handlers.close()
 	}
 
 	return (
 		<>
-			<IconButton icon={ListFilter} aria-label="קבץ לפי" onClick={open} />
+			<IconButton
+				icon={ListFilter}
+				aria-label="קבץ לפי"
+				onClick={handlers.open}
+			/>
 			<ApprovalGroupByDrawer
 				open={opened}
-				onOpenChange={toggle}
+				onOpenChange={handlers.set}
 				value={groupBy}
 				onSelect={handleSelect}
 			/>
