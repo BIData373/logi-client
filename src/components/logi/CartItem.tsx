@@ -1,3 +1,4 @@
+import { useDisclosure } from "@mantine/hooks"
 import { cn } from "cn"
 import { Repeat, Trash2 } from "lucide-react"
 import type { CartItemDto } from "#/api/model"
@@ -5,25 +6,25 @@ import { Button } from "#/components/ui/button"
 import { Card } from "#/components/ui/card"
 import { Separator } from "#/components/ui/separator"
 import useCart from "#/hooks/useCart"
+import { ChangeVariantDrawer } from "./ChangeVariantDrawer"
 import { OrderLineItem } from "./OrderLineItem"
 import { QuantityStepper } from "./QuantityStepper"
 
 interface CartItemProps {
 	cartItem: CartItemDto
-	onVariantChange?: (label: string, value: string) => void
-	onReplaceVariant?: () => void
 	className?: string
 }
 
 export function CartItem({ cartItem, className }: CartItemProps) {
 	const { changeCartItemQuantity, deleteCartItem } = useCart()
+	const [variantDrawerOpened, variantDrawerHandlers] = useDisclosure(false)
 
 	function handleDelete() {
 		deleteCartItem(cartItem.id)
 	}
 
 	function handleChangeVariant() {
-		// TODO
+		variantDrawerHandlers.open()
 	}
 
 	function handleChangeQuantity(quantity: number) {
@@ -50,6 +51,11 @@ export function CartItem({ cartItem, className }: CartItemProps) {
 					onValueChange={handleChangeQuantity}
 				/>
 			</div>
+			<ChangeVariantDrawer
+				cartItem={cartItem}
+				open={variantDrawerOpened}
+				onOpenChange={variantDrawerHandlers.set}
+			/>
 		</Card>
 	)
 }
