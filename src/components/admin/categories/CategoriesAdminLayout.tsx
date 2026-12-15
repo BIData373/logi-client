@@ -1,13 +1,15 @@
-import { Outlet } from "@tanstack/react-router"
-import { Plus } from "lucide-react"
+import type { IFuseOptions } from "fuse.js"
 import { useGetAllCategories } from "#/api"
+import type { CategoryWithImageDto } from "#/api/model"
 import { useCategoryActions } from "#/hooks/useCategoryActions"
-import { Button } from "../../ui/button"
-import { Card } from "../../ui/card"
-import { Spinner } from "../../ui/spinner"
-import { getErrorMessage } from "../errors"
-import { PageHeader } from "../PageHeader"
+import { FUSE_THRESHOLD } from "#/utils/fuse-utils"
+import { AdminListLayout } from "../AdminListLayout"
 import { CategoriesTable } from "./CategoriesTable"
+
+const FUSE_OPTIONS = {
+	keys: ["name", "slug"],
+	threshold: FUSE_THRESHOLD,
+} satisfies IFuseOptions<CategoryWithImageDto>
 
 export default function CategoriesAdminLayout() {
 	const { data: categories = [], isLoading, error } = useGetAllCategories()
@@ -15,41 +17,24 @@ export default function CategoriesAdminLayout() {
 		useCategoryActions()
 
 	return (
-		<>
-			<PageHeader
-				title="קטגוריות"
-				description="ניהול קטגוריות המוצרים"
-				actions={
-					<Button onClick={openCreateDialog}>
-						<Plus />
-						קטגוריה חדשה
-					</Button>
-				}
-			/>
-
-			<Card className="min-h-0">
-				{isLoading ? (
-					<div className="flex justify-center p-12">
-						<Spinner className="size-6" />
-					</div>
-				) : error ? (
-					<p className="p-8 text-center text-destructive-strong">
-						{getErrorMessage(error)}
-					</p>
-				) : categories.length === 0 ? (
-					<p className="p-12 text-center text-muted-foreground">
-						אין קטגוריות עדיין
-					</p>
-				) : (
-					<CategoriesTable
-						categories={categories}
-						onEdit={openEditDialog}
-						onDelete={openDeleteDialog}
-					/>
-				)}
-			</Card>
-
-			<Outlet />
-		</>
+		<AdminListLayout
+			title="קטגוריות"
+			description="ניהול קטגוריות המוצרים"
+			createLabel="קטגוריה חדשה"
+			searchPlaceholder="חיפוש קטגוריה..."
+			emptyMessage="אין קטגוריות עדיין"
+			items={categories}
+			isLoading={isLoading}
+			error={error}
+			fuseOptions={FUSE_OPTIONS}
+			onCreate={openCreateDialog}
+			renderTable={(filtered) => (
+				<CategoriesTable
+					categories={filtered}
+					onEdit={openEditDialog}
+					onDelete={openDeleteDialog}
+				/>
+			)}
+		/>
 	)
 }
