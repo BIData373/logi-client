@@ -126,7 +126,7 @@ export const getCreateVariantMockHandler = (
 	options?: RequestHandlerOptions,
 ) => {
 	return http.post<{ productId: string }, CreateVariantDto>(
-		"http://localhost:3000//variants/:productId",
+		"http://localhost:3000/variants/:productId",
 		async (
 			info: Parameters<
 				HttpResponseResolver<{ productId: string }, CreateVariantDto>
@@ -154,7 +154,7 @@ export const getGetVariantByIdMockHandler = (
 	options?: RequestHandlerOptions,
 ) => {
 	return http.get<{ id: string }>(
-		"http://localhost:3000//variants/:id",
+		"http://localhost:3000/variants/:id",
 		async (info: Parameters<HttpResponseResolver<{ id: string }>>[0]) => {
 			return HttpResponse.json(
 				overrideResponse !== undefined
@@ -180,7 +180,7 @@ export const getUpdateVariantMockHandler = (
 	options?: RequestHandlerOptions,
 ) => {
 	return http.patch<{ id: string }, UpdateVariantDto>(
-		"http://localhost:3000//variants/:id",
+		"http://localhost:3000/variants/:id",
 		async (
 			info: Parameters<
 				HttpResponseResolver<{ id: string }, UpdateVariantDto>
@@ -208,7 +208,7 @@ export const getDeleteVariantMockHandler = (
 	options?: RequestHandlerOptions,
 ) => {
 	return http.delete<{ id: string }>(
-		"http://localhost:3000//variants/:id",
+		"http://localhost:3000/variants/:id",
 		async (info: Parameters<HttpResponseResolver<{ id: string }>>[0]) => {
 			return HttpResponse.json(
 				overrideResponse !== undefined

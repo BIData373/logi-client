@@ -33,7 +33,7 @@ export const getCreateImageMockHandler = (
 	options?: RequestHandlerOptions,
 ) => {
 	return http.post<PathParams, CreateImageDto>(
-		"http://localhost:3000//images",
+		"http://localhost:3000/images",
 		async (
 			info: Parameters<HttpResponseResolver<PathParams, CreateImageDto>>[0],
 		) => {

@@ -212,7 +212,7 @@ export const getCreateOrderMockHandler = (
 	options?: RequestHandlerOptions,
 ) => {
 	return http.post<PathParams, CreateOrderDto>(
-		"http://localhost:3000//orders",
+		"http://localhost:3000/orders",
 		async (
 			info: Parameters<HttpResponseResolver<PathParams, CreateOrderDto>>[0],
 		) => {
@@ -238,7 +238,7 @@ export const getGetOrderByIdMockHandler = (
 	options?: RequestHandlerOptions,
 ) => {
 	return http.get<{ id: string }>(
-		"http://localhost:3000//orders/:id",
+		"http://localhost:3000/orders/:id",
 		async (info: Parameters<HttpResponseResolver<{ id: string }>>[0]) => {
 			return HttpResponse.json(
 				overrideResponse !== undefined
@@ -264,7 +264,7 @@ export const getUpdateOrderMockHandler = (
 	options?: RequestHandlerOptions,
 ) => {
 	return http.patch<{ id: string }, UpdateOrderDto>(
-		"http://localhost:3000//orders/:id",
+		"http://localhost:3000/orders/:id",
 		async (
 			info: Parameters<HttpResponseResolver<{ id: string }, UpdateOrderDto>>[0],
 		) => {
@@ -290,7 +290,7 @@ export const getDeleteOrderMockHandler = (
 	options?: RequestHandlerOptions,
 ) => {
 	return http.delete<{ id: string }>(
-		"http://localhost:3000//orders/:id",
+		"http://localhost:3000/orders/:id",
 		async (info: Parameters<HttpResponseResolver<{ id: string }>>[0]) => {
 			return HttpResponse.json(
 				overrideResponse !== undefined

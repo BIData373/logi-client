@@ -16,7 +16,10 @@ export default defineConfig({
 			mock: {
 				indexMockFiles: true,
 				generators: [
-					{ type: "msw", baseUrl: new URL(API_PREFIX, API_URL).toString() },
+					{
+						type: "msw",
+						baseUrl: new URL(API_PREFIX, API_URL).toString().replace(/\/$/, ""),
+					},
 				],
 			},
 			namingConvention: "kebab-case",

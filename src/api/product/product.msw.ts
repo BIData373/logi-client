@@ -145,7 +145,7 @@ export const getCreateProductMockHandler = (
 	options?: RequestHandlerOptions,
 ) => {
 	return http.post<PathParams, CreateProductDto>(
-		"http://localhost:3000//products",
+		"http://localhost:3000/products",
 		async (
 			info: Parameters<HttpResponseResolver<PathParams, CreateProductDto>>[0],
 		) => {
@@ -171,7 +171,7 @@ export const getGetAllProductsMockHandler = (
 	options?: RequestHandlerOptions,
 ) => {
 	return http.get(
-		"http://localhost:3000//products",
+		"http://localhost:3000/products",
 		async (info: Parameters<HttpResponseResolver>[0]) => {
 			return HttpResponse.json(
 				overrideResponse !== undefined
@@ -195,7 +195,7 @@ export const getGetProductByIdMockHandler = (
 	options?: RequestHandlerOptions,
 ) => {
 	return http.get<{ id: string }>(
-		"http://localhost:3000//products/:id",
+		"http://localhost:3000/products/:id",
 		async (info: Parameters<HttpResponseResolver<{ id: string }>>[0]) => {
 			return HttpResponse.json(
 				overrideResponse !== undefined
@@ -221,7 +221,7 @@ export const getUpdateProductMockHandler = (
 	options?: RequestHandlerOptions,
 ) => {
 	return http.patch<{ id: string }, UpdateProductDto>(
-		"http://localhost:3000//products/:id",
+		"http://localhost:3000/products/:id",
 		async (
 			info: Parameters<
 				HttpResponseResolver<{ id: string }, UpdateProductDto>
@@ -249,7 +249,7 @@ export const getDeleteProductMockHandler = (
 	options?: RequestHandlerOptions,
 ) => {
 	return http.delete<{ id: string }>(
-		"http://localhost:3000//products/:id",
+		"http://localhost:3000/products/:id",
 		async (info: Parameters<HttpResponseResolver<{ id: string }>>[0]) => {
 			return HttpResponse.json(
 				overrideResponse !== undefined
