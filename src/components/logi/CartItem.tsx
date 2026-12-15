@@ -12,8 +12,6 @@ import { QuantityStepper } from "./QuantityStepper"
 
 interface CartItemProps {
 	cartItem: CartItemDto
-	onVariantChange?(label: string, value: string): void
-	onReplaceVariant?(): void
 	className?: string
 }
 

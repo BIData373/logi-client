@@ -25,7 +25,8 @@ export function ChangeVariantDrawer({
 	open,
 	onOpenChange,
 }: ChangeVariantDrawerProps) {
-	const { changeCartItemVariant, isUpdating } = useCart()
+	const { changeCartItemVariant, isUpdating, updateError, resetUpdateError } =
+		useCart()
 	const [selectedId, setSelectedId] = useState(cartItem.variant.id)
 
 	const { data: product, isLoading } = useGetProductById(
@@ -36,13 +37,18 @@ export function ChangeVariantDrawer({
 	function handleOpenChange(nextOpen: boolean) {
 		if (!nextOpen) {
 			setSelectedId(cartItem.variant.id)
+			resetUpdateError()
 		}
 		onOpenChange(nextOpen)
 	}
 
 	// NOTE: doesn't work yet the backend doesn't support changing variants (see useCart)
-	function handleConfirm() {
-		changeCartItemVariant(cartItem.id, selectedId)
+	async function handleConfirm() {
+		try {
+			await changeCartItemVariant(cartItem.id, selectedId)
+		} catch {
+			return
+		}
 		handleOpenChange(false)
 	}
 
@@ -63,6 +69,11 @@ export function ChangeVariantDrawer({
 						/>
 					)}
 				</div>
+				{updateError && (
+					<p className="px-4 text-center text-destructive text-sm">
+						שגיאה בהחלפת הדגם, נסה שוב
+					</p>
+				)}
 				<DrawerFooter>
 					<DrawerClose render={<Button variant="ghost" />}>ביטול</DrawerClose>
 					<Button

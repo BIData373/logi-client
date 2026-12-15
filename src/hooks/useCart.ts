@@ -12,7 +12,7 @@ export default function useCart() {
 	const cartMutationOptions = {
 		mutation: {
 			onSuccess: (cartItem: CartItemDto) => {
-				queryClient.invalidateQueries({
+				return queryClient.invalidateQueries({
 					queryKey: getGetUserCartQueryKey({ id: cartItem.createdBy }),
 				})
 			},
@@ -28,6 +28,7 @@ export default function useCart() {
 
 	const {
 		mutate: updateCartItem,
+		mutateAsync: updateCartItemAsync,
 		isPending: isUpdating,
 		error: updateError,
 		reset: resetUpdateError,
@@ -60,7 +61,7 @@ export default function useCart() {
 	}
 
 	function changeCartItemVariant(cartItemId: number, _variantId: number) {
-		return updateCartItem({
+		return updateCartItemAsync({
 			pathParams: {
 				id: cartItemId,
 			},
