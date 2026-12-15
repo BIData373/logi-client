@@ -1,3 +1,4 @@
+import { DirectionProvider } from "@base-ui/react/direction-provider"
 import { TanStackDevtools } from "@tanstack/react-devtools"
 import { createRootRoute, HeadContent, Outlet } from "@tanstack/react-router"
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools"
@@ -15,7 +16,9 @@ function RootComponent() {
 	return (
 		<>
 			<HeadContent />
-			<Outlet />
+			<DirectionProvider direction="rtl">
+				<Outlet />
+			</DirectionProvider>
 			{IS_DEV && (
 				<TanStackDevtools
 					config={{

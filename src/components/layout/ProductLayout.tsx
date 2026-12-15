@@ -22,7 +22,7 @@ export default function ProductLayout() {
 	}
 
 	return (
-		<div className="flex flex-col h-screen" dir="rtl">
+		<div className="flex flex-col h-screen">
 			<Header
 				title=""
 				variant="back"

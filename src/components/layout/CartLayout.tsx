@@ -23,7 +23,7 @@ export default function CartLayout() {
 
 	return (
 		!isLoading && (
-			<div className="flex flex-col h-screen" dir="rtl">
+			<div className="flex flex-col h-screen">
 				<Header variant="back" title="העגלה שלי" />
 				<div className="flex flex-col gap-2 p-4 flex-1 overflow-y-scroll">
 					<Card className="shrink-0">

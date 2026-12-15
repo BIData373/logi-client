@@ -20,10 +20,7 @@ export default function NavDrawer({ open, onOpenChange }: NavDrawerProps) {
 	return (
 		<Drawer swipeDirection="right" open={open} onOpenChange={onOpenChange}>
 			<DrawerContent className="shadow-raised">
-				<DrawerHeader
-					className="flex-row items-center gap-3 px-4 py-5"
-					dir="rtl"
-				>
+				<DrawerHeader className="flex-row items-center gap-3 px-4 py-5">
 					<img
 						src="/373.png"
 						alt=""
@@ -34,7 +31,7 @@ export default function NavDrawer({ open, onOpenChange }: NavDrawerProps) {
 					</DrawerTitle>
 				</DrawerHeader>
 				<Separator />
-				<nav className="flex flex-col gap-1 p-2" dir="rtl">
+				<nav className="flex flex-col gap-1 p-2">
 					{routesWithMeta.map(({ to, icon: Icon, label }) => (
 						<Link
 							key={to}
