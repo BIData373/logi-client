@@ -2,6 +2,7 @@ import { UserPlus } from "lucide-react"
 import { useState } from "react"
 import type { UserDto } from "#/api/model"
 import { useAllUsers } from "#/hooks/usePermissions"
+import { type PermissionDto, PermissionType } from "#/mocks/permissions"
 import { Button } from "../../ui/button"
 import {
 	Combobox,
@@ -12,7 +13,6 @@ import {
 	ComboboxList,
 } from "../../ui/combobox"
 import { PermissionSelect } from "./PermissionSelect"
-import { type PermissionDto, PermissionType } from "#/mocks/permissions"
 
 interface AddPermissionBarProps {
 	permissions: PermissionDto[]

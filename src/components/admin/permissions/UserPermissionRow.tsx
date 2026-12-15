@@ -1,9 +1,9 @@
 import { cn } from "cn"
 import { Trash2 } from "lucide-react"
+import type { PermissionDto, PermissionType } from "#/mocks/permissions"
 import { Badge } from "../../ui/badge"
 import { Button } from "../../ui/button"
 import { PermissionSelect } from "./PermissionSelect"
-import type { PermissionDto, PermissionType } from "#/mocks/permissions"
 
 interface UserPermissionRowProps {
 	permission: PermissionDto
