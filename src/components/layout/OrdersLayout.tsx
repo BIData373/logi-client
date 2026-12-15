@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { useGetUserOrders } from "#/api"
 import type { OrderItemDto } from "#/api/model"
+import { ORDER_STATUS, PENDING_STATUS_PREFIX } from "#/utils/order-status"
 import { OrderCard } from "../logi/OrderCard"
 import { Tabs, TabsList, TabsTrigger } from "../ui/tabs"
 
@@ -12,13 +13,21 @@ interface TabConfig {
 }
 
 const tabs = [
-	{ key: "done", label: "הסתיים", filter: (item) => item.status === "הושלם" },
+	{
+		key: "done",
+		label: "הסתיים",
+		filter: (item) => item.status === ORDER_STATUS.done,
+	},
 	{
 		key: "pending",
 		label: "בהזמנה",
-		filter: (item) => item.status.startsWith("ממתין ל"),
+		filter: (item) => item.status.startsWith(PENDING_STATUS_PREFIX),
 	},
-	{ key: "rejected", label: "נדחה", filter: (item) => item.status === "נדחה" },
+	{
+		key: "rejected",
+		label: "נדחה",
+		filter: (item) => item.status === ORDER_STATUS.rejected,
+	},
 ] as const satisfies TabConfig[]
 
 export default function OrdersLayout() {
