@@ -1,8 +1,8 @@
 import type { OrderItemDto } from "#/api/model"
 import {
 	GROUP_BY_CONFIG,
-	type GroupedBy,
-	ORDER_DETAILS,
+	GROUPED_BY_OPTIONS,
+	GroupedBy,
 } from "#/utils/order-grouping"
 import { InfoRow } from "./InfoRow"
 import { getOrderDetails } from "./order-details"
@@ -17,8 +17,11 @@ export default function ApprovalItemDetails({
 	groupedBy,
 }: ApprovalItemDetailsProps) {
 	const details = getOrderDetails(item)
-	const missing = ORDER_DETAILS.filter(
-		(detail) => !GROUP_BY_CONFIG[groupedBy].details.includes(detail),
+	// the product is always shown by the item's line item
+	const missing = GROUPED_BY_OPTIONS.filter(
+		(detail) =>
+			detail !== GroupedBy.PRODUCT &&
+			!GROUP_BY_CONFIG[groupedBy].details.includes(detail),
 	)
 
 	return (

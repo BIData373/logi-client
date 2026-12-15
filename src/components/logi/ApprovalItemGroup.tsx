@@ -1,4 +1,3 @@
-import { Package } from "lucide-react"
 import type { PropsWithChildren } from "react"
 import type { OrderItemDto } from "#/api/model"
 import { GROUP_BY_CONFIG, type GroupedBy } from "#/utils/order-grouping"
@@ -28,11 +27,7 @@ export default function ApprovalItemGroup({
 
 	const details = getOrderDetails(sample)
 	const [titleDetail, ...subtitleDetails] = GROUP_BY_CONFIG[groupedBy].details
-
-	// grouping by product shares no order detail, so the product is the title
-	const title = titleDetail
-		? details[titleDetail]
-		: { icon: Package, text: `מוצר: ${sample.variant.product.name}` }
+	const title = details[titleDetail]
 
 	return (
 		<AccordionItem>

@@ -59,7 +59,8 @@ export default function ApprovalsLayout() {
 							{items.map((item) => (
 								<ApprovalItem
 									key={item.id}
-									item={item}
+									variant={item.variant}
+									quantity={item.quantity}
 									details={
 										<ApprovalItemDetails item={item} groupedBy={groupedBy} />
 									}

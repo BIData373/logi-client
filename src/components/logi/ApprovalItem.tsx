@@ -1,12 +1,14 @@
 import { Check, X } from "lucide-react"
 import type { ReactNode } from "react"
+import type { VariantDto } from "#/api/model"
 import { Button } from "#/components/ui/button"
 import { Card } from "#/components/ui/card"
 import { Separator } from "#/components/ui/separator"
-import { OrderLineItem, type OrderLineItemProps } from "./OrderLineItem"
+import { OrderLineItem } from "./OrderLineItem"
 
 interface ApprovalItemProps {
-	item: OrderLineItemProps
+	variant: VariantDto
+	quantity: number
 	details?: ReactNode
 	onApprove?(): void
 	onReject?(): void
@@ -15,7 +17,8 @@ interface ApprovalItemProps {
 }
 
 export function ApprovalItem({
-	item,
+	variant,
+	quantity,
 	details,
 	onApprove,
 	onReject,
@@ -25,7 +28,7 @@ export function ApprovalItem({
 	return (
 		<Card className={className}>
 			<div className="flex flex-col gap-3 p-4">
-				<OrderLineItem {...item} />
+				<OrderLineItem variant={variant} quantity={quantity} />
 				{details}
 			</div>
 			<Separator />
