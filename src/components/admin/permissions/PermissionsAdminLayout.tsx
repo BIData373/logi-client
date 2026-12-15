@@ -2,6 +2,7 @@ import { countBy } from "lodash"
 import { useState } from "react"
 import { Badge } from "#/components/ui/badge"
 import { usePermissions } from "#/hooks/usePermissions"
+import type { PermissionType } from "#/mocks/permissions"
 import { Card } from "../../ui/card"
 import { Spinner } from "../../ui/spinner"
 import { Tabs, TabsList, TabsTrigger } from "../../ui/tabs"
@@ -10,7 +11,6 @@ import { getErrorMessage } from "../errors"
 import { PageHeader } from "../PageHeader"
 import { AddPermissionBar } from "./AddPermissionBar"
 import { PERMISSION_LABELS, PERMISSION_TYPES } from "./permission-labels"
-import type { PermissionType } from "#/mocks/permissions"
 import { UserPermissionRow } from "./UserPermissionRow"
 
 const ALL_TAB = "ALL"
@@ -75,7 +75,7 @@ export default function PermissionsAdminLayout() {
 						{PERMISSION_TYPES.map((type) => (
 							<TabsTrigger key={type} value={type}>
 								{PERMISSION_LABELS[type].plural}
-								<Badge variant="secondary">{permissionCounts[type]}</Badge>
+								<Badge variant="secondary">{permissionCounts[type] ?? 0}</Badge>
 							</TabsTrigger>
 						))}
 					</TabsList>

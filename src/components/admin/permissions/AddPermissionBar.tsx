@@ -38,14 +38,6 @@ export function AddPermissionBar({
 	disabled,
 	onSubmit,
 }: AddPermissionBarProps) {
-	const { data: users = [] } = useAllUsers()
-	const [selectedUser, setSelectedUser] = useState<UserDto | null>(null)
-	const [type, setType] = useState<PermissionType>(PermissionType.MEMBER)
-	const existing = findPermission(selectedUser)
-	const isSelf = selectedUser?.username === currentUsername
-	const isAddButtonDisabled =
-		disabled || !selectedUser || isSelf || existing?.type === type
-
 	function findPermission(user: UserDto | null) {
 		return permissions.find((p) => p.user.username === user?.username)
 	}
@@ -63,6 +55,14 @@ export function AddPermissionBar({
 		onSubmit(selectedUser, type)
 		handleUserChange(null)
 	}
+
+	const { data: users = [] } = useAllUsers()
+	const [selectedUser, setSelectedUser] = useState<UserDto | null>(null)
+	const [type, setType] = useState<PermissionType>(PermissionType.MEMBER)
+	const existing = findPermission(selectedUser)
+	const isSelf = selectedUser?.username === currentUsername
+	const isAddButtonDisabled =
+		disabled || !selectedUser || isSelf || existing?.type === type
 
 	return (
 		<div className="flex items-center gap-2">
