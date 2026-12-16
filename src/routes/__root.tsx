@@ -1,3 +1,4 @@
+import { DirectionProvider } from "@base-ui/react/direction-provider"
 import { TanStackDevtools } from "@tanstack/react-devtools"
 import { createRootRoute, HeadContent, Outlet } from "@tanstack/react-router"
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools"
@@ -13,7 +14,7 @@ export const Route = createRootRoute({
 
 function RootComponent() {
 	return (
-		<>
+		<DirectionProvider direction="rtl">
 			<HeadContent />
 			<Outlet />
 			{IS_DEV && (
@@ -29,6 +30,6 @@ function RootComponent() {
 					]}
 				/>
 			)}
-		</>
+		</DirectionProvider>
 	)
 }
