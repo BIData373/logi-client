@@ -24,19 +24,20 @@ interface TabConfig {
 	filter(order: OrderDto): boolean
 }
 
-const tabs = [
+const TABS = [
 	{
 		key: "active",
 		label: "פעילות",
 		emptyMessage: "אין הזמנות פעילות",
-		// Orders start as "created", so active is everything not yet decided.
+		// Active is everything that hasn't reached a final status yet.
 		filter: ({ status }) => !isFinalStatus(status),
 	},
 	{
 		key: "done",
 		label: "הושלמו",
 		emptyMessage: "אין הזמנות שהושלמו",
-		filter: (order) => order.status === ORDER_STATUS.approved,
+		filter: ({ status }) =>
+			status === ORDER_STATUS.approved || status === ORDER_STATUS.done,
 	},
 	{
 		key: "rejected",
@@ -47,7 +48,7 @@ const tabs = [
 ] as const satisfies TabConfig[]
 
 function isTabKey(value: unknown): value is TabKey {
-	return tabs.some((tab) => tab.key === value)
+	return TABS.some((tab) => tab.key === value)
 }
 
 export default function OrdersAdminLayout() {
@@ -58,27 +59,16 @@ export default function OrdersAdminLayout() {
 		isLoading,
 		error,
 	} = useGetUserOrders({ id: CURRENT_USER_ID })
-	const { updateOrder, isPending, error: updateError } = useOrderUpdate()
+	const { updateStatus, isPending, error: updateError } = useOrderUpdate()
 
 	const { filter, emptyMessage } =
-		tabs.find((tab) => tab.key === activeTab) ?? tabs[0]
+		TABS.find((tab) => tab.key === activeTab) ?? TABS[0]
 	const tabOrders = orders.filter(filter)
 
 	function handleTabChange(value: unknown) {
-		if (isTabKey(value)) setActiveTab(value)
-	}
-
-	function handleStatusChange(orderId: number, status: string) {
-		updateOrder({ pathParams: { id: orderId }, data: { status } })
-	}
-
-	function handleEstimatedDateChange(orderId: number, estimatedDate: Date) {
-		updateOrder({
-			pathParams: {
-				id: orderId,
-			},
-			data: { estimatedDate },
-		})
+		if (isTabKey(value)) {
+			setActiveTab(value)
+		}
 	}
 
 	return (
@@ -99,7 +89,7 @@ export default function OrdersAdminLayout() {
 						className="mb-4"
 					>
 						<TabsList className="w-fit">
-							{tabs.map(({ key, label }) => (
+							{TABS.map(({ key, label }) => (
 								<TabsTrigger key={key} value={key} className="px-6">
 									{label}
 								</TabsTrigger>
@@ -118,8 +108,7 @@ export default function OrdersAdminLayout() {
 				<OrdersTable
 					orders={filtered}
 					disabled={isPending}
-					onStatusChange={handleStatusChange}
-					onEstimatedDateChange={handleEstimatedDateChange}
+					onStatusChange={updateStatus}
 				/>
 			)}
 		/>

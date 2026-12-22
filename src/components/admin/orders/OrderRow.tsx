@@ -1,6 +1,6 @@
 import type { OrderDto } from "#/api/model"
 import { formatDate } from "#/utils/date-utils"
-import { isFinalStatus } from "#/utils/order-status"
+import { isFinalStatus, type OrderStatusOption } from "#/utils/order-status"
 import { TableCell, TableRow } from "../../ui/table"
 import { EstimatedDatePicker } from "./EstimatedDatePicker"
 import { OrderStatusSelect } from "./OrderStatusSelect"
@@ -8,35 +8,31 @@ import { OrderStatusSelect } from "./OrderStatusSelect"
 interface OrderRowProps {
 	order: OrderDto
 	disabled?: boolean
-	onStatusChange(orderId: number, status: string): void
-	onEstimatedDateChange(orderId: number, estimatedDate: Date): void
+	onStatusChange(status: OrderStatusOption): void
 }
 
 export function OrderRow({
-	order,
+	order: { id, orderItems, createdAt, estimatedDate, status },
 	disabled,
 	onStatusChange,
-	onEstimatedDateChange,
 }: OrderRowProps) {
 	return (
 		<TableRow>
-			<TableCell className="font-medium tabular-nums">#{order.id}</TableCell>
-			<TableCell className="tabular-nums">{order.orderItems.length}</TableCell>
-			<TableCell className="tabular-nums">
-				{formatDate(order.createdAt)}
-			</TableCell>
+			<TableCell className="font-medium tabular-nums">#{id}</TableCell>
+			<TableCell className="tabular-nums">{orderItems.length}</TableCell>
+			<TableCell className="tabular-nums">{formatDate(createdAt)}</TableCell>
 			<TableCell>
 				<EstimatedDatePicker
-					value={order.estimatedDate}
-					disabled={disabled || isFinalStatus(order.status)}
-					onChange={(date) => onEstimatedDateChange(order.id, date)}
+					orderId={id}
+					value={estimatedDate}
+					disabled={disabled || isFinalStatus(status)}
 				/>
 			</TableCell>
 			<TableCell>
 				<OrderStatusSelect
-					value={order.status}
+					value={status}
 					disabled={disabled}
-					onChange={(status) => onStatusChange(order.id, status)}
+					onChange={onStatusChange}
 				/>
 			</TableCell>
 		</TableRow>

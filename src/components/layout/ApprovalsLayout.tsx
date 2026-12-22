@@ -24,7 +24,7 @@ export default function ApprovalsLayout() {
 
 	const pendingItems = orders
 		.flatMap((order) => order.orderItems)
-		.filter((item) => item.status === ORDER_STATUS.pendingApproval)
+		.filter((item) => item.status === ORDER_STATUS.pendingRasap)
 
 	// split orders into groups (by order id, product id, etc..)
 	const groups = groupBy(pendingItems, GROUP_BY_CONFIG[groupedBy].getKey)

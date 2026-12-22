@@ -2,38 +2,54 @@ import { startOfToday } from "date-fns"
 import { CalendarIcon } from "lucide-react"
 import { useState } from "react"
 import { he } from "react-day-picker/locale"
+import { useOrderUpdate } from "#/hooks/useOrderUpdate"
 import { formatDate } from "#/utils/date-utils"
 import { Button } from "../../ui/button"
 import { Calendar } from "../../ui/calendar"
 import { Popover, PopoverContent, PopoverTrigger } from "../../ui/popover"
+import { getErrorMessage } from "../errors"
 
 interface EstimatedDatePickerProps {
+	orderId: number
 	value?: Date
 	disabled?: boolean
-	onChange(date: Date): void
 }
 
 export function EstimatedDatePicker({
+	orderId,
 	value,
 	disabled,
-	onChange,
 }: EstimatedDatePickerProps) {
 	const [open, setOpen] = useState(false)
+	const { updateEstimatedDate, isPending, error, reset } = useOrderUpdate()
 
-	function handleSelect(date?: Date) {
-		if (!date) return
-		onChange(date)
+	function handleOpenChange(nextOpen: boolean) {
+		if (!nextOpen) {
+			reset()
+		}
+		setOpen(nextOpen)
+	}
+
+	async function handleSelect(date?: Date) {
+		if (!date) {
+			return
+		}
+		try {
+			await updateEstimatedDate(orderId, date)
+		} catch {
+			return
+		}
 		setOpen(false)
 	}
 
 	return (
-		<Popover open={open} onOpenChange={setOpen}>
+		<Popover open={open} onOpenChange={handleOpenChange}>
 			<PopoverTrigger
 				render={
 					<Button
 						variant="outline"
 						className="w-40 justify-start font-normal"
-						disabled={disabled}
+						disabled={disabled || isPending}
 					/>
 				}
 			>
@@ -44,12 +60,18 @@ export function EstimatedDatePicker({
 				<Calendar
 					mode="single"
 					locale={he}
+					// keyboard navigation
 					dir="rtl"
 					selected={value}
 					defaultMonth={value}
 					disabled={{ before: startOfToday() }}
 					onSelect={handleSelect}
 				/>
+				{error && (
+					<p className="px-3 pb-3 text-destructive-strong text-sm">
+						{getErrorMessage(error)}
+					</p>
+				)}
 			</PopoverContent>
 		</Popover>
 	)

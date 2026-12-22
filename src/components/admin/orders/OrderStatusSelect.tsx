@@ -1,4 +1,8 @@
-import { isOrderStatusOption, ORDER_STATUS_OPTIONS } from "#/utils/order-status"
+import {
+	isOrderStatusOption,
+	ORDER_STATUS_OPTIONS,
+	type OrderStatusOption,
+} from "#/utils/order-status"
 import {
 	Select,
 	SelectContent,
@@ -10,7 +14,7 @@ import {
 interface OrderStatusSelectProps {
 	value: string
 	disabled?: boolean
-	onChange(status: string): void
+	onChange(status: OrderStatusOption): void
 }
 
 export function OrderStatusSelect({
@@ -19,7 +23,9 @@ export function OrderStatusSelect({
 	onChange,
 }: OrderStatusSelectProps) {
 	function handleValueChange(status: unknown) {
-		if (isOrderStatusOption(status)) onChange(status)
+		if (isOrderStatusOption(status)) {
+			onChange(status)
+		}
 	}
 
 	return (

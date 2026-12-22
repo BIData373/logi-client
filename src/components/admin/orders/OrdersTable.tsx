@@ -1,4 +1,5 @@
 import type { OrderDto } from "#/api/model"
+import type { OrderStatusOption } from "#/utils/order-status"
 import {
 	Table,
 	TableBody,
@@ -11,15 +12,13 @@ import { OrderRow } from "./OrderRow"
 interface OrdersTableProps {
 	orders: OrderDto[]
 	disabled?: boolean
-	onStatusChange(orderId: number, status: string): void
-	onEstimatedDateChange(orderId: number, estimatedDate: Date): void
+	onStatusChange(orderId: number, status: OrderStatusOption): void
 }
 
 export function OrdersTable({
 	orders,
 	disabled,
 	onStatusChange,
-	onEstimatedDateChange,
 }: OrdersTableProps) {
 	return (
 		<div className="min-h-0 flex-1 overflow-y-auto">
@@ -39,8 +38,7 @@ export function OrdersTable({
 							key={order.id}
 							order={order}
 							disabled={disabled}
-							onStatusChange={onStatusChange}
-							onEstimatedDateChange={onEstimatedDateChange}
+							onStatusChange={(status) => onStatusChange(order.id, status)}
 						/>
 					))}
 				</TableBody>
