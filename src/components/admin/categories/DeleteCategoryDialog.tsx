@@ -1,5 +1,5 @@
 import { useQueryClient } from "@tanstack/react-query"
-import { getGetAllCategoriesQueryKey, useDeleteCategory } from "#/api"
+import { getListCategoriesQueryKey, useDeleteCategory } from "#/api"
 import type { CategoryWithImageDto } from "#/api/model"
 import { ConfirmDialog } from "../ConfirmDialog"
 import { getErrorMessage } from "../errors"
@@ -19,7 +19,7 @@ export function DeleteCategoryDialog({
 		mutation: {
 			onSuccess: () => {
 				queryClient.invalidateQueries({
-					queryKey: getGetAllCategoriesQueryKey(),
+					queryKey: getListCategoriesQueryKey(),
 				})
 				onClose()
 			},

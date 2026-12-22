@@ -1,7 +1,7 @@
 import { useNavigate, useSearch } from "@tanstack/react-router"
 import type { IFuseOptions } from "fuse.js"
 import { useState } from "react"
-import { useGetAllCategories, useGetAllProducts } from "#/api"
+import { useListCategories, useGetAllProducts } from "#/api"
 import type { CategoryWithImageDto, ProductDto } from "#/api/model"
 import { useFuse } from "#/hooks/useFuse"
 import { FUSE_THRESHOLD } from "#/utils/fuse-utils"
@@ -22,7 +22,7 @@ export default function AllProductsLayout() {
 	})
 	const [query, setQuery] = useState("")
 
-	const { data: categories = [] } = useGetAllCategories()
+	const { data: categories = [] } = useListCategories()
 
 	// TODO Filter for only products in the current workspace, when workspaces exist
 	//

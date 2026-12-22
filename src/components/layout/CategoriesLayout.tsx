@@ -1,11 +1,11 @@
 import { useNavigate } from "@tanstack/react-router"
-import { useGetAllCategories } from "#/api"
+import { useListCategories } from "#/api"
 import type { CategoryWithImageDto } from "#/api/model"
 import { CategoryChip } from "../logi/CategoryChip"
 
 export default function CategoriesLayout() {
 	const navigate = useNavigate()
-	const { data: categories = [], isLoading } = useGetAllCategories()
+	const { data: categories = [], isLoading } = useListCategories()
 
 	function handleSelectCategory(category: CategoryWithImageDto) {
 		navigate({ to: "/", search: { category: category.id } })

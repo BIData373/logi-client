@@ -4,7 +4,7 @@ import { useState } from "react"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
 import {
-	getGetAllCategoriesQueryKey,
+	getListCategoriesQueryKey,
 	useCreateCategory,
 	useCreateImage,
 	useUpdateCategory,
@@ -18,7 +18,6 @@ import {
 	DialogTitle,
 } from "../../ui/dialog"
 import { Input } from "../../ui/input"
-import { CURRENT_USER_ID } from "../current-user"
 import { getErrorMessage } from "../errors"
 import { Field } from "../Field"
 
@@ -48,7 +47,7 @@ export function CategoryForm({ category, onDone }: CategoryFormProps) {
 		mutation: {
 			onSuccess: () => {
 				queryClient.invalidateQueries({
-					queryKey: getGetAllCategoriesQueryKey(),
+					queryKey: getListCategoriesQueryKey(),
 				})
 				onDone()
 			},
@@ -92,10 +91,7 @@ export function CategoryForm({ category, onDone }: CategoryFormProps) {
 					data,
 				})
 			} else {
-				await createCategory.mutateAsync({
-					pathParams: { createdBy: CURRENT_USER_ID },
-					data,
-				})
+				await createCategory.mutateAsync({ data })
 			}
 		} catch (error) {
 			setSubmitError(getErrorMessage(error))

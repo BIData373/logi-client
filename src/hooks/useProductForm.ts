@@ -1,7 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useState } from "react"
 import { useForm } from "react-hook-form"
-import type { ProductDtoWithVariant } from "#/api/model"
+import type { ProductWithVariantsDto } from "#/api/model"
 import { getErrorMessage } from "#/components/admin/errors"
 import {
 	type ProductFormValues,
@@ -9,7 +9,7 @@ import {
 } from "#/components/admin/products/product-form-schema"
 import { useSaveProduct } from "./useSaveProduct"
 
-function toFormValues(product?: ProductDtoWithVariant): ProductFormValues {
+function toFormValues(product?: ProductWithVariantsDto): ProductFormValues {
 	return {
 		name: product?.name ?? "",
 		description: product?.description ?? "",
@@ -27,7 +27,7 @@ function toFormValues(product?: ProductDtoWithVariant): ProductFormValues {
 
 /** Form state and submit handling for creating/editing a product. */
 export function useProductForm(
-	product: ProductDtoWithVariant | undefined,
+	product: ProductWithVariantsDto | undefined,
 	onDone: () => void,
 ) {
 	const [submitError, setSubmitError] = useState<string>()
@@ -40,6 +40,10 @@ export function useProductForm(
 
 	async function onSubmit(values: ProductFormValues) {
 		setSubmitError(undefined)
+		if (!product && values.categoryId === undefined) {
+			form.setError("categoryId", { message: "יש לבחור קטגוריה" })
+			return
+		}
 		try {
 			await saveProduct(values)
 			onDone()

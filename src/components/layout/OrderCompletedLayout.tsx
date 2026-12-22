@@ -1,5 +1,5 @@
 import { useNavigate, useParams } from "@tanstack/react-router"
-import { CheckCircle2, ThumbsUp, Ticket, User } from "lucide-react"
+import { CheckCircle2, Clock, Ticket, User } from "lucide-react"
 import { useGetOrderById } from "#/api"
 import { Separator } from "#/components/ui/separator"
 import { InfoRow } from "../logi/InfoRow"
@@ -44,12 +44,12 @@ export default function OrderCompletedLayout() {
 						<Separator />
 						<div className="p-3 flex flex-col gap-1">
 							<InfoRow primary icon={Ticket}>
-								מספר הזמנה: 8827391
+								מספר הזמנה: {order?.id}
 							</InfoRow>
 							<InfoRow primary icon={User}>
-								הזמנה בעבור: רותם לוגסי
+								הזמנה בעבור: {order?.createdBy.name}
 							</InfoRow>
-							<InfoRow icon={ThumbsUp}>גורם מאשר: אחשםדיגשדוגישדן</InfoRow>
+							<InfoRow icon={Clock}>סטטוס: {order?.status}</InfoRow>
 						</div>
 					</Card>
 				</div>

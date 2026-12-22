@@ -10,7 +10,6 @@ export function getOrderDetails(item: OrderItemDto) {
 			icon: Calendar,
 			text: `תאריך הזמנה: ${formatDate(item.createdAt)}`,
 		},
-		// TODO: show the user's name once the backend can return users
-		created_by: { icon: User, text: `הזמנה בעבור: ${item.createdBy}` },
+		created_by: { icon: User, text: `הזמנה בעבור: ${item.createdBy.name}` },
 	}
 }

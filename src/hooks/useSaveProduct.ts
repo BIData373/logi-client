@@ -9,11 +9,11 @@ import {
 	useUpdateProduct,
 	useUpdateVariant,
 } from "#/api"
-import type { ProductDtoWithVariant } from "#/api/model"
+import type { ProductWithVariantsDto } from "#/api/model"
 import type { ProductFormValues } from "#/components/admin/products/product-form-schema"
 
 /** Creates or updates a product (with its images and variants) from form values. */
-export function useSaveProduct(product?: ProductDtoWithVariant) {
+export function useSaveProduct(product?: ProductWithVariantsDto) {
 	const queryClient = useQueryClient()
 
 	const createImage = useCreateImage()
@@ -41,24 +41,21 @@ export function useSaveProduct(product?: ProductDtoWithVariant) {
 	}
 
 	async function updateExistingProduct(
-		existing: ProductDtoWithVariant,
+		existing: ProductWithVariantsDto,
 		values: ProductFormValues,
 		imagesToAdd: number[],
 	) {
-		const keptIds = new Set(values.images.map((image) => image.id))
-		const imagesToDelete = existing.images
-			.map((image) => image.id)
-			.filter((id) => !keptIds.has(id))
+		// The server diffs this list against the product's current images.
+		const keptImageIds = values.images.flatMap((image) =>
+			image.id === undefined ? [] : [image.id],
+		)
 
 		await updateProduct.mutateAsync({
 			pathParams: { id: existing.id },
 			data: {
 				name: values.name,
 				description: values.description,
-				// The server treats an empty array as "apply to everything", so
-				// only send these when there is something to add/remove.
-				imagesToAdd: imagesToAdd.length ? imagesToAdd : undefined,
-				imagesToDelete: imagesToDelete.length ? imagesToDelete : undefined,
+				images: [...keptImageIds, ...imagesToAdd],
 			},
 		})
 		return existing.id
@@ -66,6 +63,7 @@ export function useSaveProduct(product?: ProductDtoWithVariant) {
 
 	async function createNewProduct(
 		values: ProductFormValues,
+		categoryId: number,
 		imagesToAdd: number[],
 	) {
 		const created = await createProduct.mutateAsync({
@@ -73,6 +71,7 @@ export function useSaveProduct(product?: ProductDtoWithVariant) {
 				name: values.name,
 				description: values.description,
 				imagesToAdd,
+				categoryId,
 			},
 		})
 		return created.id
@@ -93,7 +92,7 @@ export function useSaveProduct(product?: ProductDtoWithVariant) {
 		for (const variant of values.variants) {
 			const { id, ...data } = variant
 			if (id === undefined) {
-				await createVariant.mutateAsync({ pathParams: { productId }, data })
+				await createVariant.mutateAsync({ data: { ...data, productId } })
 			} else {
 				await updateVariant.mutateAsync({ pathParams: { id }, data })
 			}
@@ -109,11 +108,16 @@ export function useSaveProduct(product?: ProductDtoWithVariant) {
 		})
 	}
 
+	function requireCategoryId({ categoryId }: ProductFormValues) {
+		if (categoryId === undefined) throw new Error("יש לבחור קטגוריה")
+		return categoryId
+	}
+
 	return async function saveProduct(values: ProductFormValues) {
 		const imagesToAdd = await createNewImages(values)
 		const productId = product
 			? await updateExistingProduct(product, values, imagesToAdd)
-			: await createNewProduct(values, imagesToAdd)
+			: await createNewProduct(values, requireCategoryId(values), imagesToAdd)
 
 		await syncVariants(productId, values)
 		await invalidateProduct(productId)

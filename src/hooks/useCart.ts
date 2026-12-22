@@ -43,11 +43,9 @@ export default function useCart() {
 
 	function addToCart(variantId: number, quantity: number) {
 		return createCartItem({
-			pathParams: {
-				variantId,
-			},
 			data: {
 				quantity,
+				variantId,
 			},
 		})
 	}

@@ -59,7 +59,8 @@ const users: UserDto[] = [
 	["eitan.golan", "איתן גולן"],
 	["maya.dahan", "מאיה דהן"],
 	["roy.azoulay", "רועי אזולאי"],
-].map(([username, name]) => ({
+].map(([username, name], index) => ({
+	id: index + 1,
 	username: username as string,
 	name: name as string,
 	email: `${username}@logi.co.il`,

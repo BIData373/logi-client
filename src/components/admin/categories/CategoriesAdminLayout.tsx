@@ -1,5 +1,5 @@
 import type { IFuseOptions } from "fuse.js"
-import { useGetAllCategories } from "#/api"
+import { useListCategories } from "#/api"
 import type { CategoryWithImageDto } from "#/api/model"
 import { useCategoryActions } from "#/hooks/useCategoryActions"
 import { FUSE_THRESHOLD } from "#/utils/fuse-utils"
@@ -12,7 +12,7 @@ const FUSE_OPTIONS = {
 } satisfies IFuseOptions<CategoryWithImageDto>
 
 export default function CategoriesAdminLayout() {
-	const { data: categories = [], isLoading, error } = useGetAllCategories()
+	const { data: categories = [], isLoading, error } = useListCategories()
 	const { openCreateDialog, openEditDialog, openDeleteDialog } =
 		useCategoryActions()
 

@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router"
-import { useGetAllCategories } from "#/api"
+import { useListCategories } from "#/api"
 import { DeleteCategoryDialog } from "#/components/admin/categories/DeleteCategoryDialog"
 
 export const Route = createFileRoute("/admin/categories/$categoryId/delete")({
@@ -9,7 +9,7 @@ export const Route = createFileRoute("/admin/categories/$categoryId/delete")({
 function DeleteCategory() {
 	const { categoryId } = Route.useParams()
 	// TODO: fetch the category by id once the backend has get category by id
-	const { data: categories = [] } = useGetAllCategories()
+	const { data: categories = [] } = useListCategories()
 	const navigate = useNavigate()
 
 	const category = categories.find(({ id }) => id === categoryId)

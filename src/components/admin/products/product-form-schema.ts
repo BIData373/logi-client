@@ -4,6 +4,8 @@ export const productFormSchema = z
 	.object({
 		name: z.string().trim().min(1, "שם המוצר חובה"),
 		description: z.string(),
+		// Required when creating (checked in useProductForm); never changes on edit.
+		categoryId: z.number().optional(),
 		images: z
 			.array(
 				z.object({

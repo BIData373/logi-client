@@ -25,7 +25,7 @@ export const GROUP_BY_CONFIG: Record<GroupedBy, GroupByConfig> = {
 	[GroupedBy.CREATED_BY]: {
 		label: "מזמין",
 		icon: Users,
-		getKey: (item) => item.createdBy,
+		getKey: (item) => item.createdBy.id,
 		details: ["created_by"],
 	},
 	[GroupedBy.PRODUCT]: {

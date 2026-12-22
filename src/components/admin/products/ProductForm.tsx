@@ -1,5 +1,5 @@
 import { FormProvider } from "react-hook-form"
-import type { ProductDtoWithVariant } from "#/api/model"
+import type { ProductWithVariantsDto } from "#/api/model"
 import { useProductForm } from "#/hooks/useProductForm"
 import { Button } from "../../ui/button"
 import {
@@ -11,12 +11,13 @@ import {
 import { Input } from "../../ui/input"
 import { Textarea } from "../../ui/textarea"
 import { Field } from "../Field"
+import { ProductCategoryField } from "./ProductCategoryField"
 import { ProductImagesFormSection } from "./ProductImagesFormSection"
 import { ProductVariantsFormSection } from "./ProductVariantsFormSection"
 
 interface ProductFormProps {
 	/** Present when editing. */
-	product?: ProductDtoWithVariant
+	product?: ProductWithVariantsDto
 	onDone(): void
 }
 
@@ -42,6 +43,7 @@ export function ProductForm({ product, onDone }: ProductFormProps) {
 						<Field label="תיאור" error={errors.description?.message}>
 							<Textarea {...register("description")} rows={3} />
 						</Field>
+						{!product && <ProductCategoryField />}
 					</div>
 
 					<ProductImagesFormSection />
