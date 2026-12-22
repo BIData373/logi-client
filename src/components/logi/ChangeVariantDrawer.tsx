@@ -27,7 +27,7 @@ export function ChangeVariantDrawer({
 }: ChangeVariantDrawerProps) {
 	const { changeCartItemVariant, isUpdating, updateError, resetUpdateError } =
 		useCart()
-	const [selectedId, setSelectedId] = useState(cartItem.variant.id)
+	const [selectedId, setSelectedId] = useState<number>()
 
 	const { data: product, isLoading } = useGetProductById(
 		{ id: cartItem.variant.product.id },
@@ -36,7 +36,7 @@ export function ChangeVariantDrawer({
 
 	function handleOpenChange(nextOpen: boolean) {
 		if (!nextOpen) {
-			setSelectedId(cartItem.variant.id)
+			setSelectedId(undefined)
 			resetUpdateError()
 		}
 		onOpenChange(nextOpen)
@@ -44,6 +44,7 @@ export function ChangeVariantDrawer({
 
 	// NOTE: doesn't work yet the backend doesn't support changing variants (see useCart)
 	async function handleConfirm() {
+		if (selectedId === undefined) return
 		try {
 			await changeCartItemVariant(cartItem.id, selectedId)
 		} catch {
@@ -64,7 +65,7 @@ export function ChangeVariantDrawer({
 					) : (
 						<VariantSelector
 							variants={product.variants}
-							selectedId={selectedId}
+							selectedId={selectedId ?? cartItem.variant.id}
 							onSelect={setSelectedId}
 						/>
 					)}
@@ -78,7 +79,11 @@ export function ChangeVariantDrawer({
 					<DrawerClose render={<Button variant="ghost" />}>ביטול</DrawerClose>
 					<Button
 						onClick={handleConfirm}
-						disabled={isUpdating || selectedId === cartItem.variant.id}
+						disabled={
+							isUpdating ||
+							selectedId === undefined ||
+							selectedId === cartItem.variant.id
+						}
 					>
 						אישור
 					</Button>
