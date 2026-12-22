@@ -34,8 +34,6 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
-    "noUncheckedSideEffectImports": true,
-    // rotem likes
-    "noUncheckedIndexedAccess": true
+    "noUncheckedSideEffectImports": true
   }
 }
