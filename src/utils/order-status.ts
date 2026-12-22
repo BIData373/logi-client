@@ -1,7 +1,6 @@
 // NOTE shold be an enum in the database? 'waiting' | 'done' | 'rejected' | .. ?
 export const ORDER_STATUS = {
 	done: "הושלם",
-	pendingApproval: "ממתין לאישור",
 	pendingRasap: 'ממתין לאישור רס"פ',
 	pendingLogistics: "ממתין לאישור לוגיסטיקה",
 	pendingPickup: "ממתין לאיסוף",

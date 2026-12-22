@@ -11,9 +11,6 @@ export function useOrderUpdate() {
 		error,
 	} = useUpdateOrder({
 		mutation: {
-			// Must match the list query in OrdersAdminLayout. Don't derive the id
-			// from the response: the server's `createdBy` shape differs from the
-			// generated client's.
 			onSuccess: () => {
 				queryClient.invalidateQueries({
 					queryKey: getGetUserOrdersQueryKey({ id: CURRENT_USER_ID }),
