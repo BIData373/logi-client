@@ -2,7 +2,7 @@
 export const ORDER_STATUS = {
 	done: "הושלם",
 	pendingApproval: "ממתין לאישור",
-	pendingSupervisor: 'ממתין לאישור רס"פ',
+	pendingRasap: 'ממתין לאישור רס"פ',
 	pendingLogistics: "ממתין לאישור לוגיסטיקה",
 	pendingPickup: "ממתין לאיסוף",
 	approved: "אושר",
@@ -15,7 +15,7 @@ export type OrderStatus = (typeof ORDER_STATUS)[keyof typeof ORDER_STATUS]
 
 // The statuses a manager can set on an order.
 export const ORDER_STATUS_OPTIONS = [
-	ORDER_STATUS.pendingSupervisor,
+	ORDER_STATUS.pendingRasap,
 	ORDER_STATUS.pendingLogistics,
 	ORDER_STATUS.pendingPickup,
 	ORDER_STATUS.rejected,

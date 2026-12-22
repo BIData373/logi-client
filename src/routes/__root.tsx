@@ -14,7 +14,7 @@ export const Route = createRootRoute({
 
 function RootComponent() {
 	return (
-		<DirectionProvider direction="rtl">
+		<>
 			<HeadContent />
 			<DirectionProvider direction="rtl">
 				<Outlet />
@@ -32,6 +32,6 @@ function RootComponent() {
 					]}
 				/>
 			)}
-		</DirectionProvider>
+		</>
 	)
 }
