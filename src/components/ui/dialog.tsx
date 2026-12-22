@@ -26,7 +26,6 @@ function DialogContent({
 			/>
 			<DialogPrimitive.Popup
 				data-slot="dialog-content"
-				dir="rtl"
 				className={cn(
 					"fixed left-1/2 top-1/2 z-50 flex max-h-[calc(100dvh-4rem)] w-full max-w-lg -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-lg border border-border bg-popover text-popover-foreground shadow-raised outline-none transition-[opacity,scale] duration-150 data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0",
 					className,

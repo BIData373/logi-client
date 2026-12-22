@@ -7,7 +7,7 @@ export const Route = createFileRoute("/admin")({
 
 function AdminLayout() {
 	return (
-		<div className="flex h-screen" dir="rtl">
+		<div className="flex h-screen">
 			<AdminSidebar />
 			<main className="flex min-w-0 flex-1 flex-col overflow-hidden p-8">
 				<Outlet />
