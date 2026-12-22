@@ -8,8 +8,7 @@ import { Calendar } from "../../ui/calendar"
 import { Popover, PopoverContent, PopoverTrigger } from "../../ui/popover"
 
 interface EstimatedDatePickerProps {
-	/** The server returns null until a date has been set. */
-	value: Date | null
+	value?: Date
 	disabled?: boolean
 	onChange(date: Date): void
 }
@@ -21,7 +20,7 @@ export function EstimatedDatePicker({
 }: EstimatedDatePickerProps) {
 	const [open, setOpen] = useState(false)
 
-	function handleSelect(date: Date | undefined) {
+	function handleSelect(date?: Date) {
 		if (!date) return
 		onChange(date)
 		setOpen(false)
@@ -46,8 +45,8 @@ export function EstimatedDatePicker({
 					mode="single"
 					locale={he}
 					dir="rtl"
-					selected={value ?? undefined}
-					defaultMonth={value ?? undefined}
+					selected={value}
+					defaultMonth={value}
 					disabled={{ before: startOfToday() }}
 					onSelect={handleSelect}
 				/>
