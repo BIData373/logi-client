@@ -1,6 +1,6 @@
 import { useQueryClient } from "@tanstack/react-query"
 import { getGetUserOrdersQueryKey, useUpdateOrder } from "#/api"
-import type { OrderDto } from "#/api/model"
+import { CURRENT_USER_ID } from "#/components/admin/current-user"
 
 export function useOrderUpdate() {
 	const queryClient = useQueryClient()
@@ -11,9 +11,12 @@ export function useOrderUpdate() {
 		error,
 	} = useUpdateOrder({
 		mutation: {
-			onSuccess: ({ createdBy }: OrderDto) => {
+			// Must match the list query in OrdersAdminLayout. Don't derive the id
+			// from the response: the server's `createdBy` shape differs from the
+			// generated client's.
+			onSuccess: () => {
 				queryClient.invalidateQueries({
-					queryKey: getGetUserOrdersQueryKey({ id: createdBy }),
+					queryKey: getGetUserOrdersQueryKey({ id: CURRENT_USER_ID }),
 				})
 			},
 		},

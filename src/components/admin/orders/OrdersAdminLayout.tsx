@@ -1,15 +1,20 @@
+import type { IFuseOptions } from "fuse.js"
 import { useState } from "react"
 import { useGetUserOrders } from "#/api"
 import type { OrderDto } from "#/api/model"
 import { useOrderUpdate } from "#/hooks/useOrderUpdate"
+import { FUSE_THRESHOLD } from "#/utils/fuse-utils"
 import { isFinalStatus, ORDER_STATUS } from "#/utils/order-status"
-import { Card } from "../../ui/card"
-import { Spinner } from "../../ui/spinner"
 import { Tabs, TabsList, TabsTrigger } from "../../ui/tabs"
+import { AdminListLayout } from "../AdminListLayout"
 import { CURRENT_USER_ID } from "../current-user"
 import { getErrorMessage } from "../errors"
-import { PageHeader } from "../PageHeader"
 import { OrdersTable } from "./OrdersTable"
+
+const FUSE_OPTIONS = {
+	keys: ["id", "status"],
+	threshold: FUSE_THRESHOLD,
+} satisfies IFuseOptions<OrderDto>
 
 type TabKey = "active" | "done" | "rejected"
 interface TabConfig {
@@ -77,47 +82,46 @@ export default function OrdersAdminLayout() {
 	}
 
 	return (
-		<>
-			<PageHeader title="הזמנות" description="ניהול הזמנות המשתמשים" />
+		<AdminListLayout
+			title="הזמנות"
+			description="ניהול הזמנות המשתמשים"
+			searchPlaceholder="חיפוש הזמנה..."
+			emptyMessage={emptyMessage}
+			items={tabOrders}
+			isLoading={isLoading}
+			error={error}
+			fuseOptions={FUSE_OPTIONS}
+			toolbar={
+				<>
+					<Tabs
+						value={activeTab}
+						onValueChange={handleTabChange}
+						className="mb-4"
+					>
+						<TabsList className="w-fit">
+							{tabs.map(({ key, label }) => (
+								<TabsTrigger key={key} value={key} className="px-6">
+									{label}
+								</TabsTrigger>
+							))}
+						</TabsList>
+					</Tabs>
 
-			<Tabs value={activeTab} onValueChange={handleTabChange} className="mb-4">
-				<TabsList className="w-fit">
-					{tabs.map(({ key, label }) => (
-						<TabsTrigger key={key} value={key} className="px-6">
-							{label}
-						</TabsTrigger>
-					))}
-				</TabsList>
-			</Tabs>
-
-			{updateError && (
-				<p className="mb-4 text-destructive-strong">
-					{getErrorMessage(updateError)}
-				</p>
+					{updateError && (
+						<p className="mb-4 text-destructive-strong">
+							{getErrorMessage(updateError)}
+						</p>
+					)}
+				</>
+			}
+			renderTable={(filtered) => (
+				<OrdersTable
+					orders={filtered}
+					disabled={isPending}
+					onStatusChange={handleStatusChange}
+					onEstimatedDateChange={handleEstimatedDateChange}
+				/>
 			)}
-
-			<Card className="min-h-0">
-				{isLoading ? (
-					<div className="flex justify-center p-12">
-						<Spinner className="size-6" />
-					</div>
-				) : error ? (
-					<p className="p-8 text-center text-destructive-strong">
-						{getErrorMessage(error)}
-					</p>
-				) : tabOrders.length === 0 ? (
-					<p className="p-12 text-center text-muted-foreground">
-						{emptyMessage}
-					</p>
-				) : (
-					<OrdersTable
-						orders={tabOrders}
-						disabled={isPending}
-						onStatusChange={handleStatusChange}
-						onEstimatedDateChange={handleEstimatedDateChange}
-					/>
-				)}
-			</Card>
-		</>
+		/>
 	)
 }

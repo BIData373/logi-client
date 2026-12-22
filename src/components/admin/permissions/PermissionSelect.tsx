@@ -1,4 +1,5 @@
 import { cn } from "cn"
+import type { PermissionType } from "#/mocks/permissions"
 import {
 	Select,
 	SelectContent,
@@ -7,7 +8,6 @@ import {
 	SelectValue,
 } from "../../ui/select"
 import { PERMISSION_SELECT_ITEMS } from "./permission-labels"
-import type { PermissionType } from "#/mocks/permissions"
 
 interface PermissionSelectProps {
 	value: PermissionType
@@ -29,15 +29,12 @@ export function PermissionSelect({
 			disabled={disabled}
 			onValueChange={(type) => type && onChange(type)}
 		>
-			<SelectTrigger
-				aria-label="סוג הרשאה"
-				className={cn("h-10 w-36 rounded-md ps-3 pe-2.5", className)}
-			>
+			<SelectTrigger aria-label="סוג הרשאה" className={cn("w-36", className)}>
 				<SelectValue />
 			</SelectTrigger>
-			<SelectContent className="p-1">
+			<SelectContent>
 				{PERMISSION_SELECT_ITEMS.map(({ value, label }) => (
-					<SelectItem key={value} value={value} className="py-2 ps-2.5">
+					<SelectItem key={value} value={value}>
 						{label}
 					</SelectItem>
 				))}
