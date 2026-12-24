@@ -9,7 +9,8 @@ import type { VariantDto } from "./variant-dto.ts"
 
 export interface CartItemDto {
 	id: number
-	createdBy: number
+	createdById: number
+	variantId: number
 	status: string
 	deletedAt: Date
 	createdAt: Date

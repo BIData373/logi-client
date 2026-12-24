@@ -7,7 +7,7 @@
  */
 
 export interface CreateOrderItemDto {
+	orderId: number
 	quantity: number
 	variantId: number
-	orderId: number
 }

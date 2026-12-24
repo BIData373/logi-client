@@ -10,7 +10,7 @@ import { Separator } from "../ui/separator"
 
 export default function CartLayout() {
 	const navigate = useNavigate()
-	const { data: cartItems = [], isLoading } = useGetUserCart({ id: 1 })
+	const { data: cartItems = [], isLoading } = useGetUserCart()
 
 	function handleGoToSummaryPage(orderId: number) {
 		navigate({
