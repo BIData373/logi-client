@@ -139,6 +139,131 @@ export const useCreateCartItem = <
 > => {
 	return useMutation(getCreateCartItemMutationOptions(options), queryClient)
 }
+export const getUserCart = (
+	options?: SecondParameter<typeof sendRequest>,
+	signal?: AbortSignal,
+) => {
+	return sendRequest<CartItemDto[]>(
+		{ url: `/cart-items/mine`, method: "GET", signal },
+		options,
+	)
+}
+
+export const getGetUserCartQueryKey = () => {
+	return [`/cart-items/mine`] as const
+}
+
+export const getGetUserCartQueryOptions = <
+	TData = Awaited<ReturnType<typeof getUserCart>>,
+	TError = ErrorType<unknown>,
+>(options?: {
+	query?: Partial<
+		UseQueryOptions<Awaited<ReturnType<typeof getUserCart>>, TError, TData>
+	>
+	request?: SecondParameter<typeof sendRequest>
+}) => {
+	const { query: queryOptions, request: requestOptions } = options ?? {}
+
+	const queryKey = queryOptions?.queryKey ?? getGetUserCartQueryKey()
+
+	const queryFn: QueryFunction<Awaited<ReturnType<typeof getUserCart>>> = ({
+		signal,
+	}) => getUserCart(requestOptions, signal)
+
+	return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+		Awaited<ReturnType<typeof getUserCart>>,
+		TError,
+		TData
+	> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetUserCartQueryResult = NonNullable<
+	Awaited<ReturnType<typeof getUserCart>>
+>
+export type GetUserCartQueryError = ErrorType<unknown>
+
+export function useGetUserCart<
+	TData = Awaited<ReturnType<typeof getUserCart>>,
+	TError = ErrorType<unknown>,
+>(
+	options: {
+		query: Partial<
+			UseQueryOptions<Awaited<ReturnType<typeof getUserCart>>, TError, TData>
+		> &
+			Pick<
+				DefinedInitialDataOptions<
+					Awaited<ReturnType<typeof getUserCart>>,
+					TError,
+					Awaited<ReturnType<typeof getUserCart>>
+				>,
+				"initialData"
+			>
+		request?: SecondParameter<typeof sendRequest>
+	},
+	queryClient?: QueryClient,
+): DefinedUseQueryResult<TData, TError> & {
+	queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useGetUserCart<
+	TData = Awaited<ReturnType<typeof getUserCart>>,
+	TError = ErrorType<unknown>,
+>(
+	options?: {
+		query?: Partial<
+			UseQueryOptions<Awaited<ReturnType<typeof getUserCart>>, TError, TData>
+		> &
+			Pick<
+				UndefinedInitialDataOptions<
+					Awaited<ReturnType<typeof getUserCart>>,
+					TError,
+					Awaited<ReturnType<typeof getUserCart>>
+				>,
+				"initialData"
+			>
+		request?: SecondParameter<typeof sendRequest>
+	},
+	queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+	queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useGetUserCart<
+	TData = Awaited<ReturnType<typeof getUserCart>>,
+	TError = ErrorType<unknown>,
+>(
+	options?: {
+		query?: Partial<
+			UseQueryOptions<Awaited<ReturnType<typeof getUserCart>>, TError, TData>
+		>
+		request?: SecondParameter<typeof sendRequest>
+	},
+	queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+	queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useGetUserCart<
+	TData = Awaited<ReturnType<typeof getUserCart>>,
+	TError = ErrorType<unknown>,
+>(
+	options?: {
+		query?: Partial<
+			UseQueryOptions<Awaited<ReturnType<typeof getUserCart>>, TError, TData>
+		>
+		request?: SecondParameter<typeof sendRequest>
+	},
+	queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+	queryKey: DataTag<QueryKey, TData, TError>
+} {
+	const queryOptions = getGetUserCartQueryOptions(options)
+
+	const query = useQuery(queryOptions, queryClient) as UseQueryResult<
+		TData,
+		TError
+	> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+	return withQueryKey(query, queryOptions.queryKey)
+}
+
 export const getCartItemById = (
 	{ id }: GetCartItemByIdPathParameters,
 	options?: SecondParameter<typeof sendRequest>,

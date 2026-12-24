@@ -1,7 +1,7 @@
 import { useQueryClient } from "@tanstack/react-query"
-import { getGetUserOrdersQueryKey, useUpdateOrderItem } from "#/api"
+import { useUpdateOrderItem } from "#/api"
 import type { UpdateOrderItemDtoStatus } from "#/api/model"
-import { CURRENT_USER_ID } from "#/components/admin/current-user"
+import { USER_ORDERS_QUERY_KEY } from "#/hooks/useUserOrders"
 import { ORDER_STATUS, type OrderStatus } from "#/utils/order-status"
 
 export function useOrderApproval() {
@@ -14,7 +14,7 @@ export function useOrderApproval() {
 		mutation: {
 			onSuccess: () => {
 				queryClient.invalidateQueries({
-					queryKey: getGetUserOrdersQueryKey({ id: CURRENT_USER_ID }),
+					queryKey: USER_ORDERS_QUERY_KEY,
 				})
 			},
 		},

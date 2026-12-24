@@ -1,6 +1,6 @@
 import { useState } from "react"
-import { useGetUserOrders } from "#/api"
 import type { OrderItemDto } from "#/api/model"
+import { useUserOrders } from "#/hooks/useUserOrders"
 import { ORDER_STATUS, PENDING_STATUS_PREFIX } from "#/utils/order-status"
 import { OrderCard } from "../logi/OrderCard"
 import { Tabs, TabsList, TabsTrigger } from "../ui/tabs"
@@ -33,7 +33,7 @@ const tabs = [
 export default function OrdersLayout() {
 	const [activeTab, setActiveTab] = useState<TabKey>("pending")
 
-	const { data: orders = [] } = useGetUserOrders({ id: 1 })
+	const { data: orders = [] } = useUserOrders()
 	const activeFilter = tabs.find((tab) => tab.key === activeTab)?.filter
 	const orderItems = orders
 		.flatMap((order) => order.orderItems)

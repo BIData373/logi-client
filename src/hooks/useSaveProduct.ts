@@ -70,7 +70,7 @@ export function useSaveProduct(product?: ProductWithVariantsDto) {
 			data: {
 				name: values.name,
 				description: values.description,
-				imagesToAdd,
+				images: imagesToAdd,
 				categoryId,
 			},
 		})

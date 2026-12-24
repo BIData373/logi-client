@@ -9,6 +9,6 @@
 export interface CreateProductDto {
 	name: string
 	description: string
-	imagesToAdd?: number[]
+	images?: number[]
 	categoryId: number
 }

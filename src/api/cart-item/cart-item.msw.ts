@@ -23,7 +23,8 @@ export const getCreateCartItemResponseMock = (
 	overrideResponse: Partial<Extract<CartItemDto, object>> = {},
 ): CartItemDto => ({
 	id: faker.number.float({ fractionDigits: 2 }),
-	createdBy: faker.number.float({ fractionDigits: 2 }),
+	createdById: faker.number.float({ fractionDigits: 2 }),
+	variantId: faker.number.float({ fractionDigits: 2 }),
 	status: faker.string.alpha({ length: { min: 10, max: 20 } }),
 	deletedAt: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
 	createdAt: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
@@ -99,11 +100,96 @@ export const getCreateCartItemResponseMock = (
 	...overrideResponse,
 })
 
+export const getGetUserCartResponseMock = (): CartItemDto[] =>
+	Array.from(
+		{ length: faker.number.int({ min: 1, max: 10 }) },
+		(_, i) => i + 1,
+	).map(() => ({
+		id: faker.number.float({ fractionDigits: 2 }),
+		createdById: faker.number.float({ fractionDigits: 2 }),
+		variantId: faker.number.float({ fractionDigits: 2 }),
+		status: faker.string.alpha({ length: { min: 10, max: 20 } }),
+		deletedAt: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
+		createdAt: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
+		quantity: faker.number.float({ fractionDigits: 2 }),
+		variant: {
+			createdAt: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
+			createdBy: {
+				username: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				id: faker.number.float({ fractionDigits: 2 }),
+				name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				email: faker.string.alpha({ length: { min: 10, max: 20 } }),
+			},
+			updatedAt: faker.helpers.arrayElement([{}, null]),
+			updatedBy: {
+				...{
+					username: faker.string.alpha({ length: { min: 10, max: 20 } }),
+					id: faker.number.float({ fractionDigits: 2 }),
+					name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+					email: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				},
+			},
+			id: faker.number.float({ fractionDigits: 2 }),
+			name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+			description: faker.string.alpha({ length: { min: 10, max: 20 } }),
+			sku: faker.string.alpha({ length: { min: 10, max: 20 } }),
+			isPrivate: faker.datatype.boolean(),
+			product: {
+				createdAt: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
+				createdBy: {
+					username: faker.string.alpha({ length: { min: 10, max: 20 } }),
+					id: faker.number.float({ fractionDigits: 2 }),
+					name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+					email: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				},
+				updatedAt: faker.helpers.arrayElement([{}, null]),
+				updatedBy: {
+					...{
+						username: faker.string.alpha({ length: { min: 10, max: 20 } }),
+						id: faker.number.float({ fractionDigits: 2 }),
+						name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+						email: faker.string.alpha({ length: { min: 10, max: 20 } }),
+					},
+				},
+				id: faker.number.float({ fractionDigits: 2 }),
+				name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				description: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				images: Array.from(
+					{ length: faker.number.int({ min: 1, max: 10 }) },
+					(_, i) => i + 1,
+				).map(() => ({
+					createdAt: new Date(
+						faker.date.past().toISOString().slice(0, 19) + "Z",
+					),
+					createdBy: {
+						username: faker.string.alpha({ length: { min: 10, max: 20 } }),
+						id: faker.number.float({ fractionDigits: 2 }),
+						name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+						email: faker.string.alpha({ length: { min: 10, max: 20 } }),
+					},
+					updatedAt: faker.helpers.arrayElement([{}, null]),
+					updatedBy: {
+						...{
+							username: faker.string.alpha({ length: { min: 10, max: 20 } }),
+							id: faker.number.float({ fractionDigits: 2 }),
+							name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+							email: faker.string.alpha({ length: { min: 10, max: 20 } }),
+						},
+					},
+					name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+					url: faker.string.alpha({ length: { min: 10, max: 20 } }),
+					id: faker.number.float({ fractionDigits: 2 }),
+				})),
+			},
+		},
+	}))
+
 export const getGetCartItemByIdResponseMock = (
 	overrideResponse: Partial<Extract<CartItemDto, object>> = {},
 ): CartItemDto => ({
 	id: faker.number.float({ fractionDigits: 2 }),
-	createdBy: faker.number.float({ fractionDigits: 2 }),
+	createdById: faker.number.float({ fractionDigits: 2 }),
+	variantId: faker.number.float({ fractionDigits: 2 }),
 	status: faker.string.alpha({ length: { min: 10, max: 20 } }),
 	deletedAt: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
 	createdAt: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
@@ -183,7 +269,8 @@ export const getUpdateCartItemResponseMock = (
 	overrideResponse: Partial<Extract<CartItemDto, object>> = {},
 ): CartItemDto => ({
 	id: faker.number.float({ fractionDigits: 2 }),
-	createdBy: faker.number.float({ fractionDigits: 2 }),
+	createdById: faker.number.float({ fractionDigits: 2 }),
+	variantId: faker.number.float({ fractionDigits: 2 }),
 	status: faker.string.alpha({ length: { min: 10, max: 20 } }),
 	deletedAt: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
 	createdAt: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
@@ -263,7 +350,8 @@ export const getDeleteCartItemResponseMock = (
 	overrideResponse: Partial<Extract<CartItemDto, object>> = {},
 ): CartItemDto => ({
 	id: faker.number.float({ fractionDigits: 2 }),
-	createdBy: faker.number.float({ fractionDigits: 2 }),
+	createdById: faker.number.float({ fractionDigits: 2 }),
+	variantId: faker.number.float({ fractionDigits: 2 }),
 	status: faker.string.alpha({ length: { min: 10, max: 20 } }),
 	deletedAt: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
 	createdAt: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
@@ -367,6 +455,30 @@ export const getCreateCartItemMockHandler = (
 	)
 }
 
+export const getGetUserCartMockHandler = (
+	overrideResponse?:
+		| CartItemDto[]
+		| ((
+				info: Parameters<HttpResponseResolver>[0],
+		  ) => Promise<CartItemDto[]> | CartItemDto[]),
+	options?: RequestHandlerOptions,
+) => {
+	return http.get(
+		"http://localhost:3000/cart-items/mine",
+		async (info: Parameters<HttpResponseResolver>[0]) => {
+			return HttpResponse.json(
+				overrideResponse !== undefined
+					? typeof overrideResponse === "function"
+						? await overrideResponse(info)
+						: overrideResponse
+					: getGetUserCartResponseMock(),
+				{ status: 202 },
+			)
+		},
+		options,
+	)
+}
+
 export const getGetCartItemByIdMockHandler = (
 	overrideResponse?:
 		| CartItemDto
@@ -446,6 +558,7 @@ export const getDeleteCartItemMockHandler = (
 }
 export const getCartItemMock = () => [
 	getCreateCartItemMockHandler(),
+	getGetUserCartMockHandler(),
 	getGetCartItemByIdMockHandler(),
 	getUpdateCartItemMockHandler(),
 	getDeleteCartItemMockHandler(),

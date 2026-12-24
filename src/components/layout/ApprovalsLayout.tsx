@@ -1,10 +1,9 @@
 import { useSearch } from "@tanstack/react-router"
 import { groupBy } from "lodash"
-import { useGetUserOrders } from "#/api"
 import { useOrderApproval } from "#/hooks/useOrderApproval"
+import { useUserOrders } from "#/hooks/useUserOrders"
 import { GROUP_BY_CONFIG } from "#/utils/order-grouping"
 import { ORDER_STATUS } from "#/utils/order-status"
-import { CURRENT_USER_ID } from "../admin/current-user"
 import { getErrorMessage } from "../admin/errors"
 import { ApprovalItem } from "../logi/ApprovalItem"
 import ApprovalItemDetails from "../logi/ApprovalItemDetails"
@@ -15,10 +14,8 @@ import { Spinner } from "../ui/spinner"
 export default function ApprovalsLayout() {
 	const { groupBy: groupedBy } = useSearch({ from: "/_app/approvals" })
 	// TODO: fetch the orders awaiting this user's approval once the backend
-	// supports it, for now these are the mock user's own orders
-	const { data: orders = [], isLoading } = useGetUserOrders({
-		id: CURRENT_USER_ID,
-	})
+	// supports it, for now these are the user's own orders
+	const { data: orders, isLoading } = useUserOrders()
 	const { approveOrderItem, rejectOrderItem, error, isPending } =
 		useOrderApproval()
 

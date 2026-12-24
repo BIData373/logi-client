@@ -7,7 +7,8 @@
  */
 
 export interface UpdateProductDto {
-	description?: string
 	name?: string
+	description?: string
 	images?: number[]
+	categoryId?: number
 }

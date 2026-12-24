@@ -6,6 +6,6 @@
  * OpenAPI spec version: 1.0
  */
 
-export type GetUserOrdersPathParameters = {
+export type UpdateSpacePathParameters = {
 	id: number
 }

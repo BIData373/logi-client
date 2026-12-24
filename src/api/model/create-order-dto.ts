@@ -7,5 +7,6 @@
  */
 
 export interface CreateOrderDto {
-	[key: string]: unknown
+	cartItems: number[]
+	spaceId: number
 }
