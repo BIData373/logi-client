@@ -6,7 +6,5 @@ export const CURRENT_USER_ID = 1
 // to stop users from changing their own permissions.
 export const CURRENT_USERNAME = "noa.levi"
 
-// Workspaces aren't implemented yet; everything lives in a single workspace.
-export const CURRENT_WORKSPACE_ID = 1
 // TODO: derive from the user's permissions once the backend has them
 export const CAN_APPROVE_ORDERS = true

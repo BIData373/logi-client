@@ -13,9 +13,9 @@ import {
 // Backed by an in-memory mock until the server implements permissions.
 // To go live, replace the `#/mocks/permissions` imports with the orval
 // generated endpoints/hooks; the returned shape can stay the same.
-export function usePermissions(workspaceId: number) {
+export function usePermissions(spaceId: number) {
 	const queryClient = useQueryClient()
-	const queryKey = getListPermissionsQueryKey({ workspaceId })
+	const queryKey = getListPermissionsQueryKey({ spaceId })
 
 	const {
 		data: permissions = [],
@@ -23,7 +23,7 @@ export function usePermissions(workspaceId: number) {
 		error,
 	} = useQuery({
 		queryKey,
-		queryFn: () => listPermissions({ workspaceId }),
+		queryFn: () => listPermissions({ spaceId }),
 	})
 
 	function invalidate() {
@@ -42,13 +42,13 @@ export function usePermissions(workspaceId: number) {
 
 	function grantPermission(user: UserDto, type: PermissionType) {
 		upsertMutation.mutate({
-			data: { username: user.username, workspaceId, type },
+			data: { username: user.username, spaceId, type },
 		})
 	}
 
 	function revokePermission(user: UserDto) {
 		deleteMutation.mutate({
-			params: { username: user.username, workspaceId },
+			params: { username: user.username, spaceId },
 		})
 	}
 
