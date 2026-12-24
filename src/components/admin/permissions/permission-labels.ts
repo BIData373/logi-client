@@ -15,8 +15,8 @@ export const PERMISSION_LABELS: Record<PermissionType, PermissionLabels> = {
 		plural: "גורמים מאשרים",
 	},
 	[PermissionType.MEMBER]: {
-		singular: "חבר",
-		plural: "חברים",
+		singular: "חייל",
+		plural: "חיילים",
 	},
 }
 

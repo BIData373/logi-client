@@ -42,7 +42,7 @@ export default function PermissionsAdminLayout() {
 		<>
 			<PageHeader
 				title="הרשאות"
-				description="חבר יכול לבצע הזמנות, גורם מאשר מאשר את הזמנות החברים, ומנהל יכול להעניק כל הרשאה לכל משתמש"
+				description="חייל יכול לבצע הזמנות, גורם מאשר מאשר את הזמנות החיילים, ומנהל יכול להעניק כל הרשאה לכל משתמש"
 			/>
 
 			<div className="flex min-h-0 max-w-3xl flex-1 flex-col gap-4">
