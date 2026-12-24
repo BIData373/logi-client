@@ -4,9 +4,15 @@ import { useListSpaces } from "#/api"
 // TODO: Do it better when backend gets get space by slug endpoint
 export function useSpaceBySlug(spaceSlug: string) {
 	const { data: spaces = [], isLoading, error } = useListSpaces()
-	const space = spaces.find(({ urlName }) => urlName === spaceSlug)
+	const space = spaces.find((s) => s.urlName === spaceSlug)
 
-	return { space, isLoading, error }
+	return { space, spaces, isLoading, error }
+}
+
+/** The space of the admin page we're on, by the slug in the url. */
+export function useCurrentSpace() {
+	const { spaceSlug } = useParams({ from: "/admin/$spaceSlug" })
+	return useSpaceBySlug(spaceSlug)
 }
 
 export function useAppSpace() {

@@ -1,24 +1,25 @@
-import { useNavigate } from "@tanstack/react-router"
+import { useNavigate, useParams } from "@tanstack/react-router"
 import type { ProductDto } from "#/api/model"
 
 export function useProductActions() {
 	const navigate = useNavigate()
+	const { spaceSlug } = useParams({ from: "/admin/$spaceSlug" })
 
 	function openCreateDialog() {
-		navigate({ to: "/admin/products/new" })
+		navigate({ to: "/admin/$spaceSlug/products/new", params: { spaceSlug } })
 	}
 
 	function openEditDialog(product: ProductDto) {
 		navigate({
-			to: "/admin/products/$productId",
-			params: { productId: product.id },
+			to: "/admin/$spaceSlug/products/$productId",
+			params: { spaceSlug, productId: product.id },
 		})
 	}
 
 	function openDeleteDialog(product: ProductDto) {
 		navigate({
-			to: "/admin/products/$productId/delete",
-			params: { productId: product.id },
+			to: "/admin/$spaceSlug/products/$productId/delete",
+			params: { spaceSlug, productId: product.id },
 		})
 	}
 
