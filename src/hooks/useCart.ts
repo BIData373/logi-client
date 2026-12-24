@@ -5,15 +5,14 @@ import {
 	useDeleteCartItem,
 	useUpdateCartItem,
 } from "#/api"
-import type { CartItemDto } from "#/api/model"
 
 export default function useCart() {
 	const queryClient = useQueryClient()
 	const cartMutationOptions = {
 		mutation: {
-			onSuccess: (cartItem: CartItemDto) => {
+			onSuccess: () => {
 				return queryClient.invalidateQueries({
-					queryKey: getGetUserCartQueryKey({ id: cartItem.createdBy }),
+					queryKey: getGetUserCartQueryKey(),
 				})
 			},
 		},
