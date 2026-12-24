@@ -21,6 +21,7 @@ import { Route as AdminSpaceSlugRouteImport } from './routes/admin/$spaceSlug'
 import { Route as OrderCompletedOrderIdRouteImport } from './routes/order-completed/$orderId'
 import { Route as ProductsProductIdRouteImport } from './routes/products/$productId'
 import { Route as AdminSpaceSlugCategoriesRouteImport } from './routes/admin/$spaceSlug/categories'
+import { Route as AdminSpaceSlugInventoryRouteImport } from './routes/admin/$spaceSlug/inventory'
 import { Route as AdminSpaceSlugPermissionsRouteImport } from './routes/admin/$spaceSlug/permissions'
 import { Route as AdminSpaceSlugProductsRouteImport } from './routes/admin/$spaceSlug/products'
 import { Route as AdminSpaceSlugCategoriesCategoryIdRouteImport } from './routes/admin/$spaceSlug/categories/$categoryId'
@@ -91,6 +92,11 @@ const AdminSpaceSlugCategoriesRoute =
     path: '/categories',
     getParentRoute: () => AdminSpaceSlugRoute,
   } as any)
+const AdminSpaceSlugInventoryRoute = AdminSpaceSlugInventoryRouteImport.update({
+  id: '/inventory',
+  path: '/inventory',
+  getParentRoute: () => AdminSpaceSlugRoute,
+} as any)
 const AdminSpaceSlugPermissionsRoute =
   AdminSpaceSlugPermissionsRouteImport.update({
     id: '/permissions',
@@ -163,6 +169,7 @@ export interface FileRoutesByFullPath {
   '/products/$productId': typeof ProductsProductIdRoute
   '/admin/': typeof AdminIndexRoute
   '/admin/$spaceSlug/categories': typeof AdminSpaceSlugCategoriesRouteWithChildren
+  '/admin/$spaceSlug/inventory': typeof AdminSpaceSlugInventoryRoute
   '/admin/$spaceSlug/permissions': typeof AdminSpaceSlugPermissionsRoute
   '/admin/$spaceSlug/products': typeof AdminSpaceSlugProductsRouteWithChildren
   '/admin/$spaceSlug/categories/$categoryId': typeof AdminSpaceSlugCategoriesCategoryIdRouteWithChildren
@@ -186,6 +193,7 @@ export interface FileRoutesByTo {
   '/products/$productId': typeof ProductsProductIdRoute
   '/admin': typeof AdminIndexRoute
   '/admin/$spaceSlug/categories': typeof AdminSpaceSlugCategoriesRouteWithChildren
+  '/admin/$spaceSlug/inventory': typeof AdminSpaceSlugInventoryRoute
   '/admin/$spaceSlug/permissions': typeof AdminSpaceSlugPermissionsRoute
   '/admin/$spaceSlug/products': typeof AdminSpaceSlugProductsRouteWithChildren
   '/admin/$spaceSlug/categories/new': typeof AdminSpaceSlugCategoriesNewRoute
@@ -209,6 +217,7 @@ export interface FileRoutesById {
   '/products/$productId': typeof ProductsProductIdRoute
   '/admin/': typeof AdminIndexRoute
   '/admin/$spaceSlug/categories': typeof AdminSpaceSlugCategoriesRouteWithChildren
+  '/admin/$spaceSlug/inventory': typeof AdminSpaceSlugInventoryRoute
   '/admin/$spaceSlug/permissions': typeof AdminSpaceSlugPermissionsRoute
   '/admin/$spaceSlug/products': typeof AdminSpaceSlugProductsRouteWithChildren
   '/admin/$spaceSlug/categories/$categoryId': typeof AdminSpaceSlugCategoriesCategoryIdRouteWithChildren
@@ -234,6 +243,7 @@ export interface FileRouteTypes {
     | '/products/$productId'
     | '/admin/'
     | '/admin/$spaceSlug/categories'
+    | '/admin/$spaceSlug/inventory'
     | '/admin/$spaceSlug/permissions'
     | '/admin/$spaceSlug/products'
     | '/admin/$spaceSlug/categories/$categoryId'
@@ -257,6 +267,7 @@ export interface FileRouteTypes {
     | '/products/$productId'
     | '/admin'
     | '/admin/$spaceSlug/categories'
+    | '/admin/$spaceSlug/inventory'
     | '/admin/$spaceSlug/permissions'
     | '/admin/$spaceSlug/products'
     | '/admin/$spaceSlug/categories/new'
@@ -279,6 +290,7 @@ export interface FileRouteTypes {
     | '/products/$productId'
     | '/admin/'
     | '/admin/$spaceSlug/categories'
+    | '/admin/$spaceSlug/inventory'
     | '/admin/$spaceSlug/permissions'
     | '/admin/$spaceSlug/products'
     | '/admin/$spaceSlug/categories/$categoryId'
@@ -384,6 +396,13 @@ declare module '@tanstack/react-router' {
       path: '/categories'
       fullPath: '/admin/$spaceSlug/categories'
       preLoaderRoute: typeof AdminSpaceSlugCategoriesRouteImport
+      parentRoute: typeof AdminSpaceSlugRoute
+    }
+    '/admin/$spaceSlug/inventory': {
+      id: '/admin/$spaceSlug/inventory'
+      path: '/inventory'
+      fullPath: '/admin/$spaceSlug/inventory'
+      preLoaderRoute: typeof AdminSpaceSlugInventoryRouteImport
       parentRoute: typeof AdminSpaceSlugRoute
     }
     '/admin/$spaceSlug/permissions': {
@@ -549,12 +568,14 @@ const AdminSpaceSlugProductsRouteWithChildren =
 
 interface AdminSpaceSlugRouteChildren {
   AdminSpaceSlugCategoriesRoute: typeof AdminSpaceSlugCategoriesRouteWithChildren
+  AdminSpaceSlugInventoryRoute: typeof AdminSpaceSlugInventoryRoute
   AdminSpaceSlugPermissionsRoute: typeof AdminSpaceSlugPermissionsRoute
   AdminSpaceSlugProductsRoute: typeof AdminSpaceSlugProductsRouteWithChildren
 }
 
 const AdminSpaceSlugRouteChildren: AdminSpaceSlugRouteChildren = {
   AdminSpaceSlugCategoriesRoute: AdminSpaceSlugCategoriesRouteWithChildren,
+  AdminSpaceSlugInventoryRoute: AdminSpaceSlugInventoryRoute,
   AdminSpaceSlugPermissionsRoute: AdminSpaceSlugPermissionsRoute,
   AdminSpaceSlugProductsRoute: AdminSpaceSlugProductsRouteWithChildren,
 }
