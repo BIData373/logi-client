@@ -1,19 +1,17 @@
-import { Pencil, Trash2 } from "lucide-react"
+import { PackagePlus } from "lucide-react"
 import type { ProductDto } from "#/api/model"
 import { Button } from "../../ui/button"
 import { TableCell, TableRow } from "../../ui/table"
 
 interface ProductRowProps {
 	product: ProductDto
-	onEdit(product: ProductDto): void
-	onDelete(product: ProductDto): void
+	onAddToInventory(product: ProductDto): void
 }
 
 export function ProductRow({
 	product: { name, images, description },
 	product,
-	onEdit,
-	onDelete,
+	onAddToInventory,
 }: ProductRowProps) {
 	const thumbnail = images[0]
 
@@ -35,22 +33,14 @@ export function ProductRow({
 				{description}
 			</TableCell>
 			<TableCell>
-				<div className="flex justify-end gap-1">
+				<div className="flex justify-end">
 					<Button
-						variant="ghost"
-						size="icon-sm"
-						aria-label="עריכה"
-						onClick={() => onEdit(product)}
+						variant="outline"
+						size="sm"
+						onClick={() => onAddToInventory(product)}
 					>
-						<Pencil />
-					</Button>
-					<Button
-						variant="destructive-soft"
-						size="icon-sm"
-						aria-label="מחיקה"
-						onClick={() => onDelete(product)}
-					>
-						<Trash2 />
+						<PackagePlus />
+						הוספה למלאי שלי
 					</Button>
 				</div>
 			</TableCell>

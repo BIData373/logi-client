@@ -1,16 +1,18 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router"
 import { useGetAllProducts } from "#/api"
-import { DeleteProductDialog } from "#/components/admin/products/DeleteProductDialog"
+import { AddToInventoryDialog } from "#/components/admin/products/AddToInventoryDialog"
+import { useCurrentSpace } from "#/hooks/useSpace"
 
 export const Route = createFileRoute(
-	"/admin/$spaceSlug/products/$productId/delete",
+	"/admin/$spaceSlug/products/$productId/add-to-inventory",
 )({
-	component: DeleteProduct,
+	component: AddToInventory,
 })
 
-function DeleteProduct() {
+function AddToInventory() {
 	const { spaceSlug, productId } = Route.useParams()
 	const { data: products = [] } = useGetAllProducts()
+	const { space } = useCurrentSpace()
 	const navigate = useNavigate()
 
 	const product = products.find(({ id }) => id === productId)
@@ -20,6 +22,13 @@ function DeleteProduct() {
 	}
 
 	return (
-		product && <DeleteProductDialog product={product} onClose={handleClose} />
+		product &&
+		space && (
+			<AddToInventoryDialog
+				product={product}
+				space={space}
+				onClose={handleClose}
+			/>
+		)
 	)
 }
