@@ -15,23 +15,23 @@ export const PermissionType = {
 
 export interface PermissionDto {
 	user: UserDto
-	workspaceId: number
+	spaceId: number
 	type: PermissionType
 }
 
 export interface UpsertPermissionDto {
 	username: string
-	workspaceId: number
+	spaceId: number
 	type: PermissionType
 }
 
 export interface ListPermissionsParams {
-	workspaceId: number
+	spaceId: number
 }
 
 export interface DeletePermissionParams {
 	username: string
-	workspaceId: number
+	spaceId: number
 }
 
 const LEVEL_ORDER: PermissionType[] = [
@@ -66,19 +66,26 @@ const users: UserDto[] = [
 	email: `${username}@logi.co.il`,
 }))
 
-const permissions: PermissionDto[] = (
-	[
-		["noa.levi", PermissionType.MANAGER],
-		["yossi.cohen", PermissionType.APPROVER],
-		["dana.mizrahi", PermissionType.MEMBER],
-		["avi.peretz", PermissionType.MEMBER],
-		["michal.biton", PermissionType.APPROVER],
-	] as const
-).map(([username, type]) => ({
-	user: findUser(username),
-	workspaceId: 1,
-	type,
-}))
+const SEED_PERMISSIONS = [
+	["noa.levi", PermissionType.MANAGER],
+	["yossi.cohen", PermissionType.APPROVER],
+	["dana.mizrahi", PermissionType.MEMBER],
+	["avi.peretz", PermissionType.MEMBER],
+	["michal.biton", PermissionType.APPROVER],
+] as const
+
+// The server has space membership but no roles yet, so every space starts out
+// with the same members; they're seeded lazily the first time a space is read.
+const permissions: PermissionDto[] = []
+const seededSpaceIds = new Set<number>()
+
+function seedSpace(spaceId: number) {
+	if (seededSpaceIds.has(spaceId)) return
+	seededSpaceIds.add(spaceId)
+	for (const [username, type] of SEED_PERMISSIONS) {
+		permissions.push({ user: findUser(username), spaceId, type })
+	}
+}
 
 function findUser(username: string) {
 	const user = users.find((u) => u.username === username)
@@ -92,12 +99,13 @@ export async function getAllUsers(): Promise<UserDto[]> {
 }
 
 export async function listPermissions({
-	workspaceId,
+	spaceId,
 }: ListPermissionsParams): Promise<PermissionDto[]> {
 	await delay()
+	seedSpace(spaceId)
 	// Ordering is the server's job (the client doesn't sort): mimic it here
 	return permissions
-		.filter((p) => p.workspaceId === workspaceId)
+		.filter((p) => p.spaceId === spaceId)
 		.sort(
 			(a, b) =>
 				LEVEL_ORDER.indexOf(a.type) - LEVEL_ORDER.indexOf(b.type) ||
@@ -111,9 +119,9 @@ export async function upsertPermission({
 	data: UpsertPermissionDto
 }): Promise<PermissionDto> {
 	await delay()
+	seedSpace(data.spaceId)
 	const existing = permissions.find(
-		(p) =>
-			p.workspaceId === data.workspaceId && p.user.username === data.username,
+		(p) => p.spaceId === data.spaceId && p.user.username === data.username,
 	)
 	if (existing) {
 		existing.type = data.type
@@ -122,7 +130,7 @@ export async function upsertPermission({
 
 	const created: PermissionDto = {
 		user: findUser(data.username),
-		workspaceId: data.workspaceId,
+		spaceId: data.spaceId,
 		type: data.type,
 	}
 	permissions.push(created)
@@ -136,9 +144,7 @@ export async function deletePermission({
 }): Promise<void> {
 	await delay()
 	const index = permissions.findIndex(
-		(p) =>
-			p.workspaceId === params.workspaceId &&
-			p.user.username === params.username,
+		(p) => p.spaceId === params.spaceId && p.user.username === params.username,
 	)
 	if (index !== -1) permissions.splice(index, 1)
 }

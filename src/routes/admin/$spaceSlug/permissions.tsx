@@ -5,7 +5,7 @@ import { pageTitle } from "#/utils/page-title"
 
 const staticData = { label: "הרשאות", icon: ShieldCheck }
 
-export const Route = createFileRoute("/admin/permissions")({
+export const Route = createFileRoute("/admin/$spaceSlug/permissions")({
 	staticData,
 	component: PermissionsAdminLayout,
 	head: () => ({ meta: [{ title: pageTitle(`ניהול ${staticData.label}`) }] }),

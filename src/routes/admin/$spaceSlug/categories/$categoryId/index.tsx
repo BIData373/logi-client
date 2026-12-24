@@ -2,12 +2,14 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router"
 import { useListCategories } from "#/api"
 import { CategoryDialog } from "#/components/admin/categories/CategoryDialog"
 
-export const Route = createFileRoute("/admin/categories/$categoryId/")({
+export const Route = createFileRoute(
+	"/admin/$spaceSlug/categories/$categoryId/",
+)({
 	component: EditCategory,
 })
 
 function EditCategory() {
-	const { categoryId } = Route.useParams()
+	const { spaceSlug, categoryId } = Route.useParams()
 	// TODO: fetch the category by id once the backend has get category by id
 	const { data: categories = [] } = useListCategories()
 	const navigate = useNavigate()
@@ -15,7 +17,7 @@ function EditCategory() {
 	const category = categories.find(({ id }) => id === categoryId)
 
 	function handleClose() {
-		navigate({ to: "/admin/categories" })
+		navigate({ to: "/admin/$spaceSlug/categories", params: { spaceSlug } })
 	}
 
 	return (

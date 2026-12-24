@@ -2,11 +2,12 @@ import { countBy } from "lodash"
 import { useState } from "react"
 import { Badge } from "#/components/ui/badge"
 import { usePermissions } from "#/hooks/usePermissions"
+import { useCurrentSpace } from "#/hooks/useSpace"
 import type { PermissionType } from "#/mocks/permissions"
 import { Card } from "../../ui/card"
 import { Spinner } from "../../ui/spinner"
 import { Tabs, TabsList, TabsTrigger } from "../../ui/tabs"
-import { CURRENT_USERNAME, CURRENT_WORKSPACE_ID } from "../current-user"
+import { CURRENT_USERNAME } from "../current-user"
 import { getErrorMessage } from "../errors"
 import { PageHeader } from "../PageHeader"
 import { AddPermissionBar } from "./AddPermissionBar"
@@ -22,6 +23,7 @@ function isPermissionsTab(value: unknown): value is PermissionsTab {
 }
 
 export default function PermissionsAdminLayout() {
+	const { space } = useCurrentSpace()
 	const {
 		permissions,
 		isLoading,
@@ -29,7 +31,7 @@ export default function PermissionsAdminLayout() {
 		isPending,
 		grantPermission,
 		revokePermission,
-	} = usePermissions(CURRENT_WORKSPACE_ID)
+	} = usePermissions(space?.id ?? 0)
 	const [activeTab, setActiveTab] = useState<PermissionsTab>(ALL_TAB)
 
 	const visiblePermissions = permissions.filter(
