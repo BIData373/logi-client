@@ -73,8 +73,8 @@ export default function ApprovalsLayout() {
 										</>
 									}
 									disabled={isPending}
-									onApprove={() => approveOrderItem(item)}
-									onReject={() => rejectOrderItem(item)}
+									onApprove={() => approveOrderItem(item.id)}
+									onReject={() => rejectOrderItem(item.id)}
 								/>
 							))}
 						</ApprovalItemGroup>

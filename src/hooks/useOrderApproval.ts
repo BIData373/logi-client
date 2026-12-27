@@ -6,7 +6,6 @@ import {
 	useApproveOrderItem,
 	useRejectOrderItem,
 } from "#/api"
-import type { OrderItemDto } from "#/api/model"
 
 export function useOrderApproval() {
 	const queryClient = useQueryClient()
@@ -25,11 +24,11 @@ export function useOrderApproval() {
 	const approve = useApproveOrderItem({ mutation })
 	const reject = useRejectOrderItem({ mutation })
 
-	function approveOrderItem({ id }: OrderItemDto) {
+	function approveOrderItem(id: number) {
 		approve.mutate({ pathParams: { id } })
 	}
 
-	function rejectOrderItem({ id }: OrderItemDto) {
+	function rejectOrderItem(id: number) {
 		reject.mutate({ pathParams: { id } })
 	}
 
