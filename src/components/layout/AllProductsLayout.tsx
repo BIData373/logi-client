@@ -1,9 +1,10 @@
 import { useNavigate, useSearch } from "@tanstack/react-router"
 import type { IFuseOptions } from "fuse.js"
 import { useState } from "react"
-import { useListCategories, useGetAllProducts } from "#/api"
+import { useGetAllProducts, useListCategories } from "#/api"
 import type { CategoryWithImageDto, ProductDto } from "#/api/model"
 import { useFuse } from "#/hooks/useFuse"
+import { useAppSpace } from "#/hooks/useSpace"
 import { FUSE_THRESHOLD } from "#/utils/fuse-utils"
 import { CategoryChip } from "../logi/CategoryChip"
 import { ProductCard } from "../logi/ProductCard"
@@ -17,23 +18,23 @@ const FUSE_OPTIONS = {
 
 export default function AllProductsLayout() {
 	const navigate = useNavigate()
+	const { space, spaceSlug } = useAppSpace()
 	const { category: activeCategory } = useSearch({
-		from: "/_app/_all-products",
+		from: "/$spaceSlug/_app/",
 	})
 	const [query, setQuery] = useState("")
 
 	const { data: categories = [] } = useListCategories()
 
-	// TODO Filter for only products in the current workspace, when workspaces exist
-	//
 	// TODO Also filter products by current selected category when backend includes category in productDto
-	const { data: allProducts = [] } = useGetAllProducts()
+	const { data: allProducts = [] } = useGetAllProducts({ spaceId: space.id })
 	const filteredProducts = useFuse(allProducts, query, FUSE_OPTIONS)
 
 	function handleMoveToProductPage(productId: number) {
 		navigate({
-			to: `/products/$productId`,
+			to: "/$spaceSlug/products/$productId",
 			params: {
+				spaceSlug,
 				productId,
 			},
 		})
@@ -41,13 +42,15 @@ export default function AllProductsLayout() {
 
 	function handleMoveToCategoriesPage() {
 		navigate({
-			to: "/categories",
+			to: "/$spaceSlug/categories",
+			params: { spaceSlug },
 		})
 	}
 
 	function handleChangeActiveCategory(category: CategoryWithImageDto) {
 		navigate({
-			to: "/",
+			to: "/$spaceSlug",
+			params: { spaceSlug },
 			search: {
 				category: activeCategory === category.id ? undefined : category.id,
 			},

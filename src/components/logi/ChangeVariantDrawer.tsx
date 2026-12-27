@@ -13,6 +13,7 @@ import {
 } from "#/components/ui/drawer"
 import { Spinner } from "#/components/ui/spinner"
 import useCart from "#/hooks/useCart"
+import { useAppSpace } from "#/hooks/useSpace"
 
 interface ChangeVariantDrawerProps {
 	cartItem: CartItemDto
@@ -28,11 +29,12 @@ export function ChangeVariantDrawer({
 	const { changeCartItemVariant, isUpdating, updateError, resetUpdateError } =
 		useCart()
 	const [selectedId, setSelectedId] = useState<number>()
+	const { space } = useAppSpace()
 
-	const { data: product, isLoading } = useGetProductById(
+	const { data: product, isError } = useGetProductById(
 		{ id: cartItem.variant.product.id },
-		undefined,
-		{ query: { enabled: open } },
+		{ spaceId: space.id },
+		{ query: { enabled: open, retry: false } },
 	)
 
 	function handleOpenChange(nextOpen: boolean) {
@@ -61,7 +63,11 @@ export function ChangeVariantDrawer({
 					<DrawerTitle>החלף דגם</DrawerTitle>
 				</DrawerHeader>
 				<div className="flex justify-center p-4">
-					{isLoading || !product ? (
+					{isError ? (
+						<p className="text-sm text-muted-foreground">
+							המוצר לא נמצא במלאי של הסביבה
+						</p>
+					) : !product ? (
 						<Spinner />
 					) : (
 						<VariantSelector

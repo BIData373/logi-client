@@ -1,9 +1,11 @@
 import { Link, useRouter } from "@tanstack/react-router"
 import { cn } from "cn"
 import { Check } from "lucide-react"
+import { useAppSpace } from "#/hooks/useSpace"
 import { Drawer, DrawerContent, DrawerHeader, DrawerTitle } from "../ui/drawer"
 import { Separator } from "../ui/separator"
-import { NAV_ROUTES } from "./nav-routes"
+import { useNavRoutes } from "./nav-routes"
+import { SpaceSelect } from "./SpaceSelect"
 
 interface NavDrawerProps {
 	open?: boolean
@@ -12,7 +14,8 @@ interface NavDrawerProps {
 
 export default function NavDrawer({ open, onOpenChange }: NavDrawerProps) {
 	const { routesById } = useRouter()
-	const routesWithMeta = NAV_ROUTES.map(({ to, id }) => ({
+	const { spaceSlug } = useAppSpace()
+	const routesWithMeta = useNavRoutes().map(({ to, id }) => ({
 		to,
 		...routesById[id].options.staticData,
 	}))
@@ -26,9 +29,8 @@ export default function NavDrawer({ open, onOpenChange }: NavDrawerProps) {
 						alt=""
 						className="size-12 rounded-full border border-border bg-card object-contain"
 					/>
-					<DrawerTitle className="text-xl leading-7 font-semibold">
-						שם היחידה כאן
-					</DrawerTitle>
+					<DrawerTitle className="sr-only">תפריט</DrawerTitle>
+					<SpaceSelect onChange={() => onOpenChange(false)} />
 				</DrawerHeader>
 				<Separator />
 				<nav className="flex flex-col gap-1 p-2">
@@ -36,6 +38,7 @@ export default function NavDrawer({ open, onOpenChange }: NavDrawerProps) {
 						<Link
 							key={to}
 							to={to}
+							params={{ spaceSlug }}
 							activeOptions={{ exact: true, includeSearch: false }}
 							onClick={() => onOpenChange(false)}
 							className="flex h-12 items-center gap-3 rounded-md px-3 text-start text-[15px] font-medium text-muted-foreground outline-none transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring data-[status=active]:bg-accent data-[status=active]:text-foreground"

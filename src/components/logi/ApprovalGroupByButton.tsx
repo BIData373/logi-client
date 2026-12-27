@@ -1,18 +1,21 @@
 import { useDisclosure } from "@mantine/hooks"
 import { useNavigate, useSearch } from "@tanstack/react-router"
 import { ListFilter } from "lucide-react"
+import { useAppSpace } from "#/hooks/useSpace"
 import type { GroupedBy } from "#/utils/order-grouping"
 import ApprovalGroupByDrawer from "./ApprovalGroupByDrawer"
 import IconButton from "./IconButton"
 
 export default function ApprovalGroupByButton() {
 	const navigate = useNavigate()
-	const { groupBy } = useSearch({ from: "/_app/approvals" })
+	const { spaceSlug } = useAppSpace()
+	const { groupBy } = useSearch({ from: "/$spaceSlug/_app/approvals" })
 	const [opened, handlers] = useDisclosure(false)
 
 	function handleSelect(value: GroupedBy) {
 		navigate({
-			to: "/approvals",
+			to: "/$spaceSlug/approvals",
+			params: { spaceSlug },
 			search: { groupBy: value },
 			replace: true,
 		})

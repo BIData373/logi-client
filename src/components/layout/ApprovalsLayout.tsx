@@ -2,6 +2,7 @@ import { useSearch } from "@tanstack/react-router"
 import { groupBy } from "lodash"
 import { useListPendingApprovals } from "#/api"
 import { useOrderApproval } from "#/hooks/useOrderApproval"
+import { useAppSpace } from "#/hooks/useSpace"
 import { GROUP_BY_CONFIG } from "#/utils/order-grouping"
 import { STATUS_COLOR_CLASSES } from "#/utils/order-status"
 import { getErrorMessage } from "../admin/errors"
@@ -13,14 +14,15 @@ import { Badge } from "../ui/badge"
 import { Spinner } from "../ui/spinner"
 
 export default function ApprovalsLayout() {
+	const { space } = useAppSpace()
 	const { groupBy: groupedBy } = useSearch({
-		from: "/_app/approvals",
+		from: "/$spaceSlug/_app/approvals",
 	})
 	const {
 		data: orders = [],
 		isLoading,
 		error: loadError,
-	} = useListPendingApprovals()
+	} = useListPendingApprovals({ spaceId: space.id })
 	const { approveOrderItem, rejectOrderItem, error, isPending } =
 		useOrderApproval()
 

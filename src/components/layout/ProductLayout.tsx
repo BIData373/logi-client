@@ -2,6 +2,7 @@ import { getRouteApi } from "@tanstack/react-router"
 import { Heart, Share } from "lucide-react"
 import { useGetProductById } from "#/api"
 import { useSelectedVariant } from "#/hooks/useSelectedVariant"
+import { useAppSpace } from "#/hooks/useSpace"
 import { AddToCartBar } from "../logi/AddToCartBar"
 import { Header } from "../logi/Header"
 import IconButton from "../logi/IconButton"
@@ -9,13 +10,24 @@ import ProductImagesCarousel from "../product/ProductImagesCarousel"
 import VariantSelector from "../product/VariantSelector"
 import { Badge } from "../ui/badge"
 import { Card } from "../ui/card"
+import NotFoundLayout from "./NotFoundLayout"
 
-const routeApi = getRouteApi("/products/$productId")
+const routeApi = getRouteApi("/$spaceSlug/products/$productId")
 
 export default function ProductLayout() {
 	const { productId } = routeApi.useParams()
-	const { data: product } = useGetProductById({ id: productId })
+	const { space } = useAppSpace()
+	const { data: product, isError } = useGetProductById(
+		{ id: productId },
+		{ spaceId: space.id },
+		{ query: { retry: false } },
+	)
 	const { selectedVariant, setVariant } = useSelectedVariant(product?.variants)
+
+	// the space's inventory might not have it
+	if (isError) {
+		return <NotFoundLayout />
+	}
 
 	if (!product) {
 		return null

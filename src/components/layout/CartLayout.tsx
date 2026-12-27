@@ -1,6 +1,7 @@
 import { useNavigate } from "@tanstack/react-router"
 import { ShoppingBasket, ThumbsUp, User } from "lucide-react"
 import { useGetUserCart } from "#/api"
+import { useAppSpace } from "#/hooks/useSpace"
 import { CartItem } from "../logi/CartItem"
 import { Header } from "../logi/Header"
 import { InfoRow } from "../logi/InfoRow"
@@ -10,12 +11,14 @@ import { Separator } from "../ui/separator"
 
 export default function CartLayout() {
 	const navigate = useNavigate()
+	const { spaceSlug } = useAppSpace()
 	const { data: cartItems = [], isLoading } = useGetUserCart()
 
 	function handleGoToSummaryPage(orderId: number) {
 		navigate({
-			to: "/order-completed/$orderId",
+			to: "/$spaceSlug/order-completed/$orderId",
 			params: {
+				spaceSlug,
 				orderId,
 			},
 		})

@@ -1,6 +1,7 @@
 import { Link, useRouter } from "@tanstack/react-router"
 import { cn } from "cn"
-import { NAV_ROUTES } from "./nav-routes"
+import { useAppSpace } from "#/hooks/useSpace"
+import { useNavRoutes } from "./nav-routes"
 
 interface BottomNavProps {
 	className?: string
@@ -8,7 +9,8 @@ interface BottomNavProps {
 
 export function BottomNav({ className }: BottomNavProps) {
 	const { routesById } = useRouter()
-	const routesWithMeta = NAV_ROUTES.map(({ to, id }) => ({
+	const { spaceSlug } = useAppSpace()
+	const routesWithMeta = useNavRoutes().map(({ to, id }) => ({
 		to,
 		...routesById[id].options.staticData,
 	}))
@@ -24,6 +26,7 @@ export function BottomNav({ className }: BottomNavProps) {
 				<Link
 					key={to}
 					to={to}
+					params={{ spaceSlug }}
 					activeOptions={{ exact: true, includeSearch: false }}
 					className="flex flex-1 flex-col items-center gap-1 rounded-md py-1 text-xs leading-4 font-medium text-muted-foreground outline-none transition-all focus-visible:ring-2 focus-visible:ring-ring data-[status=active]:font-semibold data-[status=active]:text-foreground"
 				>

@@ -9,7 +9,7 @@ const OrderCompletedParamsSchema = z.object({
 
 type OrderCompletedParams = z.infer<typeof OrderCompletedParamsSchema>
 
-export const Route = createFileRoute("/order-completed/$orderId")({
+export const Route = createFileRoute("/$spaceSlug/order-completed/$orderId")({
 	component: OrderCompletedLayout,
 	head: () => ({
 		meta: [{ title: "סיכום הזמנה | לוגי" }],
