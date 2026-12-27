@@ -5,7 +5,6 @@ import { type ReactNode, useState } from "react"
 import { useFuse } from "#/hooks/useFuse"
 import { SearchBar } from "../logi/SearchBar"
 import { Button } from "../ui/button"
-import { Card } from "../ui/card"
 import { Spinner } from "../ui/spinner"
 import { getErrorMessage } from "./errors"
 import { PageHeader } from "./PageHeader"
@@ -92,7 +91,7 @@ export function AdminListLayout<T>({
 				onChange={setQuery}
 			/>
 
-			<Card className="min-h-0">{renderContent()}</Card>
+			{renderContent()}
 
 			<Outlet />
 		</>

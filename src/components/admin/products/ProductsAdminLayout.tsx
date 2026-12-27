@@ -3,6 +3,7 @@ import type { IFuseOptions } from "fuse.js"
 import { useGetAllProducts } from "#/api"
 import type { ProductDto } from "#/api/model"
 import { FUSE_THRESHOLD } from "#/utils/fuse-utils"
+import { Card } from "../../ui/card"
 import { AdminListLayout } from "../AdminListLayout"
 import { ProductsTable } from "./ProductsTable"
 
@@ -34,10 +35,12 @@ export default function ProductsAdminLayout() {
 			error={error}
 			fuseOptions={FUSE_OPTIONS}
 			renderTable={(filtered) => (
-				<ProductsTable
-					products={filtered}
-					onAddToInventory={openAddToInventoryDialog}
-				/>
+				<Card className="min-h-0">
+					<ProductsTable
+						products={filtered}
+						onAddToInventory={openAddToInventoryDialog}
+					/>
+				</Card>
 			)}
 		/>
 	)

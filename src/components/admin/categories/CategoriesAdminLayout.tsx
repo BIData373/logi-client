@@ -3,6 +3,7 @@ import { useListCategories } from "#/api"
 import type { CategoryWithImageDto } from "#/api/model"
 import { useCategoryActions } from "#/hooks/useCategoryActions"
 import { FUSE_THRESHOLD } from "#/utils/fuse-utils"
+import { Card } from "../../ui/card"
 import { AdminListLayout } from "../AdminListLayout"
 import { CategoriesTable } from "./CategoriesTable"
 
@@ -29,11 +30,13 @@ export default function CategoriesAdminLayout() {
 			fuseOptions={FUSE_OPTIONS}
 			onCreate={openCreateDialog}
 			renderTable={(filtered) => (
-				<CategoriesTable
-					categories={filtered}
-					onEdit={openEditDialog}
-					onDelete={openDeleteDialog}
-				/>
+				<Card className="min-h-0">
+					<CategoriesTable
+						categories={filtered}
+						onEdit={openEditDialog}
+						onDelete={openDeleteDialog}
+					/>
+				</Card>
 			)}
 		/>
 	)
