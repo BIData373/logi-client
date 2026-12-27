@@ -23,7 +23,7 @@ function isPermissionsTab(value: unknown): value is PermissionsTab {
 }
 
 export default function PermissionsAdminLayout() {
-	const { space } = useCurrentSpace()
+	const { id: spaceId } = useCurrentSpace()
 	const {
 		permissions,
 		isLoading,
@@ -31,7 +31,7 @@ export default function PermissionsAdminLayout() {
 		isPending,
 		grantPermission,
 		revokePermission,
-	} = usePermissions(space?.id ?? 0)
+	} = usePermissions(spaceId)
 	const { data: currentUser } = useGetCurrentUser()
 	const [activeTab, setActiveTab] = useState<PermissionsTab>(ALL_TAB)
 

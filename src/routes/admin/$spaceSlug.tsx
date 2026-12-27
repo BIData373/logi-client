@@ -1,5 +1,6 @@
 import { createFileRoute, Outlet } from "@tanstack/react-router"
 import { AdminSidebar } from "#/components/admin/AdminSidebar"
+import { getErrorMessage } from "#/components/admin/errors"
 import NotFoundLayout from "#/components/layout/NotFoundLayout"
 import { Spinner } from "#/components/ui/spinner"
 import { useSpaceBySlug } from "#/hooks/useSpace"
@@ -10,7 +11,7 @@ export const Route = createFileRoute("/admin/$spaceSlug")({
 
 function AdminLayout() {
 	const { spaceSlug } = Route.useParams()
-	const { space, isLoading } = useSpaceBySlug(spaceSlug)
+	const { space, isLoading, error } = useSpaceBySlug(spaceSlug)
 
 	if (isLoading) {
 		return (
@@ -20,13 +21,21 @@ function AdminLayout() {
 		)
 	}
 
+	if (!space && error) {
+		return (
+			<p className="p-8 text-center text-destructive-strong">
+				{getErrorMessage(error)}
+			</p>
+		)
+	}
+
 	if (!space) {
 		return <NotFoundLayout />
 	}
 
 	return (
 		<div className="flex h-screen">
-			<AdminSidebar space={space} />
+			<AdminSidebar spaceSlug={spaceSlug} />
 			<main className="flex min-w-0 flex-1 flex-col overflow-hidden p-8">
 				<Outlet />
 			</main>
