@@ -10,14 +10,12 @@ import { ProductRow } from "./ProductRow"
 
 interface ProductsTableProps {
 	products: ProductDto[]
-	onEdit(product: ProductDto): void
-	onDelete(product: ProductDto): void
+	onAddToInventory(product: ProductDto): void
 }
 
 export function ProductsTable({
 	products,
-	onEdit,
-	onDelete,
+	onAddToInventory,
 }: ProductsTableProps) {
 	return (
 		<div className="min-h-0 flex-1 overflow-y-auto">
@@ -27,7 +25,7 @@ export function ProductsTable({
 						<TableHead className="w-20">תמונה</TableHead>
 						<TableHead>שם</TableHead>
 						<TableHead>תיאור</TableHead>
-						<TableHead className="w-28" />
+						<TableHead className="w-48" />
 					</TableRow>
 				</TableHeader>
 				<TableBody>
@@ -35,8 +33,7 @@ export function ProductsTable({
 						<ProductRow
 							key={product.id}
 							product={product}
-							onEdit={onEdit}
-							onDelete={onDelete}
+							onAddToInventory={onAddToInventory}
 						/>
 					))}
 				</TableBody>

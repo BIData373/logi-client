@@ -13,14 +13,14 @@ import { PageHeader } from "./PageHeader"
 interface AdminListLayoutProps<T> {
 	title: string
 	description: string
-	createLabel: string
+	createLabel?: string
 	searchPlaceholder: string
 	emptyMessage: string
 	items: T[]
 	isLoading: boolean
 	error: unknown
 	fuseOptions: IFuseOptions<T>
-	onCreate(): void
+	onCreate?(): void
 	renderTable(filteredItems: T[]): ReactNode
 }
 
@@ -76,10 +76,12 @@ export function AdminListLayout<T>({
 				title={title}
 				description={description}
 				actions={
-					<Button onClick={onCreate}>
-						<Plus />
-						{createLabel}
-					</Button>
+					onCreate && (
+						<Button onClick={onCreate}>
+							<Plus />
+							{createLabel}
+						</Button>
+					)
 				}
 			/>
 
