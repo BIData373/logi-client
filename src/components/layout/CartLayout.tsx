@@ -1,7 +1,7 @@
-import { useNavigate } from "@tanstack/react-router"
 import { ShoppingBasket, ThumbsUp, User } from "lucide-react"
 import { useGetUserCart } from "#/api"
-import { useAppSpace } from "#/hooks/useSpace"
+import { getErrorMessage } from "#/components/admin/errors"
+import { useCheckout } from "#/hooks/useCheckout"
 import { CartItem } from "../logi/CartItem"
 import { Header } from "../logi/Header"
 import { InfoRow } from "../logi/InfoRow"
@@ -10,19 +10,9 @@ import { Card } from "../ui/card"
 import { Separator } from "../ui/separator"
 
 export default function CartLayout() {
-	const navigate = useNavigate()
-	const { spaceSlug } = useAppSpace()
 	const { data: cartItems = [], isLoading } = useGetUserCart()
-
-	function handleGoToSummaryPage(orderId: number) {
-		navigate({
-			to: "/$spaceSlug/order-completed/$orderId",
-			params: {
-				spaceSlug,
-				orderId,
-			},
-		})
-	}
+	const { checkout, isPending, error } = useCheckout()
+	const productCount = cartItems.reduce((sum, item) => sum + item.quantity, 0)
 
 	return (
 		!isLoading && (
@@ -52,7 +42,16 @@ export default function CartLayout() {
 							))}
 					</div>
 				</div>
-				<OrderSummaryBar count={10} onAction={() => handleGoToSummaryPage(1)} />
+				{error && (
+					<p className="px-4 py-2 text-center text-sm text-destructive-strong">
+						{getErrorMessage(error)}
+					</p>
+				)}
+				<OrderSummaryBar
+					count={productCount}
+					disabled={isPending || cartItems.length === 0}
+					onAction={() => checkout(cartItems)}
+				/>
 			</div>
 		)
 	)
