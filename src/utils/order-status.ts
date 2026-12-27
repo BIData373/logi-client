@@ -1,11 +1,17 @@
-// NOTE shold be an enum in the database? 'waiting' | 'done' | 'rejected' | .. ?
-export const ORDER_STATUS = {
-	done: "הושלם",
-	pendingApproval: "ממתין לאישור",
-	approved: "אושר",
-	rejected: "נדחה",
-} as const
+import { OrderProgress, type StatusColor } from "#/api/model"
 
-export const PENDING_STATUS_PREFIX = "ממתין ל"
+export const ORDER_PROGRESS_LABELS: Record<OrderProgress, string> = {
+	[OrderProgress.in_progress]: "בטיפול",
+	[OrderProgress.done]: "הושלם",
+	[OrderProgress.rejected]: "נדחה",
+}
 
-export type OrderStatus = (typeof ORDER_STATUS)[keyof typeof ORDER_STATUS]
+export const STATUS_COLOR_CLASSES: Record<StatusColor, string> = {
+	red: "bg-red-100 text-red-800",
+	orange: "bg-orange-100 text-orange-800",
+	yellow: "bg-yellow-100 text-yellow-800",
+	green: "bg-green-100 text-green-800",
+	blue: "bg-blue-100 text-blue-800",
+	purple: "bg-purple-100 text-purple-800",
+	gray: "bg-gray-100 text-gray-800",
+}

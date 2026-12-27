@@ -18,6 +18,7 @@ export function ProductDialog({ productId, onClose }: ProductDialogProps) {
 	const isEdit = productId !== undefined
 	const { data: product, isLoading } = useGetProductById(
 		{ id: productId ?? 0 },
+		undefined,
 		{ query: { enabled: isEdit } },
 	)
 

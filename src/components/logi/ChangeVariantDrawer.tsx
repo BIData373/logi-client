@@ -31,6 +31,7 @@ export function ChangeVariantDrawer({
 
 	const { data: product, isLoading } = useGetProductById(
 		{ id: cartItem.variant.product.id },
+		undefined,
 		{ query: { enabled: open } },
 	)
 

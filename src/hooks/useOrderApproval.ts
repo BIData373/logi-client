@@ -1,45 +1,42 @@
 import { useQueryClient } from "@tanstack/react-query"
-import { useUpdateOrderItem } from "#/api"
-import type { UpdateOrderItemDtoStatus } from "#/api/model"
-import { USER_ORDERS_QUERY_KEY } from "#/hooks/useUserOrders"
-import { ORDER_STATUS, type OrderStatus } from "#/utils/order-status"
+import {
+	getListMyOrdersQueryKey,
+	getListPendingApprovalsQueryKey,
+	getListSpaceOrdersQueryKey,
+	useApproveOrderItem,
+	useRejectOrderItem,
+} from "#/api"
+import type { OrderItemDto } from "#/api/model"
 
 export function useOrderApproval() {
 	const queryClient = useQueryClient()
-	const {
-		mutate: updateOrderItem,
-		error,
-		isPending,
-	} = useUpdateOrderItem({
-		mutation: {
-			onSuccess: () => {
-				queryClient.invalidateQueries({
-					queryKey: USER_ORDERS_QUERY_KEY,
-				})
-			},
+	const mutation = {
+		onSuccess() {
+			return Promise.all(
+				[
+					getListPendingApprovalsQueryKey(),
+					getListMyOrdersQueryKey(),
+					getListSpaceOrdersQueryKey(),
+				].map((queryKey) => queryClient.invalidateQueries({ queryKey })),
+			)
 		},
-	})
-
-	// TODO: approve and reject properly once the backend has an approval flow
-	// (permission check, who decided and when) instead of patching the status
-	function setStatus(orderItemId: number, status: OrderStatus) {
-		updateOrderItem({
-			pathParams: { id: orderItemId },
-			data: {
-				// The server's swagger types `status` as an object (an undecorated
-				// type on its DTO), but it's a plain string at runtime.
-				status: status as unknown as UpdateOrderItemDtoStatus,
-			},
-		})
 	}
 
-	function approveOrderItem(orderItemId: number) {
-		setStatus(orderItemId, ORDER_STATUS.approved)
+	const approve = useApproveOrderItem({ mutation })
+	const reject = useRejectOrderItem({ mutation })
+
+	function approveOrderItem({ id }: OrderItemDto) {
+		approve.mutate({ pathParams: { id } })
 	}
 
-	function rejectOrderItem(orderItemId: number) {
-		setStatus(orderItemId, ORDER_STATUS.rejected)
+	function rejectOrderItem({ id }: OrderItemDto) {
+		reject.mutate({ pathParams: { id } })
 	}
 
-	return { approveOrderItem, rejectOrderItem, error, isPending }
+	return {
+		approveOrderItem,
+		rejectOrderItem,
+		error: approve.error ?? reject.error,
+		isPending: approve.isPending || reject.isPending,
+	}
 }
