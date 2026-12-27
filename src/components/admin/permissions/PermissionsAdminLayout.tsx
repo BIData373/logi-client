@@ -1,12 +1,13 @@
 import { countBy } from "lodash"
 import { useState } from "react"
+import { useGetCurrentUser } from "#/api"
+import type { PermissionType } from "#/api/model"
 import { Badge } from "#/components/ui/badge"
 import { usePermissions } from "#/hooks/usePermissions"
-import type { PermissionType } from "#/mocks/permissions"
 import { Card } from "../../ui/card"
 import { Spinner } from "../../ui/spinner"
 import { Tabs, TabsList, TabsTrigger } from "../../ui/tabs"
-import { CURRENT_USERNAME, CURRENT_WORKSPACE_ID } from "../current-user"
+import { CURRENT_WORKSPACE_ID } from "../current-user"
 import { getErrorMessage } from "../errors"
 import { PageHeader } from "../PageHeader"
 import { AddPermissionBar } from "./AddPermissionBar"
@@ -30,6 +31,7 @@ export default function PermissionsAdminLayout() {
 		grantPermission,
 		revokePermission,
 	} = usePermissions(CURRENT_WORKSPACE_ID)
+	const { data: currentUser } = useGetCurrentUser()
 	const [activeTab, setActiveTab] = useState<PermissionsTab>(ALL_TAB)
 
 	const visiblePermissions = permissions.filter(
@@ -48,7 +50,7 @@ export default function PermissionsAdminLayout() {
 			<div className="flex min-h-0 max-w-3xl flex-1 flex-col gap-4">
 				<AddPermissionBar
 					permissions={permissions}
-					currentUsername={CURRENT_USERNAME}
+					currentUsername={currentUser?.username}
 					disabled={isPending}
 					onSubmit={grantPermission}
 				/>
@@ -96,7 +98,9 @@ export default function PermissionsAdminLayout() {
 								<UserPermissionRow
 									key={permission.user.username}
 									permission={permission}
-									isCurrentUser={permission.user.username === CURRENT_USERNAME}
+									isCurrentUser={
+										permission.user.username === currentUser?.username
+									}
 									disabled={isPending}
 									onTypeChange={(type) =>
 										grantPermission(permission.user, type)

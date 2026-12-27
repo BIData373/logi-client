@@ -1,4 +1,5 @@
 import { cn } from "cn"
+import type { PermissionType } from "#/api/model"
 import {
 	Select,
 	SelectContent,
@@ -7,7 +8,6 @@ import {
 	SelectValue,
 } from "../../ui/select"
 import { PERMISSION_SELECT_ITEMS } from "./permission-labels"
-import type { PermissionType } from "#/mocks/permissions"
 
 interface PermissionSelectProps {
 	value: PermissionType

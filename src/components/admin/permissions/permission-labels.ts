@@ -1,4 +1,4 @@
-import { PermissionType } from "#/mocks/permissions"
+import { PermissionType } from "#/api/model"
 
 interface PermissionLabels {
 	singular: string
