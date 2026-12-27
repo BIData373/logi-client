@@ -15,3 +15,14 @@ export const STATUS_COLOR_CLASSES: Record<StatusColor, string> = {
 	purple: "bg-purple-100 text-purple-800",
 	gray: "bg-gray-100 text-gray-800",
 }
+
+// Solid variants of the colors above, for marks that hold no text
+export const STATUS_BAR_CLASSES: Record<StatusColor, string> = {
+	red: "bg-red-500",
+	orange: "bg-orange-500",
+	yellow: "bg-yellow-500",
+	green: "bg-green-500",
+	blue: "bg-blue-500",
+	purple: "bg-purple-500",
+	gray: "bg-gray-500",
+}
