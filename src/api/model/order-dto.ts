@@ -7,6 +7,7 @@
  */
 import type { OrderDtoUpdatedAt } from "./order-dto-updated-at.ts"
 import type { OrderItemDto } from "./order-item-dto.ts"
+import type { OrderProgress } from "./order-progress.ts"
 import type { UserDto } from "./user-dto.ts"
 
 export interface OrderDto {
@@ -18,7 +19,8 @@ export interface OrderDto {
 	updatedBy?: UserDto | null
 	id: number
 	estimatedDate: Date
-	status: string
+	spaceId: number
+	status: OrderProgress
 	deletedAt: Date
 	orderItems: OrderItemDto[]
 }

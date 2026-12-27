@@ -29,6 +29,7 @@ import type {
 	DeleteSpacePathParameters,
 	GetSpacePathParameters,
 	SpaceDto,
+	SpaceWithPermissionDto,
 	UpdateSpaceDto,
 	UpdateSpacePathParameters,
 } from "../model"
@@ -140,7 +141,7 @@ export const listSpaces = (
 	options?: SecondParameter<typeof sendRequest>,
 	signal?: AbortSignal,
 ) => {
-	return sendRequest<SpaceDto[]>(
+	return sendRequest<SpaceWithPermissionDto[]>(
 		{ url: `/spaces`, method: "GET", signal },
 		options,
 	)

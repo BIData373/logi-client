@@ -28,6 +28,9 @@ import type {
 	CreateOrderDto,
 	DeleteOrderPathParameters,
 	GetOrderByIdPathParameters,
+	ListMyOrdersParams,
+	ListPendingApprovalsParams,
+	ListSpaceOrdersParams,
 	OrderDto,
 	UpdateOrderDto,
 	UpdateOrderPathParameters,
@@ -136,6 +139,448 @@ export const useCreateOrder = <TError = ErrorType<unknown>, TContext = unknown>(
 > => {
 	return useMutation(getCreateOrderMutationOptions(options), queryClient)
 }
+export const listSpaceOrders = (
+	params: ListSpaceOrdersParams,
+	options?: SecondParameter<typeof sendRequest>,
+	signal?: AbortSignal,
+) => {
+	return sendRequest<OrderDto[]>(
+		{ url: `/orders`, method: "GET", params, signal },
+		options,
+	)
+}
+
+export const getListSpaceOrdersQueryKey = (params?: ListSpaceOrdersParams) => {
+	return [`/orders`, ...(params ? [params] : [])] as const
+}
+
+export const getListSpaceOrdersQueryOptions = <
+	TData = Awaited<ReturnType<typeof listSpaceOrders>>,
+	TError = ErrorType<unknown>,
+>(
+	params: ListSpaceOrdersParams,
+	options?: {
+		query?: Partial<
+			UseQueryOptions<
+				Awaited<ReturnType<typeof listSpaceOrders>>,
+				TError,
+				TData
+			>
+		>
+		request?: SecondParameter<typeof sendRequest>
+	},
+) => {
+	const { query: queryOptions, request: requestOptions } = options ?? {}
+
+	const queryKey = queryOptions?.queryKey ?? getListSpaceOrdersQueryKey(params)
+
+	const queryFn: QueryFunction<Awaited<ReturnType<typeof listSpaceOrders>>> = ({
+		signal,
+	}) => listSpaceOrders(params, requestOptions, signal)
+
+	return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+		Awaited<ReturnType<typeof listSpaceOrders>>,
+		TError,
+		TData
+	> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListSpaceOrdersQueryResult = NonNullable<
+	Awaited<ReturnType<typeof listSpaceOrders>>
+>
+export type ListSpaceOrdersQueryError = ErrorType<unknown>
+
+export function useListSpaceOrders<
+	TData = Awaited<ReturnType<typeof listSpaceOrders>>,
+	TError = ErrorType<unknown>,
+>(
+	params: ListSpaceOrdersParams,
+	options: {
+		query: Partial<
+			UseQueryOptions<
+				Awaited<ReturnType<typeof listSpaceOrders>>,
+				TError,
+				TData
+			>
+		> &
+			Pick<
+				DefinedInitialDataOptions<
+					Awaited<ReturnType<typeof listSpaceOrders>>,
+					TError,
+					Awaited<ReturnType<typeof listSpaceOrders>>
+				>,
+				"initialData"
+			>
+		request?: SecondParameter<typeof sendRequest>
+	},
+	queryClient?: QueryClient,
+): DefinedUseQueryResult<TData, TError> & {
+	queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useListSpaceOrders<
+	TData = Awaited<ReturnType<typeof listSpaceOrders>>,
+	TError = ErrorType<unknown>,
+>(
+	params: ListSpaceOrdersParams,
+	options?: {
+		query?: Partial<
+			UseQueryOptions<
+				Awaited<ReturnType<typeof listSpaceOrders>>,
+				TError,
+				TData
+			>
+		> &
+			Pick<
+				UndefinedInitialDataOptions<
+					Awaited<ReturnType<typeof listSpaceOrders>>,
+					TError,
+					Awaited<ReturnType<typeof listSpaceOrders>>
+				>,
+				"initialData"
+			>
+		request?: SecondParameter<typeof sendRequest>
+	},
+	queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+	queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useListSpaceOrders<
+	TData = Awaited<ReturnType<typeof listSpaceOrders>>,
+	TError = ErrorType<unknown>,
+>(
+	params: ListSpaceOrdersParams,
+	options?: {
+		query?: Partial<
+			UseQueryOptions<
+				Awaited<ReturnType<typeof listSpaceOrders>>,
+				TError,
+				TData
+			>
+		>
+		request?: SecondParameter<typeof sendRequest>
+	},
+	queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+	queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useListSpaceOrders<
+	TData = Awaited<ReturnType<typeof listSpaceOrders>>,
+	TError = ErrorType<unknown>,
+>(
+	params: ListSpaceOrdersParams,
+	options?: {
+		query?: Partial<
+			UseQueryOptions<
+				Awaited<ReturnType<typeof listSpaceOrders>>,
+				TError,
+				TData
+			>
+		>
+		request?: SecondParameter<typeof sendRequest>
+	},
+	queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+	queryKey: DataTag<QueryKey, TData, TError>
+} {
+	const queryOptions = getListSpaceOrdersQueryOptions(params, options)
+
+	const query = useQuery(queryOptions, queryClient) as UseQueryResult<
+		TData,
+		TError
+	> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+	return withQueryKey(query, queryOptions.queryKey)
+}
+
+export const listMyOrders = (
+	params?: ListMyOrdersParams,
+	options?: SecondParameter<typeof sendRequest>,
+	signal?: AbortSignal,
+) => {
+	return sendRequest<OrderDto[]>(
+		{ url: `/orders/mine`, method: "GET", params, signal },
+		options,
+	)
+}
+
+export const getListMyOrdersQueryKey = (params?: ListMyOrdersParams) => {
+	return [`/orders/mine`, ...(params ? [params] : [])] as const
+}
+
+export const getListMyOrdersQueryOptions = <
+	TData = Awaited<ReturnType<typeof listMyOrders>>,
+	TError = ErrorType<unknown>,
+>(
+	params?: ListMyOrdersParams,
+	options?: {
+		query?: Partial<
+			UseQueryOptions<Awaited<ReturnType<typeof listMyOrders>>, TError, TData>
+		>
+		request?: SecondParameter<typeof sendRequest>
+	},
+) => {
+	const { query: queryOptions, request: requestOptions } = options ?? {}
+
+	const queryKey = queryOptions?.queryKey ?? getListMyOrdersQueryKey(params)
+
+	const queryFn: QueryFunction<Awaited<ReturnType<typeof listMyOrders>>> = ({
+		signal,
+	}) => listMyOrders(params, requestOptions, signal)
+
+	return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+		Awaited<ReturnType<typeof listMyOrders>>,
+		TError,
+		TData
+	> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListMyOrdersQueryResult = NonNullable<
+	Awaited<ReturnType<typeof listMyOrders>>
+>
+export type ListMyOrdersQueryError = ErrorType<unknown>
+
+export function useListMyOrders<
+	TData = Awaited<ReturnType<typeof listMyOrders>>,
+	TError = ErrorType<unknown>,
+>(
+	params: undefined | ListMyOrdersParams,
+	options: {
+		query: Partial<
+			UseQueryOptions<Awaited<ReturnType<typeof listMyOrders>>, TError, TData>
+		> &
+			Pick<
+				DefinedInitialDataOptions<
+					Awaited<ReturnType<typeof listMyOrders>>,
+					TError,
+					Awaited<ReturnType<typeof listMyOrders>>
+				>,
+				"initialData"
+			>
+		request?: SecondParameter<typeof sendRequest>
+	},
+	queryClient?: QueryClient,
+): DefinedUseQueryResult<TData, TError> & {
+	queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useListMyOrders<
+	TData = Awaited<ReturnType<typeof listMyOrders>>,
+	TError = ErrorType<unknown>,
+>(
+	params?: ListMyOrdersParams,
+	options?: {
+		query?: Partial<
+			UseQueryOptions<Awaited<ReturnType<typeof listMyOrders>>, TError, TData>
+		> &
+			Pick<
+				UndefinedInitialDataOptions<
+					Awaited<ReturnType<typeof listMyOrders>>,
+					TError,
+					Awaited<ReturnType<typeof listMyOrders>>
+				>,
+				"initialData"
+			>
+		request?: SecondParameter<typeof sendRequest>
+	},
+	queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+	queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useListMyOrders<
+	TData = Awaited<ReturnType<typeof listMyOrders>>,
+	TError = ErrorType<unknown>,
+>(
+	params?: ListMyOrdersParams,
+	options?: {
+		query?: Partial<
+			UseQueryOptions<Awaited<ReturnType<typeof listMyOrders>>, TError, TData>
+		>
+		request?: SecondParameter<typeof sendRequest>
+	},
+	queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+	queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useListMyOrders<
+	TData = Awaited<ReturnType<typeof listMyOrders>>,
+	TError = ErrorType<unknown>,
+>(
+	params?: ListMyOrdersParams,
+	options?: {
+		query?: Partial<
+			UseQueryOptions<Awaited<ReturnType<typeof listMyOrders>>, TError, TData>
+		>
+		request?: SecondParameter<typeof sendRequest>
+	},
+	queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+	queryKey: DataTag<QueryKey, TData, TError>
+} {
+	const queryOptions = getListMyOrdersQueryOptions(params, options)
+
+	const query = useQuery(queryOptions, queryClient) as UseQueryResult<
+		TData,
+		TError
+	> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+	return withQueryKey(query, queryOptions.queryKey)
+}
+
+export const listPendingApprovals = (
+	params?: ListPendingApprovalsParams,
+	options?: SecondParameter<typeof sendRequest>,
+	signal?: AbortSignal,
+) => {
+	return sendRequest<OrderDto[]>(
+		{ url: `/orders/pending-approval`, method: "GET", params, signal },
+		options,
+	)
+}
+
+export const getListPendingApprovalsQueryKey = (
+	params?: ListPendingApprovalsParams,
+) => {
+	return [`/orders/pending-approval`, ...(params ? [params] : [])] as const
+}
+
+export const getListPendingApprovalsQueryOptions = <
+	TData = Awaited<ReturnType<typeof listPendingApprovals>>,
+	TError = ErrorType<unknown>,
+>(
+	params?: ListPendingApprovalsParams,
+	options?: {
+		query?: Partial<
+			UseQueryOptions<
+				Awaited<ReturnType<typeof listPendingApprovals>>,
+				TError,
+				TData
+			>
+		>
+		request?: SecondParameter<typeof sendRequest>
+	},
+) => {
+	const { query: queryOptions, request: requestOptions } = options ?? {}
+
+	const queryKey =
+		queryOptions?.queryKey ?? getListPendingApprovalsQueryKey(params)
+
+	const queryFn: QueryFunction<
+		Awaited<ReturnType<typeof listPendingApprovals>>
+	> = ({ signal }) => listPendingApprovals(params, requestOptions, signal)
+
+	return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+		Awaited<ReturnType<typeof listPendingApprovals>>,
+		TError,
+		TData
+	> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ListPendingApprovalsQueryResult = NonNullable<
+	Awaited<ReturnType<typeof listPendingApprovals>>
+>
+export type ListPendingApprovalsQueryError = ErrorType<unknown>
+
+export function useListPendingApprovals<
+	TData = Awaited<ReturnType<typeof listPendingApprovals>>,
+	TError = ErrorType<unknown>,
+>(
+	params: undefined | ListPendingApprovalsParams,
+	options: {
+		query: Partial<
+			UseQueryOptions<
+				Awaited<ReturnType<typeof listPendingApprovals>>,
+				TError,
+				TData
+			>
+		> &
+			Pick<
+				DefinedInitialDataOptions<
+					Awaited<ReturnType<typeof listPendingApprovals>>,
+					TError,
+					Awaited<ReturnType<typeof listPendingApprovals>>
+				>,
+				"initialData"
+			>
+		request?: SecondParameter<typeof sendRequest>
+	},
+	queryClient?: QueryClient,
+): DefinedUseQueryResult<TData, TError> & {
+	queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useListPendingApprovals<
+	TData = Awaited<ReturnType<typeof listPendingApprovals>>,
+	TError = ErrorType<unknown>,
+>(
+	params?: ListPendingApprovalsParams,
+	options?: {
+		query?: Partial<
+			UseQueryOptions<
+				Awaited<ReturnType<typeof listPendingApprovals>>,
+				TError,
+				TData
+			>
+		> &
+			Pick<
+				UndefinedInitialDataOptions<
+					Awaited<ReturnType<typeof listPendingApprovals>>,
+					TError,
+					Awaited<ReturnType<typeof listPendingApprovals>>
+				>,
+				"initialData"
+			>
+		request?: SecondParameter<typeof sendRequest>
+	},
+	queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+	queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useListPendingApprovals<
+	TData = Awaited<ReturnType<typeof listPendingApprovals>>,
+	TError = ErrorType<unknown>,
+>(
+	params?: ListPendingApprovalsParams,
+	options?: {
+		query?: Partial<
+			UseQueryOptions<
+				Awaited<ReturnType<typeof listPendingApprovals>>,
+				TError,
+				TData
+			>
+		>
+		request?: SecondParameter<typeof sendRequest>
+	},
+	queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+	queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useListPendingApprovals<
+	TData = Awaited<ReturnType<typeof listPendingApprovals>>,
+	TError = ErrorType<unknown>,
+>(
+	params?: ListPendingApprovalsParams,
+	options?: {
+		query?: Partial<
+			UseQueryOptions<
+				Awaited<ReturnType<typeof listPendingApprovals>>,
+				TError,
+				TData
+			>
+		>
+		request?: SecondParameter<typeof sendRequest>
+	},
+	queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+	queryKey: DataTag<QueryKey, TData, TError>
+} {
+	const queryOptions = getListPendingApprovalsQueryOptions(params, options)
+
+	const query = useQuery(queryOptions, queryClient) as UseQueryResult<
+		TData,
+		TError
+	> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+	return withQueryKey(query, queryOptions.queryKey)
+}
+
 export const getOrderById = (
 	{ id }: GetOrderByIdPathParameters,
 	options?: SecondParameter<typeof sendRequest>,

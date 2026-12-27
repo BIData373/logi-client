@@ -7,18 +7,169 @@
  */
 
 import type {
+	DataTag,
+	DefinedInitialDataOptions,
+	DefinedUseQueryResult,
 	MutationFunction,
 	QueryClient,
+	QueryFunction,
+	QueryKey,
+	UndefinedInitialDataOptions,
 	UseMutationOptions,
 	UseMutationResult,
+	UseQueryOptions,
+	UseQueryResult,
 } from "@tanstack/react-query"
-import { useMutation } from "@tanstack/react-query"
+import { useMutation, useQuery } from "@tanstack/react-query"
 import type { ErrorType } from "../../axios.ts"
 
 import { sendRequest } from "../../axios.ts"
 import type { CreateUserDto, UserDto } from "../model"
 
 type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1]
+
+const withQueryKey = <T extends object, K>(
+	query: T,
+	queryKey: K,
+): T & { queryKey: K } => {
+	const result = { queryKey } as T & { queryKey: K }
+	for (const key of Object.keys(query)) {
+		// The explicit queryKey always wins, matching the previous
+		// `{ ...query, queryKey }` spread where it was set last.
+		if (key === "queryKey") continue
+		Object.defineProperty(result, key, {
+			enumerable: true,
+			configurable: true,
+			get: () => (query as Record<string, unknown>)[key],
+		})
+	}
+	return result
+}
+
+export const getAllUsers = (
+	options?: SecondParameter<typeof sendRequest>,
+	signal?: AbortSignal,
+) => {
+	return sendRequest<UserDto[]>(
+		{ url: `/users`, method: "GET", signal },
+		options,
+	)
+}
+
+export const getGetAllUsersQueryKey = () => {
+	return [`/users`] as const
+}
+
+export const getGetAllUsersQueryOptions = <
+	TData = Awaited<ReturnType<typeof getAllUsers>>,
+	TError = ErrorType<unknown>,
+>(options?: {
+	query?: Partial<
+		UseQueryOptions<Awaited<ReturnType<typeof getAllUsers>>, TError, TData>
+	>
+	request?: SecondParameter<typeof sendRequest>
+}) => {
+	const { query: queryOptions, request: requestOptions } = options ?? {}
+
+	const queryKey = queryOptions?.queryKey ?? getGetAllUsersQueryKey()
+
+	const queryFn: QueryFunction<Awaited<ReturnType<typeof getAllUsers>>> = ({
+		signal,
+	}) => getAllUsers(requestOptions, signal)
+
+	return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+		Awaited<ReturnType<typeof getAllUsers>>,
+		TError,
+		TData
+	> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetAllUsersQueryResult = NonNullable<
+	Awaited<ReturnType<typeof getAllUsers>>
+>
+export type GetAllUsersQueryError = ErrorType<unknown>
+
+export function useGetAllUsers<
+	TData = Awaited<ReturnType<typeof getAllUsers>>,
+	TError = ErrorType<unknown>,
+>(
+	options: {
+		query: Partial<
+			UseQueryOptions<Awaited<ReturnType<typeof getAllUsers>>, TError, TData>
+		> &
+			Pick<
+				DefinedInitialDataOptions<
+					Awaited<ReturnType<typeof getAllUsers>>,
+					TError,
+					Awaited<ReturnType<typeof getAllUsers>>
+				>,
+				"initialData"
+			>
+		request?: SecondParameter<typeof sendRequest>
+	},
+	queryClient?: QueryClient,
+): DefinedUseQueryResult<TData, TError> & {
+	queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useGetAllUsers<
+	TData = Awaited<ReturnType<typeof getAllUsers>>,
+	TError = ErrorType<unknown>,
+>(
+	options?: {
+		query?: Partial<
+			UseQueryOptions<Awaited<ReturnType<typeof getAllUsers>>, TError, TData>
+		> &
+			Pick<
+				UndefinedInitialDataOptions<
+					Awaited<ReturnType<typeof getAllUsers>>,
+					TError,
+					Awaited<ReturnType<typeof getAllUsers>>
+				>,
+				"initialData"
+			>
+		request?: SecondParameter<typeof sendRequest>
+	},
+	queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+	queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useGetAllUsers<
+	TData = Awaited<ReturnType<typeof getAllUsers>>,
+	TError = ErrorType<unknown>,
+>(
+	options?: {
+		query?: Partial<
+			UseQueryOptions<Awaited<ReturnType<typeof getAllUsers>>, TError, TData>
+		>
+		request?: SecondParameter<typeof sendRequest>
+	},
+	queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+	queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useGetAllUsers<
+	TData = Awaited<ReturnType<typeof getAllUsers>>,
+	TError = ErrorType<unknown>,
+>(
+	options?: {
+		query?: Partial<
+			UseQueryOptions<Awaited<ReturnType<typeof getAllUsers>>, TError, TData>
+		>
+		request?: SecondParameter<typeof sendRequest>
+	},
+	queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+	queryKey: DataTag<QueryKey, TData, TError>
+} {
+	const queryOptions = getGetAllUsersQueryOptions(options)
+
+	const query = useQuery(queryOptions, queryClient) as UseQueryResult<
+		TData,
+		TError
+	> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+	return withQueryKey(query, queryOptions.queryKey)
+}
 
 export const createUser = (
 	createUserDto: CreateUserDto,
@@ -102,4 +253,128 @@ export const useCreateUser = <TError = ErrorType<unknown>, TContext = unknown>(
 	TContext
 > => {
 	return useMutation(getCreateUserMutationOptions(options), queryClient)
+}
+export const getCurrentUser = (
+	options?: SecondParameter<typeof sendRequest>,
+	signal?: AbortSignal,
+) => {
+	return sendRequest<UserDto>(
+		{ url: `/users/me`, method: "GET", signal },
+		options,
+	)
+}
+
+export const getGetCurrentUserQueryKey = () => {
+	return [`/users/me`] as const
+}
+
+export const getGetCurrentUserQueryOptions = <
+	TData = Awaited<ReturnType<typeof getCurrentUser>>,
+	TError = ErrorType<unknown>,
+>(options?: {
+	query?: Partial<
+		UseQueryOptions<Awaited<ReturnType<typeof getCurrentUser>>, TError, TData>
+	>
+	request?: SecondParameter<typeof sendRequest>
+}) => {
+	const { query: queryOptions, request: requestOptions } = options ?? {}
+
+	const queryKey = queryOptions?.queryKey ?? getGetCurrentUserQueryKey()
+
+	const queryFn: QueryFunction<Awaited<ReturnType<typeof getCurrentUser>>> = ({
+		signal,
+	}) => getCurrentUser(requestOptions, signal)
+
+	return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+		Awaited<ReturnType<typeof getCurrentUser>>,
+		TError,
+		TData
+	> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetCurrentUserQueryResult = NonNullable<
+	Awaited<ReturnType<typeof getCurrentUser>>
+>
+export type GetCurrentUserQueryError = ErrorType<unknown>
+
+export function useGetCurrentUser<
+	TData = Awaited<ReturnType<typeof getCurrentUser>>,
+	TError = ErrorType<unknown>,
+>(
+	options: {
+		query: Partial<
+			UseQueryOptions<Awaited<ReturnType<typeof getCurrentUser>>, TError, TData>
+		> &
+			Pick<
+				DefinedInitialDataOptions<
+					Awaited<ReturnType<typeof getCurrentUser>>,
+					TError,
+					Awaited<ReturnType<typeof getCurrentUser>>
+				>,
+				"initialData"
+			>
+		request?: SecondParameter<typeof sendRequest>
+	},
+	queryClient?: QueryClient,
+): DefinedUseQueryResult<TData, TError> & {
+	queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useGetCurrentUser<
+	TData = Awaited<ReturnType<typeof getCurrentUser>>,
+	TError = ErrorType<unknown>,
+>(
+	options?: {
+		query?: Partial<
+			UseQueryOptions<Awaited<ReturnType<typeof getCurrentUser>>, TError, TData>
+		> &
+			Pick<
+				UndefinedInitialDataOptions<
+					Awaited<ReturnType<typeof getCurrentUser>>,
+					TError,
+					Awaited<ReturnType<typeof getCurrentUser>>
+				>,
+				"initialData"
+			>
+		request?: SecondParameter<typeof sendRequest>
+	},
+	queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+	queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useGetCurrentUser<
+	TData = Awaited<ReturnType<typeof getCurrentUser>>,
+	TError = ErrorType<unknown>,
+>(
+	options?: {
+		query?: Partial<
+			UseQueryOptions<Awaited<ReturnType<typeof getCurrentUser>>, TError, TData>
+		>
+		request?: SecondParameter<typeof sendRequest>
+	},
+	queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+	queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useGetCurrentUser<
+	TData = Awaited<ReturnType<typeof getCurrentUser>>,
+	TError = ErrorType<unknown>,
+>(
+	options?: {
+		query?: Partial<
+			UseQueryOptions<Awaited<ReturnType<typeof getCurrentUser>>, TError, TData>
+		>
+		request?: SecondParameter<typeof sendRequest>
+	},
+	queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+	queryKey: DataTag<QueryKey, TData, TError>
+} {
+	const queryOptions = getGetCurrentUserQueryOptions(options)
+
+	const query = useQuery(queryOptions, queryClient) as UseQueryResult<
+		TData,
+		TError
+	> & { queryKey: DataTag<QueryKey, TData, TError> }
+
+	return withQueryKey(query, queryOptions.queryKey)
 }

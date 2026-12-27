@@ -6,6 +6,8 @@
  * OpenAPI spec version: 1.0
  */
 import type { OrderItemDtoUpdatedAt } from "./order-item-dto-updated-at.ts"
+import type { OrderLogDto } from "./order-log-dto.ts"
+import type { StatusDto } from "./status-dto.ts"
 import type { UserDto } from "./user-dto.ts"
 import type { VariantDto } from "./variant-dto.ts"
 
@@ -19,7 +21,8 @@ export interface OrderItemDto {
 	id: number
 	orderId: number
 	estimatedDate: Date
-	status: string
+	status: StatusDto
+	logs: OrderLogDto[]
 	quantity: number
 	variant: VariantDto
 }

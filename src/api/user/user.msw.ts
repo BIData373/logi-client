@@ -15,6 +15,17 @@ import { HttpResponse, http } from "msw"
 
 import type { CreateUserDto, UserDto } from "../model"
 
+export const getGetAllUsersResponseMock = (): UserDto[] =>
+	Array.from(
+		{ length: faker.number.int({ min: 1, max: 10 }) },
+		(_, i) => i + 1,
+	).map(() => ({
+		username: faker.string.alpha({ length: { min: 10, max: 20 } }),
+		id: faker.number.float({ fractionDigits: 2 }),
+		name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+		email: faker.string.alpha({ length: { min: 10, max: 20 } }),
+	}))
+
 export const getCreateUserResponseMock = (
 	overrideResponse: Partial<Extract<UserDto, object>> = {},
 ): UserDto => ({
@@ -24,6 +35,40 @@ export const getCreateUserResponseMock = (
 	email: faker.string.alpha({ length: { min: 10, max: 20 } }),
 	...overrideResponse,
 })
+
+export const getGetCurrentUserResponseMock = (
+	overrideResponse: Partial<Extract<UserDto, object>> = {},
+): UserDto => ({
+	username: faker.string.alpha({ length: { min: 10, max: 20 } }),
+	id: faker.number.float({ fractionDigits: 2 }),
+	name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+	email: faker.string.alpha({ length: { min: 10, max: 20 } }),
+	...overrideResponse,
+})
+
+export const getGetAllUsersMockHandler = (
+	overrideResponse?:
+		| UserDto[]
+		| ((
+				info: Parameters<HttpResponseResolver>[0],
+		  ) => Promise<UserDto[]> | UserDto[]),
+	options?: RequestHandlerOptions,
+) => {
+	return http.get(
+		"http://localhost:3000/users",
+		async (info: Parameters<HttpResponseResolver>[0]) => {
+			return HttpResponse.json(
+				overrideResponse !== undefined
+					? typeof overrideResponse === "function"
+						? await overrideResponse(info)
+						: overrideResponse
+					: getGetAllUsersResponseMock(),
+				{ status: 200 },
+			)
+		},
+		options,
+	)
+}
 
 export const getCreateUserMockHandler = (
 	overrideResponse?:
@@ -50,4 +95,32 @@ export const getCreateUserMockHandler = (
 		options,
 	)
 }
-export const getUserMock = () => [getCreateUserMockHandler()]
+
+export const getGetCurrentUserMockHandler = (
+	overrideResponse?:
+		| UserDto
+		| ((
+				info: Parameters<HttpResponseResolver>[0],
+		  ) => Promise<UserDto> | UserDto),
+	options?: RequestHandlerOptions,
+) => {
+	return http.get(
+		"http://localhost:3000/users/me",
+		async (info: Parameters<HttpResponseResolver>[0]) => {
+			return HttpResponse.json(
+				overrideResponse !== undefined
+					? typeof overrideResponse === "function"
+						? await overrideResponse(info)
+						: overrideResponse
+					: getGetCurrentUserResponseMock(),
+				{ status: 200 },
+			)
+		},
+		options,
+	)
+}
+export const getUserMock = () => [
+	getGetAllUsersMockHandler(),
+	getCreateUserMockHandler(),
+	getGetCurrentUserMockHandler(),
+]

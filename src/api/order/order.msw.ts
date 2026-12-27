@@ -12,8 +12,8 @@ import type {
 	RequestHandlerOptions,
 } from "msw"
 import { HttpResponse, http } from "msw"
-
 import type { CreateOrderDto, OrderDto, UpdateOrderDto } from "../model"
+import { OrderProgress, StatusColor } from "../model"
 
 export const getCreateOrderResponseMock = (
 	overrideResponse: Partial<Extract<OrderDto, object>> = {},
@@ -36,7 +36,8 @@ export const getCreateOrderResponseMock = (
 	},
 	id: faker.number.float({ fractionDigits: 2 }),
 	estimatedDate: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
-	status: faker.string.alpha({ length: { min: 10, max: 20 } }),
+	spaceId: faker.number.int(),
+	status: faker.helpers.arrayElement(Object.values(OrderProgress)),
 	deletedAt: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
 	orderItems: Array.from(
 		{ length: faker.number.int({ min: 1, max: 10 }) },
@@ -61,7 +62,35 @@ export const getCreateOrderResponseMock = (
 		id: faker.number.float({ fractionDigits: 2 }),
 		orderId: faker.number.float({ fractionDigits: 2 }),
 		estimatedDate: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
-		status: faker.string.alpha({ length: { min: 10, max: 20 } }),
+		status: {
+			id: faker.number.int(),
+			spaceId: faker.number.int(),
+			label: faker.string.alpha({ length: { min: 10, max: 20 } }),
+			color: faker.helpers.arrayElement(Object.values(StatusColor)),
+			progress: faker.helpers.arrayElement(Object.values(OrderProgress)),
+			default: faker.datatype.boolean(),
+		},
+		logs: Array.from(
+			{ length: faker.number.int({ min: 1, max: 10 }) },
+			(_, i) => i + 1,
+		).map(() => ({
+			id: faker.number.int(),
+			status: {
+				id: faker.number.int(),
+				spaceId: faker.number.int(),
+				label: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				color: faker.helpers.arrayElement(Object.values(StatusColor)),
+				progress: faker.helpers.arrayElement(Object.values(OrderProgress)),
+				default: faker.datatype.boolean(),
+			},
+			createdAt: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
+			createdBy: {
+				username: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				id: faker.number.float({ fractionDigits: 2 }),
+				name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				email: faker.string.alpha({ length: { min: 10, max: 20 } }),
+			},
+		})),
 		quantity: faker.number.float({ fractionDigits: 2 }),
 		variant: {
 			createdAt: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
@@ -137,6 +166,474 @@ export const getCreateOrderResponseMock = (
 	...overrideResponse,
 })
 
+export const getListSpaceOrdersResponseMock = (): OrderDto[] =>
+	Array.from(
+		{ length: faker.number.int({ min: 1, max: 10 }) },
+		(_, i) => i + 1,
+	).map(() => ({
+		createdAt: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
+		createdBy: {
+			username: faker.string.alpha({ length: { min: 10, max: 20 } }),
+			id: faker.number.float({ fractionDigits: 2 }),
+			name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+			email: faker.string.alpha({ length: { min: 10, max: 20 } }),
+		},
+		updatedAt: faker.helpers.arrayElement([{}, null]),
+		updatedBy: {
+			...{
+				username: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				id: faker.number.float({ fractionDigits: 2 }),
+				name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				email: faker.string.alpha({ length: { min: 10, max: 20 } }),
+			},
+		},
+		id: faker.number.float({ fractionDigits: 2 }),
+		estimatedDate: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
+		spaceId: faker.number.int(),
+		status: faker.helpers.arrayElement(Object.values(OrderProgress)),
+		deletedAt: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
+		orderItems: Array.from(
+			{ length: faker.number.int({ min: 1, max: 10 }) },
+			(_, i) => i + 1,
+		).map(() => ({
+			createdAt: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
+			createdBy: {
+				username: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				id: faker.number.float({ fractionDigits: 2 }),
+				name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				email: faker.string.alpha({ length: { min: 10, max: 20 } }),
+			},
+			updatedAt: faker.helpers.arrayElement([{}, null]),
+			updatedBy: {
+				...{
+					username: faker.string.alpha({ length: { min: 10, max: 20 } }),
+					id: faker.number.float({ fractionDigits: 2 }),
+					name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+					email: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				},
+			},
+			id: faker.number.float({ fractionDigits: 2 }),
+			orderId: faker.number.float({ fractionDigits: 2 }),
+			estimatedDate: new Date(
+				faker.date.past().toISOString().slice(0, 19) + "Z",
+			),
+			status: {
+				id: faker.number.int(),
+				spaceId: faker.number.int(),
+				label: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				color: faker.helpers.arrayElement(Object.values(StatusColor)),
+				progress: faker.helpers.arrayElement(Object.values(OrderProgress)),
+				default: faker.datatype.boolean(),
+			},
+			logs: Array.from(
+				{ length: faker.number.int({ min: 1, max: 10 }) },
+				(_, i) => i + 1,
+			).map(() => ({
+				id: faker.number.int(),
+				status: {
+					id: faker.number.int(),
+					spaceId: faker.number.int(),
+					label: faker.string.alpha({ length: { min: 10, max: 20 } }),
+					color: faker.helpers.arrayElement(Object.values(StatusColor)),
+					progress: faker.helpers.arrayElement(Object.values(OrderProgress)),
+					default: faker.datatype.boolean(),
+				},
+				createdAt: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
+				createdBy: {
+					username: faker.string.alpha({ length: { min: 10, max: 20 } }),
+					id: faker.number.float({ fractionDigits: 2 }),
+					name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+					email: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				},
+			})),
+			quantity: faker.number.float({ fractionDigits: 2 }),
+			variant: {
+				createdAt: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
+				createdBy: {
+					username: faker.string.alpha({ length: { min: 10, max: 20 } }),
+					id: faker.number.float({ fractionDigits: 2 }),
+					name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+					email: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				},
+				updatedAt: faker.helpers.arrayElement([{}, null]),
+				updatedBy: {
+					...{
+						username: faker.string.alpha({ length: { min: 10, max: 20 } }),
+						id: faker.number.float({ fractionDigits: 2 }),
+						name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+						email: faker.string.alpha({ length: { min: 10, max: 20 } }),
+					},
+				},
+				id: faker.number.float({ fractionDigits: 2 }),
+				name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				description: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				sku: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				isPrivate: faker.datatype.boolean(),
+				product: {
+					createdAt: new Date(
+						faker.date.past().toISOString().slice(0, 19) + "Z",
+					),
+					createdBy: {
+						username: faker.string.alpha({ length: { min: 10, max: 20 } }),
+						id: faker.number.float({ fractionDigits: 2 }),
+						name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+						email: faker.string.alpha({ length: { min: 10, max: 20 } }),
+					},
+					updatedAt: faker.helpers.arrayElement([{}, null]),
+					updatedBy: {
+						...{
+							username: faker.string.alpha({ length: { min: 10, max: 20 } }),
+							id: faker.number.float({ fractionDigits: 2 }),
+							name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+							email: faker.string.alpha({ length: { min: 10, max: 20 } }),
+						},
+					},
+					id: faker.number.float({ fractionDigits: 2 }),
+					name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+					description: faker.string.alpha({ length: { min: 10, max: 20 } }),
+					images: Array.from(
+						{ length: faker.number.int({ min: 1, max: 10 }) },
+						(_, i) => i + 1,
+					).map(() => ({
+						createdAt: new Date(
+							faker.date.past().toISOString().slice(0, 19) + "Z",
+						),
+						createdBy: {
+							username: faker.string.alpha({ length: { min: 10, max: 20 } }),
+							id: faker.number.float({ fractionDigits: 2 }),
+							name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+							email: faker.string.alpha({ length: { min: 10, max: 20 } }),
+						},
+						updatedAt: faker.helpers.arrayElement([{}, null]),
+						updatedBy: {
+							...{
+								username: faker.string.alpha({ length: { min: 10, max: 20 } }),
+								id: faker.number.float({ fractionDigits: 2 }),
+								name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+								email: faker.string.alpha({ length: { min: 10, max: 20 } }),
+							},
+						},
+						name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+						url: faker.string.alpha({ length: { min: 10, max: 20 } }),
+						id: faker.number.float({ fractionDigits: 2 }),
+					})),
+				},
+			},
+		})),
+	}))
+
+export const getListMyOrdersResponseMock = (): OrderDto[] =>
+	Array.from(
+		{ length: faker.number.int({ min: 1, max: 10 }) },
+		(_, i) => i + 1,
+	).map(() => ({
+		createdAt: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
+		createdBy: {
+			username: faker.string.alpha({ length: { min: 10, max: 20 } }),
+			id: faker.number.float({ fractionDigits: 2 }),
+			name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+			email: faker.string.alpha({ length: { min: 10, max: 20 } }),
+		},
+		updatedAt: faker.helpers.arrayElement([{}, null]),
+		updatedBy: {
+			...{
+				username: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				id: faker.number.float({ fractionDigits: 2 }),
+				name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				email: faker.string.alpha({ length: { min: 10, max: 20 } }),
+			},
+		},
+		id: faker.number.float({ fractionDigits: 2 }),
+		estimatedDate: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
+		spaceId: faker.number.int(),
+		status: faker.helpers.arrayElement(Object.values(OrderProgress)),
+		deletedAt: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
+		orderItems: Array.from(
+			{ length: faker.number.int({ min: 1, max: 10 }) },
+			(_, i) => i + 1,
+		).map(() => ({
+			createdAt: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
+			createdBy: {
+				username: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				id: faker.number.float({ fractionDigits: 2 }),
+				name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				email: faker.string.alpha({ length: { min: 10, max: 20 } }),
+			},
+			updatedAt: faker.helpers.arrayElement([{}, null]),
+			updatedBy: {
+				...{
+					username: faker.string.alpha({ length: { min: 10, max: 20 } }),
+					id: faker.number.float({ fractionDigits: 2 }),
+					name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+					email: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				},
+			},
+			id: faker.number.float({ fractionDigits: 2 }),
+			orderId: faker.number.float({ fractionDigits: 2 }),
+			estimatedDate: new Date(
+				faker.date.past().toISOString().slice(0, 19) + "Z",
+			),
+			status: {
+				id: faker.number.int(),
+				spaceId: faker.number.int(),
+				label: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				color: faker.helpers.arrayElement(Object.values(StatusColor)),
+				progress: faker.helpers.arrayElement(Object.values(OrderProgress)),
+				default: faker.datatype.boolean(),
+			},
+			logs: Array.from(
+				{ length: faker.number.int({ min: 1, max: 10 }) },
+				(_, i) => i + 1,
+			).map(() => ({
+				id: faker.number.int(),
+				status: {
+					id: faker.number.int(),
+					spaceId: faker.number.int(),
+					label: faker.string.alpha({ length: { min: 10, max: 20 } }),
+					color: faker.helpers.arrayElement(Object.values(StatusColor)),
+					progress: faker.helpers.arrayElement(Object.values(OrderProgress)),
+					default: faker.datatype.boolean(),
+				},
+				createdAt: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
+				createdBy: {
+					username: faker.string.alpha({ length: { min: 10, max: 20 } }),
+					id: faker.number.float({ fractionDigits: 2 }),
+					name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+					email: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				},
+			})),
+			quantity: faker.number.float({ fractionDigits: 2 }),
+			variant: {
+				createdAt: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
+				createdBy: {
+					username: faker.string.alpha({ length: { min: 10, max: 20 } }),
+					id: faker.number.float({ fractionDigits: 2 }),
+					name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+					email: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				},
+				updatedAt: faker.helpers.arrayElement([{}, null]),
+				updatedBy: {
+					...{
+						username: faker.string.alpha({ length: { min: 10, max: 20 } }),
+						id: faker.number.float({ fractionDigits: 2 }),
+						name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+						email: faker.string.alpha({ length: { min: 10, max: 20 } }),
+					},
+				},
+				id: faker.number.float({ fractionDigits: 2 }),
+				name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				description: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				sku: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				isPrivate: faker.datatype.boolean(),
+				product: {
+					createdAt: new Date(
+						faker.date.past().toISOString().slice(0, 19) + "Z",
+					),
+					createdBy: {
+						username: faker.string.alpha({ length: { min: 10, max: 20 } }),
+						id: faker.number.float({ fractionDigits: 2 }),
+						name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+						email: faker.string.alpha({ length: { min: 10, max: 20 } }),
+					},
+					updatedAt: faker.helpers.arrayElement([{}, null]),
+					updatedBy: {
+						...{
+							username: faker.string.alpha({ length: { min: 10, max: 20 } }),
+							id: faker.number.float({ fractionDigits: 2 }),
+							name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+							email: faker.string.alpha({ length: { min: 10, max: 20 } }),
+						},
+					},
+					id: faker.number.float({ fractionDigits: 2 }),
+					name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+					description: faker.string.alpha({ length: { min: 10, max: 20 } }),
+					images: Array.from(
+						{ length: faker.number.int({ min: 1, max: 10 }) },
+						(_, i) => i + 1,
+					).map(() => ({
+						createdAt: new Date(
+							faker.date.past().toISOString().slice(0, 19) + "Z",
+						),
+						createdBy: {
+							username: faker.string.alpha({ length: { min: 10, max: 20 } }),
+							id: faker.number.float({ fractionDigits: 2 }),
+							name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+							email: faker.string.alpha({ length: { min: 10, max: 20 } }),
+						},
+						updatedAt: faker.helpers.arrayElement([{}, null]),
+						updatedBy: {
+							...{
+								username: faker.string.alpha({ length: { min: 10, max: 20 } }),
+								id: faker.number.float({ fractionDigits: 2 }),
+								name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+								email: faker.string.alpha({ length: { min: 10, max: 20 } }),
+							},
+						},
+						name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+						url: faker.string.alpha({ length: { min: 10, max: 20 } }),
+						id: faker.number.float({ fractionDigits: 2 }),
+					})),
+				},
+			},
+		})),
+	}))
+
+export const getListPendingApprovalsResponseMock = (): OrderDto[] =>
+	Array.from(
+		{ length: faker.number.int({ min: 1, max: 10 }) },
+		(_, i) => i + 1,
+	).map(() => ({
+		createdAt: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
+		createdBy: {
+			username: faker.string.alpha({ length: { min: 10, max: 20 } }),
+			id: faker.number.float({ fractionDigits: 2 }),
+			name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+			email: faker.string.alpha({ length: { min: 10, max: 20 } }),
+		},
+		updatedAt: faker.helpers.arrayElement([{}, null]),
+		updatedBy: {
+			...{
+				username: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				id: faker.number.float({ fractionDigits: 2 }),
+				name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				email: faker.string.alpha({ length: { min: 10, max: 20 } }),
+			},
+		},
+		id: faker.number.float({ fractionDigits: 2 }),
+		estimatedDate: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
+		spaceId: faker.number.int(),
+		status: faker.helpers.arrayElement(Object.values(OrderProgress)),
+		deletedAt: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
+		orderItems: Array.from(
+			{ length: faker.number.int({ min: 1, max: 10 }) },
+			(_, i) => i + 1,
+		).map(() => ({
+			createdAt: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
+			createdBy: {
+				username: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				id: faker.number.float({ fractionDigits: 2 }),
+				name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				email: faker.string.alpha({ length: { min: 10, max: 20 } }),
+			},
+			updatedAt: faker.helpers.arrayElement([{}, null]),
+			updatedBy: {
+				...{
+					username: faker.string.alpha({ length: { min: 10, max: 20 } }),
+					id: faker.number.float({ fractionDigits: 2 }),
+					name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+					email: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				},
+			},
+			id: faker.number.float({ fractionDigits: 2 }),
+			orderId: faker.number.float({ fractionDigits: 2 }),
+			estimatedDate: new Date(
+				faker.date.past().toISOString().slice(0, 19) + "Z",
+			),
+			status: {
+				id: faker.number.int(),
+				spaceId: faker.number.int(),
+				label: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				color: faker.helpers.arrayElement(Object.values(StatusColor)),
+				progress: faker.helpers.arrayElement(Object.values(OrderProgress)),
+				default: faker.datatype.boolean(),
+			},
+			logs: Array.from(
+				{ length: faker.number.int({ min: 1, max: 10 }) },
+				(_, i) => i + 1,
+			).map(() => ({
+				id: faker.number.int(),
+				status: {
+					id: faker.number.int(),
+					spaceId: faker.number.int(),
+					label: faker.string.alpha({ length: { min: 10, max: 20 } }),
+					color: faker.helpers.arrayElement(Object.values(StatusColor)),
+					progress: faker.helpers.arrayElement(Object.values(OrderProgress)),
+					default: faker.datatype.boolean(),
+				},
+				createdAt: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
+				createdBy: {
+					username: faker.string.alpha({ length: { min: 10, max: 20 } }),
+					id: faker.number.float({ fractionDigits: 2 }),
+					name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+					email: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				},
+			})),
+			quantity: faker.number.float({ fractionDigits: 2 }),
+			variant: {
+				createdAt: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
+				createdBy: {
+					username: faker.string.alpha({ length: { min: 10, max: 20 } }),
+					id: faker.number.float({ fractionDigits: 2 }),
+					name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+					email: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				},
+				updatedAt: faker.helpers.arrayElement([{}, null]),
+				updatedBy: {
+					...{
+						username: faker.string.alpha({ length: { min: 10, max: 20 } }),
+						id: faker.number.float({ fractionDigits: 2 }),
+						name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+						email: faker.string.alpha({ length: { min: 10, max: 20 } }),
+					},
+				},
+				id: faker.number.float({ fractionDigits: 2 }),
+				name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				description: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				sku: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				isPrivate: faker.datatype.boolean(),
+				product: {
+					createdAt: new Date(
+						faker.date.past().toISOString().slice(0, 19) + "Z",
+					),
+					createdBy: {
+						username: faker.string.alpha({ length: { min: 10, max: 20 } }),
+						id: faker.number.float({ fractionDigits: 2 }),
+						name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+						email: faker.string.alpha({ length: { min: 10, max: 20 } }),
+					},
+					updatedAt: faker.helpers.arrayElement([{}, null]),
+					updatedBy: {
+						...{
+							username: faker.string.alpha({ length: { min: 10, max: 20 } }),
+							id: faker.number.float({ fractionDigits: 2 }),
+							name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+							email: faker.string.alpha({ length: { min: 10, max: 20 } }),
+						},
+					},
+					id: faker.number.float({ fractionDigits: 2 }),
+					name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+					description: faker.string.alpha({ length: { min: 10, max: 20 } }),
+					images: Array.from(
+						{ length: faker.number.int({ min: 1, max: 10 }) },
+						(_, i) => i + 1,
+					).map(() => ({
+						createdAt: new Date(
+							faker.date.past().toISOString().slice(0, 19) + "Z",
+						),
+						createdBy: {
+							username: faker.string.alpha({ length: { min: 10, max: 20 } }),
+							id: faker.number.float({ fractionDigits: 2 }),
+							name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+							email: faker.string.alpha({ length: { min: 10, max: 20 } }),
+						},
+						updatedAt: faker.helpers.arrayElement([{}, null]),
+						updatedBy: {
+							...{
+								username: faker.string.alpha({ length: { min: 10, max: 20 } }),
+								id: faker.number.float({ fractionDigits: 2 }),
+								name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+								email: faker.string.alpha({ length: { min: 10, max: 20 } }),
+							},
+						},
+						name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+						url: faker.string.alpha({ length: { min: 10, max: 20 } }),
+						id: faker.number.float({ fractionDigits: 2 }),
+					})),
+				},
+			},
+		})),
+	}))
+
 export const getGetOrderByIdResponseMock = (
 	overrideResponse: Partial<Extract<OrderDto, object>> = {},
 ): OrderDto => ({
@@ -158,7 +655,8 @@ export const getGetOrderByIdResponseMock = (
 	},
 	id: faker.number.float({ fractionDigits: 2 }),
 	estimatedDate: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
-	status: faker.string.alpha({ length: { min: 10, max: 20 } }),
+	spaceId: faker.number.int(),
+	status: faker.helpers.arrayElement(Object.values(OrderProgress)),
 	deletedAt: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
 	orderItems: Array.from(
 		{ length: faker.number.int({ min: 1, max: 10 }) },
@@ -183,7 +681,35 @@ export const getGetOrderByIdResponseMock = (
 		id: faker.number.float({ fractionDigits: 2 }),
 		orderId: faker.number.float({ fractionDigits: 2 }),
 		estimatedDate: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
-		status: faker.string.alpha({ length: { min: 10, max: 20 } }),
+		status: {
+			id: faker.number.int(),
+			spaceId: faker.number.int(),
+			label: faker.string.alpha({ length: { min: 10, max: 20 } }),
+			color: faker.helpers.arrayElement(Object.values(StatusColor)),
+			progress: faker.helpers.arrayElement(Object.values(OrderProgress)),
+			default: faker.datatype.boolean(),
+		},
+		logs: Array.from(
+			{ length: faker.number.int({ min: 1, max: 10 }) },
+			(_, i) => i + 1,
+		).map(() => ({
+			id: faker.number.int(),
+			status: {
+				id: faker.number.int(),
+				spaceId: faker.number.int(),
+				label: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				color: faker.helpers.arrayElement(Object.values(StatusColor)),
+				progress: faker.helpers.arrayElement(Object.values(OrderProgress)),
+				default: faker.datatype.boolean(),
+			},
+			createdAt: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
+			createdBy: {
+				username: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				id: faker.number.float({ fractionDigits: 2 }),
+				name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				email: faker.string.alpha({ length: { min: 10, max: 20 } }),
+			},
+		})),
 		quantity: faker.number.float({ fractionDigits: 2 }),
 		variant: {
 			createdAt: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
@@ -280,7 +806,8 @@ export const getUpdateOrderResponseMock = (
 	},
 	id: faker.number.float({ fractionDigits: 2 }),
 	estimatedDate: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
-	status: faker.string.alpha({ length: { min: 10, max: 20 } }),
+	spaceId: faker.number.int(),
+	status: faker.helpers.arrayElement(Object.values(OrderProgress)),
 	deletedAt: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
 	orderItems: Array.from(
 		{ length: faker.number.int({ min: 1, max: 10 }) },
@@ -305,7 +832,35 @@ export const getUpdateOrderResponseMock = (
 		id: faker.number.float({ fractionDigits: 2 }),
 		orderId: faker.number.float({ fractionDigits: 2 }),
 		estimatedDate: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
-		status: faker.string.alpha({ length: { min: 10, max: 20 } }),
+		status: {
+			id: faker.number.int(),
+			spaceId: faker.number.int(),
+			label: faker.string.alpha({ length: { min: 10, max: 20 } }),
+			color: faker.helpers.arrayElement(Object.values(StatusColor)),
+			progress: faker.helpers.arrayElement(Object.values(OrderProgress)),
+			default: faker.datatype.boolean(),
+		},
+		logs: Array.from(
+			{ length: faker.number.int({ min: 1, max: 10 }) },
+			(_, i) => i + 1,
+		).map(() => ({
+			id: faker.number.int(),
+			status: {
+				id: faker.number.int(),
+				spaceId: faker.number.int(),
+				label: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				color: faker.helpers.arrayElement(Object.values(StatusColor)),
+				progress: faker.helpers.arrayElement(Object.values(OrderProgress)),
+				default: faker.datatype.boolean(),
+			},
+			createdAt: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
+			createdBy: {
+				username: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				id: faker.number.float({ fractionDigits: 2 }),
+				name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				email: faker.string.alpha({ length: { min: 10, max: 20 } }),
+			},
+		})),
 		quantity: faker.number.float({ fractionDigits: 2 }),
 		variant: {
 			createdAt: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
@@ -402,7 +957,8 @@ export const getDeleteOrderResponseMock = (
 	},
 	id: faker.number.float({ fractionDigits: 2 }),
 	estimatedDate: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
-	status: faker.string.alpha({ length: { min: 10, max: 20 } }),
+	spaceId: faker.number.int(),
+	status: faker.helpers.arrayElement(Object.values(OrderProgress)),
 	deletedAt: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
 	orderItems: Array.from(
 		{ length: faker.number.int({ min: 1, max: 10 }) },
@@ -427,7 +983,35 @@ export const getDeleteOrderResponseMock = (
 		id: faker.number.float({ fractionDigits: 2 }),
 		orderId: faker.number.float({ fractionDigits: 2 }),
 		estimatedDate: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
-		status: faker.string.alpha({ length: { min: 10, max: 20 } }),
+		status: {
+			id: faker.number.int(),
+			spaceId: faker.number.int(),
+			label: faker.string.alpha({ length: { min: 10, max: 20 } }),
+			color: faker.helpers.arrayElement(Object.values(StatusColor)),
+			progress: faker.helpers.arrayElement(Object.values(OrderProgress)),
+			default: faker.datatype.boolean(),
+		},
+		logs: Array.from(
+			{ length: faker.number.int({ min: 1, max: 10 }) },
+			(_, i) => i + 1,
+		).map(() => ({
+			id: faker.number.int(),
+			status: {
+				id: faker.number.int(),
+				spaceId: faker.number.int(),
+				label: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				color: faker.helpers.arrayElement(Object.values(StatusColor)),
+				progress: faker.helpers.arrayElement(Object.values(OrderProgress)),
+				default: faker.datatype.boolean(),
+			},
+			createdAt: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
+			createdBy: {
+				username: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				id: faker.number.float({ fractionDigits: 2 }),
+				name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+				email: faker.string.alpha({ length: { min: 10, max: 20 } }),
+			},
+		})),
 		quantity: faker.number.float({ fractionDigits: 2 }),
 		variant: {
 			createdAt: new Date(faker.date.past().toISOString().slice(0, 19) + "Z"),
@@ -529,6 +1113,78 @@ export const getCreateOrderMockHandler = (
 	)
 }
 
+export const getListSpaceOrdersMockHandler = (
+	overrideResponse?:
+		| OrderDto[]
+		| ((
+				info: Parameters<HttpResponseResolver>[0],
+		  ) => Promise<OrderDto[]> | OrderDto[]),
+	options?: RequestHandlerOptions,
+) => {
+	return http.get(
+		"http://localhost:3000/orders",
+		async (info: Parameters<HttpResponseResolver>[0]) => {
+			return HttpResponse.json(
+				overrideResponse !== undefined
+					? typeof overrideResponse === "function"
+						? await overrideResponse(info)
+						: overrideResponse
+					: getListSpaceOrdersResponseMock(),
+				{ status: 200 },
+			)
+		},
+		options,
+	)
+}
+
+export const getListMyOrdersMockHandler = (
+	overrideResponse?:
+		| OrderDto[]
+		| ((
+				info: Parameters<HttpResponseResolver>[0],
+		  ) => Promise<OrderDto[]> | OrderDto[]),
+	options?: RequestHandlerOptions,
+) => {
+	return http.get(
+		"http://localhost:3000/orders/mine",
+		async (info: Parameters<HttpResponseResolver>[0]) => {
+			return HttpResponse.json(
+				overrideResponse !== undefined
+					? typeof overrideResponse === "function"
+						? await overrideResponse(info)
+						: overrideResponse
+					: getListMyOrdersResponseMock(),
+				{ status: 200 },
+			)
+		},
+		options,
+	)
+}
+
+export const getListPendingApprovalsMockHandler = (
+	overrideResponse?:
+		| OrderDto[]
+		| ((
+				info: Parameters<HttpResponseResolver>[0],
+		  ) => Promise<OrderDto[]> | OrderDto[]),
+	options?: RequestHandlerOptions,
+) => {
+	return http.get(
+		"http://localhost:3000/orders/pending-approval",
+		async (info: Parameters<HttpResponseResolver>[0]) => {
+			return HttpResponse.json(
+				overrideResponse !== undefined
+					? typeof overrideResponse === "function"
+						? await overrideResponse(info)
+						: overrideResponse
+					: getListPendingApprovalsResponseMock(),
+				{ status: 200 },
+			)
+		},
+		options,
+	)
+}
+
 export const getGetOrderByIdMockHandler = (
 	overrideResponse?:
 		| OrderDto
@@ -606,6 +1262,9 @@ export const getDeleteOrderMockHandler = (
 }
 export const getOrderMock = () => [
 	getCreateOrderMockHandler(),
+	getListSpaceOrdersMockHandler(),
+	getListMyOrdersMockHandler(),
+	getListPendingApprovalsMockHandler(),
 	getGetOrderByIdMockHandler(),
 	getUpdateOrderMockHandler(),
 	getDeleteOrderMockHandler(),
