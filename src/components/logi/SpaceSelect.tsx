@@ -23,7 +23,9 @@ export function SpaceSelect({ onChange }: SpaceSelectProps) {
 		.map(({ urlName, name }) => ({ value: urlName, label: name }))
 
 	function handleChange(spaceSlug: string | null) {
-		if (!spaceSlug || spaceSlug === space.urlName) return
+		if (!spaceSlug || spaceSlug === space.urlName) {
+			return
+		}
 		navigate({ to: "/$spaceSlug", params: { spaceSlug } })
 		onChange?.()
 	}

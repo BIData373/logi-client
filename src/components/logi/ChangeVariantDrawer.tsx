@@ -56,27 +56,33 @@ export function ChangeVariantDrawer({
 		handleOpenChange(false)
 	}
 
+	function renderContent() {
+		if (isError) {
+			return (
+				<p className="text-sm text-muted-foreground">
+					המוצר לא נמצא במלאי של הסביבה
+				</p>
+			)
+		}
+		if (!product) {
+			return <Spinner />
+		}
+		return (
+			<VariantSelector
+				variants={product.variants}
+				selectedId={selectedId ?? cartItem.variant.id}
+				onSelect={setSelectedId}
+			/>
+		)
+	}
+
 	return (
 		<Drawer open={open} onOpenChange={handleOpenChange} showSwipeHandle>
 			<DrawerContent>
 				<DrawerHeader>
 					<DrawerTitle>החלף דגם</DrawerTitle>
 				</DrawerHeader>
-				<div className="flex justify-center p-4">
-					{isError ? (
-						<p className="text-sm text-muted-foreground">
-							המוצר לא נמצא במלאי של הסביבה
-						</p>
-					) : !product ? (
-						<Spinner />
-					) : (
-						<VariantSelector
-							variants={product.variants}
-							selectedId={selectedId ?? cartItem.variant.id}
-							onSelect={setSelectedId}
-						/>
-					)}
-				</div>
+				<div className="flex justify-center p-4">{renderContent()}</div>
 				{updateError && (
 					<p className="px-4 text-center text-destructive text-sm">
 						שגיאה בהחלפת הדגם, נסה שוב

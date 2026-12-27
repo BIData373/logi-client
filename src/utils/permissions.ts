@@ -1,7 +1,7 @@
 import { PermissionType } from "#/api/model"
 
 // The permissions that satisfy each required level
-export const ALLOWED_TYPES: Record<PermissionType, PermissionType[]> = {
+const ALLOWED_TYPES: Record<PermissionType, PermissionType[]> = {
 	[PermissionType.MEMBER]: [
 		PermissionType.MEMBER,
 		PermissionType.APPROVER,

@@ -1,3 +1,4 @@
+import { sumBy } from "lodash"
 import { ShoppingBasket, ThumbsUp, User } from "lucide-react"
 import { useGetUserCart } from "#/api"
 import { getErrorMessage } from "#/components/admin/errors"
@@ -12,7 +13,7 @@ import { Separator } from "../ui/separator"
 export default function CartLayout() {
 	const { data: cartItems = [], isLoading } = useGetUserCart()
 	const { checkout, isPending, error } = useCheckout()
-	const productCount = cartItems.reduce((sum, item) => sum + item.quantity, 0)
+	const productCount = sumBy(cartItems, "quantity")
 
 	return (
 		!isLoading && (

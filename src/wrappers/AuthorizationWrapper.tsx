@@ -4,16 +4,16 @@ import { isPermitted } from "#/utils/permissions"
 
 interface AuthorizationWrapperProps extends PropsWithChildren {
 	type: PermissionType
-	space: SpaceWithPermissionDto
+	permission: SpaceWithPermissionDto["permissionType"]
 }
 
 /** Renders its children only for users holding the permission in the space. */
 export function AuthorizationWrapper({
 	type,
-	space,
+	permission,
 	children,
 }: AuthorizationWrapperProps) {
-	if (!isPermitted(type, space.permissionType)) {
+	if (!isPermitted(type, permission)) {
 		return (
 			<p className="p-12 text-center text-muted-foreground">
 				אין לך הרשאה לצפות בדף זה

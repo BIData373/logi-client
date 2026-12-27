@@ -1,15 +1,15 @@
 import { createFileRoute, Navigate } from "@tanstack/react-router"
 import { useListSpaces } from "#/api"
+import { getErrorMessage } from "#/components/admin/errors"
 import { Spinner } from "#/components/ui/spinner"
-import { getRememberedSpace } from "#/utils/last-space"
 
 export const Route = createFileRoute("/")({
 	component: SpaceRedirect,
 })
 
-/** Sends the user to the space they were last in. */
+/** Sends the user to the first space they've joined. */
 function SpaceRedirect() {
-	const { data: spaces = [], isLoading } = useListSpaces()
+	const { data: spaces = [], isLoading, error } = useListSpaces()
 
 	if (isLoading) {
 		return (
@@ -19,14 +19,12 @@ function SpaceRedirect() {
 		)
 	}
 
-	const joined = spaces.filter((space) => space.permissionType)
-	const space =
-		joined.find((s) => s.urlName === getRememberedSpace()) ?? joined.at(0)
+	const space = spaces.find(({ permissionType }) => permissionType)
 
 	if (!space) {
 		return (
 			<p className="p-12 text-center text-muted-foreground">
-				עדיין לא צורפת לאף סביבה
+				{error ? getErrorMessage(error) : "עדיין לא צורפת לאף סביבה"}
 			</p>
 		)
 	}

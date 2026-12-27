@@ -1,10 +1,12 @@
 import { useSearch } from "@tanstack/react-router"
 import { groupBy } from "lodash"
 import { useListPendingApprovals } from "#/api"
+import { PermissionType } from "#/api/model"
 import { useOrderApproval } from "#/hooks/useOrderApproval"
 import { useAppSpace } from "#/hooks/useSpace"
 import { GROUP_BY_CONFIG } from "#/utils/order-grouping"
 import { STATUS_COLOR_CLASSES } from "#/utils/order-status"
+import { AuthorizationWrapper } from "#/wrappers/AuthorizationWrapper"
 import { getErrorMessage } from "../admin/errors"
 import { ApprovalItem } from "../logi/ApprovalItem"
 import ApprovalItemDetails from "../logi/ApprovalItemDetails"
@@ -12,8 +14,6 @@ import ApprovalItemGroup from "../logi/ApprovalItemGroup"
 import { Accordion } from "../ui/accordion"
 import { Badge } from "../ui/badge"
 import { Spinner } from "../ui/spinner"
-import { AuthorizationWrapper } from "#/wrappers/AuthorizationWrapper"
-import { PermissionType } from "#/api/model"
 
 export default function ApprovalsLayout() {
 	const { space } = useAppSpace()
@@ -42,12 +42,17 @@ export default function ApprovalsLayout() {
 		)
 	}
 
+	const displayedError = loadError ?? error
+
 	return (
-		<AuthorizationWrapper type={PermissionType.APPROVER} space={space}>
+		<AuthorizationWrapper
+			type={PermissionType.APPROVER}
+			permission={space.permissionType}
+		>
 			<div className="flex flex-col gap-2 p-4">
-				{(loadError ?? error) && (
+				{displayedError && (
 					<p className="text-center text-destructive-strong">
-						{getErrorMessage(loadError ?? error)}
+						{getErrorMessage(displayedError)}
 					</p>
 				)}
 				{pendingItems.length === 0 ? (
