@@ -2,6 +2,7 @@ import { useNavigate, useParams } from "@tanstack/react-router"
 import { CheckCircle2, Clock, Ticket, User } from "lucide-react"
 import { useGetOrderById } from "#/api"
 import { Separator } from "#/components/ui/separator"
+import { ORDER_PROGRESS_LABELS } from "#/utils/order-status"
 import { InfoRow } from "../logi/InfoRow"
 import { OrderLineItem } from "../logi/OrderLineItem"
 import { Button } from "../ui/button"
@@ -49,7 +50,9 @@ export default function OrderCompletedLayout() {
 							<InfoRow primary icon={User}>
 								הזמנה בעבור: {order?.createdBy.name}
 							</InfoRow>
-							<InfoRow icon={Clock}>סטטוס: {order?.status}</InfoRow>
+							<InfoRow icon={Clock}>
+								סטטוס: {order && ORDER_PROGRESS_LABELS[order.status]}
+							</InfoRow>
 						</div>
 					</Card>
 				</div>

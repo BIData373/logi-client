@@ -40,6 +40,7 @@ export const getCreateInventoryResponseMock = (
 	},
 	id: faker.number.float({ fractionDigits: 2 }),
 	name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+	spaceId: faker.number.int(),
 	variants: Array.from(
 		{ length: faker.number.int({ min: 1, max: 10 }) },
 		(_, i) => i + 1,
@@ -137,6 +138,7 @@ export const getListInventoriesResponseMock = (): InventoryDto[] =>
 		},
 		id: faker.number.float({ fractionDigits: 2 }),
 		name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+		spaceId: faker.number.int(),
 		variants: Array.from(
 			{ length: faker.number.int({ min: 1, max: 10 }) },
 			(_, i) => i + 1,
@@ -233,6 +235,7 @@ export const getGetInventoryByIdResponseMock = (
 	},
 	id: faker.number.float({ fractionDigits: 2 }),
 	name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+	spaceId: faker.number.int(),
 	variants: Array.from(
 		{ length: faker.number.int({ min: 1, max: 10 }) },
 		(_, i) => i + 1,
@@ -328,6 +331,7 @@ export const getUpdateInventoryResponseMock = (
 	},
 	id: faker.number.float({ fractionDigits: 2 }),
 	name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+	spaceId: faker.number.int(),
 	variants: Array.from(
 		{ length: faker.number.int({ min: 1, max: 10 }) },
 		(_, i) => i + 1,
@@ -423,6 +427,7 @@ export const getDeleteInventoryResponseMock = (
 	},
 	id: faker.number.float({ fractionDigits: 2 }),
 	name: faker.string.alpha({ length: { min: 10, max: 20 } }),
+	spaceId: faker.number.int(),
 	variants: Array.from(
 		{ length: faker.number.int({ min: 1, max: 10 }) },
 		(_, i) => i + 1,

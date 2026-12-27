@@ -27,6 +27,8 @@ import { sendRequest } from "../../axios.ts"
 import type {
 	CreateProductDto,
 	DeleteProductPathParameters,
+	GetAllProductsParams,
+	GetProductByIdParams,
 	GetProductByIdPathParameters,
 	ProductDto,
 	ProductWithVariantsDto,
@@ -141,35 +143,39 @@ export const useCreateProduct = <
 	return useMutation(getCreateProductMutationOptions(options), queryClient)
 }
 export const getAllProducts = (
+	params?: GetAllProductsParams,
 	options?: SecondParameter<typeof sendRequest>,
 	signal?: AbortSignal,
 ) => {
 	return sendRequest<ProductDto[]>(
-		{ url: `/products`, method: "GET", signal },
+		{ url: `/products`, method: "GET", params, signal },
 		options,
 	)
 }
 
-export const getGetAllProductsQueryKey = () => {
-	return [`/products`] as const
+export const getGetAllProductsQueryKey = (params?: GetAllProductsParams) => {
+	return [`/products`, ...(params ? [params] : [])] as const
 }
 
 export const getGetAllProductsQueryOptions = <
 	TData = Awaited<ReturnType<typeof getAllProducts>>,
 	TError = ErrorType<unknown>,
->(options?: {
-	query?: Partial<
-		UseQueryOptions<Awaited<ReturnType<typeof getAllProducts>>, TError, TData>
-	>
-	request?: SecondParameter<typeof sendRequest>
-}) => {
+>(
+	params?: GetAllProductsParams,
+	options?: {
+		query?: Partial<
+			UseQueryOptions<Awaited<ReturnType<typeof getAllProducts>>, TError, TData>
+		>
+		request?: SecondParameter<typeof sendRequest>
+	},
+) => {
 	const { query: queryOptions, request: requestOptions } = options ?? {}
 
-	const queryKey = queryOptions?.queryKey ?? getGetAllProductsQueryKey()
+	const queryKey = queryOptions?.queryKey ?? getGetAllProductsQueryKey(params)
 
 	const queryFn: QueryFunction<Awaited<ReturnType<typeof getAllProducts>>> = ({
 		signal,
-	}) => getAllProducts(requestOptions, signal)
+	}) => getAllProducts(params, requestOptions, signal)
 
 	return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
 		Awaited<ReturnType<typeof getAllProducts>>,
@@ -187,6 +193,7 @@ export function useGetAllProducts<
 	TData = Awaited<ReturnType<typeof getAllProducts>>,
 	TError = ErrorType<unknown>,
 >(
+	params: undefined | GetAllProductsParams,
 	options: {
 		query: Partial<
 			UseQueryOptions<Awaited<ReturnType<typeof getAllProducts>>, TError, TData>
@@ -209,6 +216,7 @@ export function useGetAllProducts<
 	TData = Awaited<ReturnType<typeof getAllProducts>>,
 	TError = ErrorType<unknown>,
 >(
+	params?: GetAllProductsParams,
 	options?: {
 		query?: Partial<
 			UseQueryOptions<Awaited<ReturnType<typeof getAllProducts>>, TError, TData>
@@ -231,6 +239,7 @@ export function useGetAllProducts<
 	TData = Awaited<ReturnType<typeof getAllProducts>>,
 	TError = ErrorType<unknown>,
 >(
+	params?: GetAllProductsParams,
 	options?: {
 		query?: Partial<
 			UseQueryOptions<Awaited<ReturnType<typeof getAllProducts>>, TError, TData>
@@ -245,6 +254,7 @@ export function useGetAllProducts<
 	TData = Awaited<ReturnType<typeof getAllProducts>>,
 	TError = ErrorType<unknown>,
 >(
+	params?: GetAllProductsParams,
 	options?: {
 		query?: Partial<
 			UseQueryOptions<Awaited<ReturnType<typeof getAllProducts>>, TError, TData>
@@ -255,7 +265,7 @@ export function useGetAllProducts<
 ): UseQueryResult<TData, TError> & {
 	queryKey: DataTag<QueryKey, TData, TError>
 } {
-	const queryOptions = getGetAllProductsQueryOptions(options)
+	const queryOptions = getGetAllProductsQueryOptions(params, options)
 
 	const query = useQuery(queryOptions, queryClient) as UseQueryResult<
 		TData,
@@ -267,19 +277,21 @@ export function useGetAllProducts<
 
 export const getProductById = (
 	{ id }: GetProductByIdPathParameters,
+	params?: GetProductByIdParams,
 	options?: SecondParameter<typeof sendRequest>,
 	signal?: AbortSignal,
 ) => {
 	return sendRequest<ProductWithVariantsDto>(
-		{ url: `/products/${id}`, method: "GET", signal },
+		{ url: `/products/${id}`, method: "GET", params, signal },
 		options,
 	)
 }
 
-export const getGetProductByIdQueryKey = ({
-	id,
-}: GetProductByIdPathParameters) => {
-	return [`/products/${id}`] as const
+export const getGetProductByIdQueryKey = (
+	{ id }: GetProductByIdPathParameters,
+	params?: GetProductByIdParams,
+) => {
+	return [`/products/${id}`, ...(params ? [params] : [])] as const
 }
 
 export const getGetProductByIdQueryOptions = <
@@ -287,6 +299,7 @@ export const getGetProductByIdQueryOptions = <
 	TError = ErrorType<unknown>,
 >(
 	{ id }: GetProductByIdPathParameters,
+	params?: GetProductByIdParams,
 	options?: {
 		query?: Partial<
 			UseQueryOptions<Awaited<ReturnType<typeof getProductById>>, TError, TData>
@@ -296,11 +309,12 @@ export const getGetProductByIdQueryOptions = <
 ) => {
 	const { query: queryOptions, request: requestOptions } = options ?? {}
 
-	const queryKey = queryOptions?.queryKey ?? getGetProductByIdQueryKey({ id })
+	const queryKey =
+		queryOptions?.queryKey ?? getGetProductByIdQueryKey({ id }, params)
 
 	const queryFn: QueryFunction<Awaited<ReturnType<typeof getProductById>>> = ({
 		signal,
-	}) => getProductById({ id }, requestOptions, signal)
+	}) => getProductById({ id }, params, requestOptions, signal)
 
 	return {
 		queryKey,
@@ -324,6 +338,7 @@ export function useGetProductById<
 	TError = ErrorType<unknown>,
 >(
 	pathParams: GetProductByIdPathParameters,
+	params: undefined | GetProductByIdParams,
 	options: {
 		query: Partial<
 			UseQueryOptions<Awaited<ReturnType<typeof getProductById>>, TError, TData>
@@ -347,6 +362,7 @@ export function useGetProductById<
 	TError = ErrorType<unknown>,
 >(
 	pathParams: GetProductByIdPathParameters,
+	params?: GetProductByIdParams,
 	options?: {
 		query?: Partial<
 			UseQueryOptions<Awaited<ReturnType<typeof getProductById>>, TError, TData>
@@ -370,6 +386,7 @@ export function useGetProductById<
 	TError = ErrorType<unknown>,
 >(
 	pathParams: GetProductByIdPathParameters,
+	params?: GetProductByIdParams,
 	options?: {
 		query?: Partial<
 			UseQueryOptions<Awaited<ReturnType<typeof getProductById>>, TError, TData>
@@ -385,6 +402,7 @@ export function useGetProductById<
 	TError = ErrorType<unknown>,
 >(
 	{ id }: GetProductByIdPathParameters,
+	params?: GetProductByIdParams,
 	options?: {
 		query?: Partial<
 			UseQueryOptions<Awaited<ReturnType<typeof getProductById>>, TError, TData>
@@ -395,7 +413,7 @@ export function useGetProductById<
 ): UseQueryResult<TData, TError> & {
 	queryKey: DataTag<QueryKey, TData, TError>
 } {
-	const queryOptions = getGetProductByIdQueryOptions({ id }, options)
+	const queryOptions = getGetProductByIdQueryOptions({ id }, params, options)
 
 	const query = useQuery(queryOptions, queryClient) as UseQueryResult<
 		TData,

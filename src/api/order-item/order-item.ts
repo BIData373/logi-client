@@ -25,10 +25,12 @@ import type { ErrorType } from "../../axios.ts"
 
 import { sendRequest } from "../../axios.ts"
 import type {
+	ApproveOrderItemPathParameters,
 	CreateOrderItemDto,
 	DeleteOrderItemPathParameters,
 	GetOrderItemPathParameters,
 	OrderItemDto,
+	RejectOrderItemPathParameters,
 	UpdateOrderItemDto,
 	UpdateOrderItemPathParameters,
 } from "../model"
@@ -448,4 +450,169 @@ export const useDeleteOrderItem = <
 	TContext
 > => {
 	return useMutation(getDeleteOrderItemMutationOptions(options), queryClient)
+}
+export const approveOrderItem = (
+	{ id }: ApproveOrderItemPathParameters,
+	options?: SecondParameter<typeof sendRequest>,
+	signal?: AbortSignal,
+) => {
+	return sendRequest<OrderItemDto>(
+		{ url: `/order-items/${id}/approve`, method: "POST", signal },
+		options,
+	)
+}
+
+export const getApproveOrderItemMutationKey = () =>
+	["approveOrderItem"] as const
+
+export const getApproveOrderItemMutationOptions = <
+	TError = ErrorType<unknown>,
+	TContext = unknown,
+>(options?: {
+	mutation?: UseMutationOptions<
+		Awaited<ReturnType<typeof approveOrderItem>>,
+		TError,
+		ApproveOrderItemMutationVariables,
+		TContext
+	>
+	request?: SecondParameter<typeof sendRequest>
+}): UseMutationOptions<
+	Awaited<ReturnType<typeof approveOrderItem>>,
+	TError,
+	ApproveOrderItemMutationVariables,
+	TContext
+> => {
+	const mutationKey = getApproveOrderItemMutationKey()
+	const { mutation: mutationOptions, request: requestOptions } = options
+		? options.mutation &&
+			"mutationKey" in options.mutation &&
+			options.mutation.mutationKey
+			? options
+			: { ...options, mutation: { ...options.mutation, mutationKey } }
+		: { mutation: { mutationKey }, request: undefined }
+
+	const mutationFn: MutationFunction<
+		Awaited<ReturnType<typeof approveOrderItem>>,
+		ApproveOrderItemMutationVariables
+	> = (props) => {
+		const { pathParams } = props ?? {}
+
+		return approveOrderItem(pathParams, requestOptions)
+	}
+
+	return { mutationFn, ...mutationOptions }
+}
+
+export type ApproveOrderItemMutationResult = NonNullable<
+	Awaited<ReturnType<typeof approveOrderItem>>
+>
+
+export type ApproveOrderItemMutationError = ErrorType<unknown>
+export type ApproveOrderItemMutationVariables = {
+	pathParams: ApproveOrderItemPathParameters
+}
+
+export const useApproveOrderItem = <
+	TError = ErrorType<unknown>,
+	TContext = unknown,
+>(
+	options?: {
+		mutation?: UseMutationOptions<
+			Awaited<ReturnType<typeof approveOrderItem>>,
+			TError,
+			ApproveOrderItemMutationVariables,
+			TContext
+		>
+		request?: SecondParameter<typeof sendRequest>
+	},
+	queryClient?: QueryClient,
+): UseMutationResult<
+	Awaited<ReturnType<typeof approveOrderItem>>,
+	TError,
+	ApproveOrderItemMutationVariables,
+	TContext
+> => {
+	return useMutation(getApproveOrderItemMutationOptions(options), queryClient)
+}
+export const rejectOrderItem = (
+	{ id }: RejectOrderItemPathParameters,
+	options?: SecondParameter<typeof sendRequest>,
+	signal?: AbortSignal,
+) => {
+	return sendRequest<OrderItemDto>(
+		{ url: `/order-items/${id}/reject`, method: "POST", signal },
+		options,
+	)
+}
+
+export const getRejectOrderItemMutationKey = () => ["rejectOrderItem"] as const
+
+export const getRejectOrderItemMutationOptions = <
+	TError = ErrorType<unknown>,
+	TContext = unknown,
+>(options?: {
+	mutation?: UseMutationOptions<
+		Awaited<ReturnType<typeof rejectOrderItem>>,
+		TError,
+		RejectOrderItemMutationVariables,
+		TContext
+	>
+	request?: SecondParameter<typeof sendRequest>
+}): UseMutationOptions<
+	Awaited<ReturnType<typeof rejectOrderItem>>,
+	TError,
+	RejectOrderItemMutationVariables,
+	TContext
+> => {
+	const mutationKey = getRejectOrderItemMutationKey()
+	const { mutation: mutationOptions, request: requestOptions } = options
+		? options.mutation &&
+			"mutationKey" in options.mutation &&
+			options.mutation.mutationKey
+			? options
+			: { ...options, mutation: { ...options.mutation, mutationKey } }
+		: { mutation: { mutationKey }, request: undefined }
+
+	const mutationFn: MutationFunction<
+		Awaited<ReturnType<typeof rejectOrderItem>>,
+		RejectOrderItemMutationVariables
+	> = (props) => {
+		const { pathParams } = props ?? {}
+
+		return rejectOrderItem(pathParams, requestOptions)
+	}
+
+	return { mutationFn, ...mutationOptions }
+}
+
+export type RejectOrderItemMutationResult = NonNullable<
+	Awaited<ReturnType<typeof rejectOrderItem>>
+>
+
+export type RejectOrderItemMutationError = ErrorType<unknown>
+export type RejectOrderItemMutationVariables = {
+	pathParams: RejectOrderItemPathParameters
+}
+
+export const useRejectOrderItem = <
+	TError = ErrorType<unknown>,
+	TContext = unknown,
+>(
+	options?: {
+		mutation?: UseMutationOptions<
+			Awaited<ReturnType<typeof rejectOrderItem>>,
+			TError,
+			RejectOrderItemMutationVariables,
+			TContext
+		>
+		request?: SecondParameter<typeof sendRequest>
+	},
+	queryClient?: QueryClient,
+): UseMutationResult<
+	Awaited<ReturnType<typeof rejectOrderItem>>,
+	TError,
+	RejectOrderItemMutationVariables,
+	TContext
+> => {
+	return useMutation(getRejectOrderItemMutationOptions(options), queryClient)
 }

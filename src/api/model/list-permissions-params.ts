@@ -6,4 +6,6 @@
  * OpenAPI spec version: 1.0
  */
 
-export type UpdateOrderItemDtoStatus = { [key: string]: unknown }
+export type ListPermissionsParams = {
+	spaceId: number
+}

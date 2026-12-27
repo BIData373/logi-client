@@ -1,27 +1,31 @@
 import { useSearch } from "@tanstack/react-router"
 import { groupBy } from "lodash"
+import { useListPendingApprovals } from "#/api"
 import { useOrderApproval } from "#/hooks/useOrderApproval"
-import { useUserOrders } from "#/hooks/useUserOrders"
 import { GROUP_BY_CONFIG } from "#/utils/order-grouping"
-import { ORDER_STATUS } from "#/utils/order-status"
+import { STATUS_COLOR_CLASSES } from "#/utils/order-status"
 import { getErrorMessage } from "../admin/errors"
 import { ApprovalItem } from "../logi/ApprovalItem"
 import ApprovalItemDetails from "../logi/ApprovalItemDetails"
 import ApprovalItemGroup from "../logi/ApprovalItemGroup"
 import { Accordion } from "../ui/accordion"
+import { Badge } from "../ui/badge"
 import { Spinner } from "../ui/spinner"
 
 export default function ApprovalsLayout() {
-	const { groupBy: groupedBy } = useSearch({ from: "/_app/approvals" })
-	// TODO: fetch the orders awaiting this user's approval once the backend
-	// supports it, for now these are the user's own orders
-	const { data: orders, isLoading } = useUserOrders()
+	const { groupBy: groupedBy } = useSearch({
+		from: "/_app/approvals",
+	})
+	const {
+		data: orders = [],
+		isLoading,
+		error: loadError,
+	} = useListPendingApprovals()
 	const { approveOrderItem, rejectOrderItem, error, isPending } =
 		useOrderApproval()
 
-	const pendingItems = orders
-		.flatMap((order) => order.orderItems)
-		.filter((item) => item.status === ORDER_STATUS.pendingApproval)
+	// each order holds only the items waiting for approval
+	const pendingItems = orders.flatMap((order) => order.orderItems)
 
 	// split orders into groups (by order id, product id, etc..)
 	const groups = groupBy(pendingItems, GROUP_BY_CONFIG[groupedBy].getKey)
@@ -36,9 +40,9 @@ export default function ApprovalsLayout() {
 
 	return (
 		<div className="flex flex-col gap-2 p-4">
-			{error && (
+			{(loadError ?? error) && (
 				<p className="text-center text-destructive-strong">
-					{getErrorMessage(error)}
+					{getErrorMessage(loadError ?? error)}
 				</p>
 			)}
 			{pendingItems.length === 0 ? (
@@ -59,7 +63,14 @@ export default function ApprovalsLayout() {
 									variant={item.variant}
 									quantity={item.quantity}
 									details={
-										<ApprovalItemDetails item={item} groupedBy={groupedBy} />
+										<>
+											<ApprovalItemDetails item={item} groupedBy={groupedBy} />
+											<Badge
+												className={STATUS_COLOR_CLASSES[item.status.color]}
+											>
+												{item.status.label}
+											</Badge>
+										</>
 									}
 									disabled={isPending}
 									onApprove={() => approveOrderItem(item.id)}

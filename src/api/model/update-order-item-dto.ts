@@ -5,9 +5,8 @@
  * API for  logistics, and order management.
  * OpenAPI spec version: 1.0
  */
-import type { UpdateOrderItemDtoStatus } from "./update-order-item-dto-status.ts"
 
 export interface UpdateOrderItemDto {
-	status?: UpdateOrderItemDtoStatus
+	statusId?: number
 	estimatedDate?: Date
 }

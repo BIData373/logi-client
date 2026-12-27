@@ -18,5 +18,6 @@ export interface InventoryDto {
 	updatedBy?: UserDto | null
 	id: number
 	name: string
+	spaceId: number
 	variants: VariantDto[]
 }

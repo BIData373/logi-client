@@ -7,6 +7,5 @@
  */
 
 export interface UpdateOrderDto {
-	status?: string
 	estimatedDate?: Date
 }

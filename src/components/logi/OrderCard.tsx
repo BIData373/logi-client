@@ -5,6 +5,7 @@ import { Badge } from "#/components/ui/badge"
 import { Card } from "#/components/ui/card"
 import { Separator } from "#/components/ui/separator"
 import { formatDate } from "#/utils/date-utils"
+import { STATUS_COLOR_CLASSES } from "#/utils/order-status"
 import { InfoRow } from "./InfoRow"
 import { OrderLineItem } from "./OrderLineItem"
 
@@ -24,7 +25,9 @@ export function OrderCard({ item, className }: OrderCardProps) {
 				<InfoRow icon={Calendar}>
 					תאריך הזמנה: {formatDate(item.createdAt)}
 				</InfoRow>
-				<Badge>{item.status}</Badge>
+				<Badge className={STATUS_COLOR_CLASSES[item.status.color]}>
+					{item.status.label}
+				</Badge>
 			</div>
 		</Card>
 	)
