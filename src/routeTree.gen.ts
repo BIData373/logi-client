@@ -13,7 +13,6 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as SpaceSlugRouteImport } from './routes/$spaceSlug'
 import { Route as SpaceSlugAppRouteImport } from './routes/$spaceSlug/_app'
 import { Route as SpaceSlugCartRouteImport } from './routes/$spaceSlug/cart'
-import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminSpaceSlugRouteImport } from './routes/admin/$spaceSlug'
 import { Route as SpaceSlugAppIndexRouteImport } from './routes/$spaceSlug/_app/index'
 import { Route as SpaceSlugAppApprovalsRouteImport } from './routes/$spaceSlug/_app/approvals'
@@ -52,11 +51,6 @@ const SpaceSlugCartRoute = SpaceSlugCartRouteImport.update({
   id: '/cart',
   path: '/cart',
   getParentRoute: () => SpaceSlugRoute,
-} as any)
-const AdminIndexRoute = AdminIndexRouteImport.update({
-  id: '/admin/',
-  path: '/admin/',
-  getParentRoute: () => rootRouteImport,
 } as any)
 const AdminSpaceSlugRoute = AdminSpaceSlugRouteImport.update({
   id: '/admin/$spaceSlug',
@@ -171,7 +165,6 @@ export interface FileRoutesByFullPath {
   '/$spaceSlug': typeof SpaceSlugRouteWithChildren
   '/$spaceSlug/cart': typeof SpaceSlugCartRoute
   '/admin/$spaceSlug': typeof AdminSpaceSlugRouteWithChildren
-  '/admin/': typeof AdminIndexRoute
   '/$spaceSlug/approvals': typeof SpaceSlugAppApprovalsRoute
   '/$spaceSlug/categories': typeof SpaceSlugAppCategoriesRoute
   '/$spaceSlug/orders': typeof SpaceSlugAppOrdersRoute
@@ -196,7 +189,6 @@ export interface FileRoutesByTo {
   '/$spaceSlug': typeof SpaceSlugAppIndexRoute
   '/$spaceSlug/cart': typeof SpaceSlugCartRoute
   '/admin/$spaceSlug': typeof AdminSpaceSlugRouteWithChildren
-  '/admin': typeof AdminIndexRoute
   '/$spaceSlug/approvals': typeof SpaceSlugAppApprovalsRoute
   '/$spaceSlug/categories': typeof SpaceSlugAppCategoriesRoute
   '/$spaceSlug/orders': typeof SpaceSlugAppOrdersRoute
@@ -220,7 +212,6 @@ export interface FileRoutesById {
   '/$spaceSlug/_app': typeof SpaceSlugAppRouteWithChildren
   '/$spaceSlug/cart': typeof SpaceSlugCartRoute
   '/admin/$spaceSlug': typeof AdminSpaceSlugRouteWithChildren
-  '/admin/': typeof AdminIndexRoute
   '/$spaceSlug/_app/approvals': typeof SpaceSlugAppApprovalsRoute
   '/$spaceSlug/_app/categories': typeof SpaceSlugAppCategoriesRoute
   '/$spaceSlug/_app/orders': typeof SpaceSlugAppOrdersRoute
@@ -247,7 +238,6 @@ export interface FileRouteTypes {
     | '/$spaceSlug'
     | '/$spaceSlug/cart'
     | '/admin/$spaceSlug'
-    | '/admin/'
     | '/$spaceSlug/approvals'
     | '/$spaceSlug/categories'
     | '/$spaceSlug/orders'
@@ -272,7 +262,6 @@ export interface FileRouteTypes {
     | '/$spaceSlug'
     | '/$spaceSlug/cart'
     | '/admin/$spaceSlug'
-    | '/admin'
     | '/$spaceSlug/approvals'
     | '/$spaceSlug/categories'
     | '/$spaceSlug/orders'
@@ -295,7 +284,6 @@ export interface FileRouteTypes {
     | '/$spaceSlug/_app'
     | '/$spaceSlug/cart'
     | '/admin/$spaceSlug'
-    | '/admin/'
     | '/$spaceSlug/_app/approvals'
     | '/$spaceSlug/_app/categories'
     | '/$spaceSlug/_app/orders'
@@ -320,7 +308,6 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   SpaceSlugRoute: typeof SpaceSlugRouteWithChildren
   AdminSpaceSlugRoute: typeof AdminSpaceSlugRouteWithChildren
-  AdminIndexRoute: typeof AdminIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -352,13 +339,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/$spaceSlug/cart'
       preLoaderRoute: typeof SpaceSlugCartRouteImport
       parentRoute: typeof SpaceSlugRoute
-    }
-    '/admin/': {
-      id: '/admin/'
-      path: '/admin'
-      fullPath: '/admin/'
-      preLoaderRoute: typeof AdminIndexRouteImport
-      parentRoute: typeof rootRouteImport
     }
     '/admin/$spaceSlug': {
       id: '/admin/$spaceSlug'
@@ -624,7 +604,6 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SpaceSlugRoute: SpaceSlugRouteWithChildren,
   AdminSpaceSlugRoute: AdminSpaceSlugRouteWithChildren,
-  AdminIndexRoute: AdminIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,7 +1,9 @@
 import { Link, useRouter } from "@tanstack/react-router"
 import { cn } from "cn"
-import { Check } from "lucide-react"
+import { Check, LayoutDashboard } from "lucide-react"
+import { PermissionType } from "#/api/model"
 import { useAppSpace } from "#/hooks/useSpace"
+import { isPermitted } from "#/utils/permissions"
 import { Drawer, DrawerContent, DrawerHeader, DrawerTitle } from "../ui/drawer"
 import { Separator } from "../ui/separator"
 import { useNavRoutes } from "./nav-routes"
@@ -14,7 +16,9 @@ interface NavDrawerProps {
 
 export default function NavDrawer({ open, onOpenChange }: NavDrawerProps) {
 	const { routesById } = useRouter()
-	const { urlName: spaceSlug } = useAppSpace()
+	const space = useAppSpace()
+	const { urlName: spaceSlug } = space
+	const isManager = isPermitted(PermissionType.MANAGER, space.permissionType)
 	const routesWithMeta = useNavRoutes().map(({ to, id }) => ({
 		to,
 		...routesById[id].options.staticData,
@@ -65,6 +69,19 @@ export default function NavDrawer({ open, onOpenChange }: NavDrawerProps) {
 						</Link>
 					))}
 				</nav>
+				{isManager && (
+					<div className="mt-auto p-2">
+						<Separator className="mb-2" />
+						<Link
+							to="/admin/$spaceSlug/products"
+							params={{ spaceSlug }}
+							className="flex h-12 items-center gap-3 rounded-md px-3 text-[15px] font-medium text-muted-foreground outline-none transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring"
+						>
+							<LayoutDashboard className="size-[22px] shrink-0" />
+							מעבר לממשק ניהול
+						</Link>
+					</div>
+				)}
 			</DrawerContent>
 		</Drawer>
 	)
