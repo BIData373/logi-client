@@ -1,7 +1,7 @@
 import { Link, useNavigate, useRouter } from "@tanstack/react-router"
 import { cn } from "cn"
 import { LayoutDashboard, Store } from "lucide-react"
-import { useListSpaces } from "#/api"
+import { PermissionType } from "#/api/model"
 import { SpaceSelect } from "../logi/SpaceSelect"
 import { Separator } from "../ui/separator"
 import { ADMIN_NAV_ROUTES } from "./admin-nav-routes"
@@ -13,7 +13,6 @@ interface AdminSidebarProps {
 export function AdminSidebar({ spaceSlug }: AdminSidebarProps) {
 	const { routesById } = useRouter()
 	const navigate = useNavigate()
-	const { data: spaces = [] } = useListSpaces()
 	const routesWithMeta = ADMIN_NAV_ROUTES.map(({ to, id }) => ({
 		to,
 		...routesById[id].options.staticData,
@@ -33,7 +32,7 @@ export function AdminSidebar({ spaceSlug }: AdminSidebarProps) {
 			<div className="p-2">
 				<SpaceSelect
 					value={spaceSlug}
-					spaces={spaces}
+					requiredPermission={PermissionType.MANAGER}
 					className="w-full rounded-md"
 					onSelect={(nextSlug) =>
 						navigate({

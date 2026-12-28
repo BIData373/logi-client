@@ -1,7 +1,6 @@
 import { Link, useNavigate, useRouter } from "@tanstack/react-router"
 import { cn } from "cn"
 import { Check, LayoutDashboard } from "lucide-react"
-import { useListSpaces } from "#/api"
 import { PermissionType } from "#/api/model"
 import { useAppSpace } from "#/hooks/useSpace"
 import { isPermitted } from "#/utils/permissions"
@@ -20,8 +19,6 @@ export default function NavDrawer({ open, onOpenChange }: NavDrawerProps) {
 	const space = useAppSpace()
 	const { urlName: spaceSlug } = space
 	const navigate = useNavigate()
-	const { data: spaces = [] } = useListSpaces()
-	const joinedSpaces = spaces.filter(({ permissionType }) => permissionType)
 	const isManager = isPermitted(PermissionType.MANAGER, space.permissionType)
 	const routesWithMeta = useNavRoutes().map(({ to, id }) => ({
 		to,
@@ -45,7 +42,7 @@ export default function NavDrawer({ open, onOpenChange }: NavDrawerProps) {
 					<DrawerTitle className="sr-only">תפריט</DrawerTitle>
 					<SpaceSelect
 						value={space.urlName}
-						spaces={joinedSpaces}
+						requiredPermission={PermissionType.MEMBER}
 						className="min-w-0 flex-1"
 						onSelect={handleSpaceSelect}
 					/>

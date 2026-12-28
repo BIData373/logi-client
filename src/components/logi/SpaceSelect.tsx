@@ -1,5 +1,7 @@
 import { cn } from "cn"
-import type { SpaceWithPermissionDto } from "#/api/model"
+import { useListSpaces } from "#/api"
+import type { PermissionType } from "#/api/model"
+import { isPermitted } from "#/utils/permissions"
 import {
 	Select,
 	SelectContent,
@@ -10,21 +12,27 @@ import {
 
 interface SpaceSelectProps {
 	value: string
-	spaces: SpaceWithPermissionDto[]
+	/** Only spaces where the user holds at least this permission are offered */
+	requiredPermission: PermissionType
 	className?: string
 	onSelect(spaceSlug: string): void
 }
 
 export function SpaceSelect({
 	value,
-	spaces,
+	requiredPermission,
 	className,
 	onSelect,
 }: SpaceSelectProps) {
+	const { data: spaces = [] } = useListSpaces()
+	// Every space, so the current one has a label even when it isn't offered
 	const items = spaces.map(({ urlName, name }) => ({
 		value: urlName,
 		label: name,
 	}))
+	const options = spaces.filter(({ permissionType }) =>
+		isPermitted(requiredPermission, permissionType),
+	)
 
 	function handleChange(spaceSlug: string | null) {
 		if (!spaceSlug || spaceSlug === value) {
@@ -39,9 +47,9 @@ export function SpaceSelect({
 				<SelectValue />
 			</SelectTrigger>
 			<SelectContent alignItemWithTrigger={false}>
-				{items.map((item) => (
-					<SelectItem key={item.value} value={item.value}>
-						{item.label}
+				{options.map(({ urlName, name }) => (
+					<SelectItem key={urlName} value={urlName}>
+						{name}
 					</SelectItem>
 				))}
 			</SelectContent>
