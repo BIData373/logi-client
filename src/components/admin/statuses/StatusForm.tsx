@@ -6,7 +6,7 @@ import { z } from "zod"
 import { useCreateStatus, useUpdateStatus } from "#/api"
 import { OrderProgress, StatusColor, type StatusDto } from "#/api/model"
 import { useInvalidateStatuses } from "#/hooks/useInvalidateStatuses"
-import { useCurrentSpace } from "#/hooks/useSpace"
+import { useAppSpace } from "#/hooks/useSpace"
 import { STATUS_BAR_CLASSES } from "#/utils/order-status"
 import { Button } from "../../ui/button"
 import {
@@ -42,7 +42,7 @@ interface StatusFormProps {
 }
 
 export function StatusForm({ status, onDone }: StatusFormProps) {
-	const space = useCurrentSpace()
+	const space = useAppSpace()
 	const invalidateStatuses = useInvalidateStatuses()
 	const [submitError, setSubmitError] = useState<string>()
 

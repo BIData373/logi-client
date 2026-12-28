@@ -1,7 +1,7 @@
 import type { IFuseOptions } from "fuse.js"
 import { useListStatuses } from "#/api"
 import type { StatusDto } from "#/api/model"
-import { useCurrentSpace } from "#/hooks/useSpace"
+import { useAppSpace } from "#/hooks/useSpace"
 import { useStatusActions } from "#/hooks/useStatusActions"
 import { FUSE_THRESHOLD } from "#/utils/fuse-utils"
 import { Card } from "../../ui/card"
@@ -14,7 +14,7 @@ const FUSE_OPTIONS = {
 } satisfies IFuseOptions<StatusDto>
 
 export default function StatusesAdminLayout() {
-	const space = useCurrentSpace()
+	const space = useAppSpace()
 	const {
 		data: statuses = [],
 		isLoading,

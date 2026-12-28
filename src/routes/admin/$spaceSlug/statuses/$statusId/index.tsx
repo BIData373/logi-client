@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router"
 import { useListStatuses } from "#/api"
 import { StatusDialog } from "#/components/admin/statuses/StatusDialog"
-import { useCurrentSpace } from "#/hooks/useSpace"
+import { useAppSpace } from "#/hooks/useSpace"
 
 export const Route = createFileRoute("/admin/$spaceSlug/statuses/$statusId/")({
 	component: EditStatus,
@@ -9,7 +9,7 @@ export const Route = createFileRoute("/admin/$spaceSlug/statuses/$statusId/")({
 
 function EditStatus() {
 	const { spaceSlug, statusId } = Route.useParams()
-	const space = useCurrentSpace()
+	const space = useAppSpace()
 	const { data: statuses = [] } = useListStatuses({ spaceId: space.id })
 	const navigate = useNavigate()
 

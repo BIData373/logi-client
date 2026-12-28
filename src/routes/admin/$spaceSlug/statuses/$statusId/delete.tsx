@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router"
 import { useListStatuses } from "#/api"
 import { DeleteStatusDialog } from "#/components/admin/statuses/DeleteStatusDialog"
-import { useCurrentSpace } from "#/hooks/useSpace"
+import { useAppSpace } from "#/hooks/useSpace"
 
 export const Route = createFileRoute(
 	"/admin/$spaceSlug/statuses/$statusId/delete",
@@ -11,7 +11,7 @@ export const Route = createFileRoute(
 
 function DeleteStatus() {
 	const { spaceSlug, statusId } = Route.useParams()
-	const space = useCurrentSpace()
+	const space = useAppSpace()
 	const { data: statuses = [] } = useListStatuses({ spaceId: space.id })
 	const navigate = useNavigate()
 
