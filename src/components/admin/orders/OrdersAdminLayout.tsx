@@ -5,7 +5,7 @@ import { useListSpaceOrders, useListStatuses } from "#/api"
 import { type OrderDto, OrderProgress } from "#/api/model"
 import { Accordion } from "#/components/ui/accordion"
 import { Badge } from "#/components/ui/badge"
-import { useCurrentSpace } from "#/hooks/useSpace"
+import { useAppSpace } from "#/hooks/useSpace"
 import { useUpdateOrderStatus } from "#/hooks/useUpdateOrderStatus"
 import { FUSE_THRESHOLD } from "#/utils/fuse-utils"
 import { ORDER_PROGRESS_LABELS } from "#/utils/order-status"
@@ -30,7 +30,7 @@ const TABS: OrderProgress[] = [
 ]
 
 export default function OrdersAdminLayout() {
-	const space = useCurrentSpace()
+	const space = useAppSpace()
 	const spaceId = space.id
 	const {
 		data: orders = [],
