@@ -1,16 +1,14 @@
 import { useQueryClient } from "@tanstack/react-query"
 import {
 	getGetInventoryByIdQueryKey,
-	getGetSpaceQueryKey,
 	getListInventoriesQueryKey,
-	useCreateInventory,
 	useGetInventoryById,
 	useGetSpace,
 	useUpdateInventory,
 } from "#/api"
 import type { SpaceDto } from "#/api/model"
 
-/** The inventory of a space (a space has at most one) and ways to change it. */
+/** The inventory of a space (every space has exactly one) and ways to change it. */
 export function useSpaceInventory(space: SpaceDto) {
 	const queryClient = useQueryClient()
 	// The space list doesn't include the inventory, so read the space itself
@@ -20,6 +18,9 @@ export function useSpaceInventory(space: SpaceDto) {
 		error: spaceError,
 	} = useGetSpace({ id: space.id })
 	const inventoryId = fullSpace?.inventory?.id
+	// The backend creates an inventory together with every space
+	const missingInventoryError =
+		fullSpace && !fullSpace.inventory ? new Error("לסביבה הזו אין מלאי") : null
 
 	const {
 		data: inventory,
@@ -29,15 +30,6 @@ export function useSpaceInventory(space: SpaceDto) {
 		{ id: inventoryId ?? 0 },
 		{ query: { enabled: inventoryId !== undefined } },
 	)
-
-	const createInventory = useCreateInventory({
-		mutation: {
-			onSuccess: () =>
-				queryClient.invalidateQueries({
-					queryKey: getGetSpaceQueryKey({ id: space.id }),
-				}),
-		},
-	})
 
 	const updateInventory = useUpdateInventory({
 		mutation: {
@@ -55,13 +47,6 @@ export function useSpaceInventory(space: SpaceDto) {
 
 	const variantIds = inventory?.variants.map(({ id }) => id) ?? []
 
-	function create(variants: number[] = [], onSuccess?: () => void) {
-		createInventory.mutate(
-			{ data: { name: `מלאי ${space.name}`, spaceId: space.id, variants } },
-			{ onSuccess },
-		)
-	}
-
 	function setVariants(ids: number[], onSuccess?: () => void) {
 		if (!inventory) {
 			return
@@ -72,32 +57,18 @@ export function useSpaceInventory(space: SpaceDto) {
 		)
 	}
 
-	/** Adds a variant, creating the space's inventory first if it has none. */
-	function addVariant(variantId: number, onSuccess: () => void) {
-		if (isSpaceLoading || isInventoryLoading) {
-			return
-		}
-		if (inventoryId === undefined) {
-			create([variantId], onSuccess)
-		} else {
-			setVariants([...variantIds, variantId], onSuccess)
-		}
-	}
-
 	return {
 		inventory,
-		hasInventory: inventoryId !== undefined,
 		variantIds,
-		isLoading:
-			isSpaceLoading || (inventoryId !== undefined && isInventoryLoading),
-		isPending: createInventory.isPending || updateInventory.isPending,
+		isLoading: isSpaceLoading || isInventoryLoading,
+		isPending: updateInventory.isPending,
 		error:
 			spaceError ??
+			missingInventoryError ??
 			inventoryError ??
-			createInventory.error ??
 			updateInventory.error,
-		create,
-		addVariant,
+		addVariant: (variantId: number, onSuccess: () => void) =>
+			setVariants([...variantIds, variantId], onSuccess),
 		removeVariant: (variantId: number) =>
 			setVariants(variantIds.filter((id) => id !== variantId)),
 	}

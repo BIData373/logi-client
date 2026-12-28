@@ -37,6 +37,7 @@ export function AddToInventoryDialog({
 		id: product.id,
 	})
 	const {
+		inventory,
 		variantIds,
 		isLoading: isInventoryLoading,
 		isPending,
@@ -123,7 +124,7 @@ export function AddToInventoryDialog({
 						ביטול
 					</Button>
 					<Button
-						disabled={variantId === null || isPending}
+						disabled={variantId === null || !inventory || isPending}
 						onClick={handleConfirm}
 					>
 						הוספה
