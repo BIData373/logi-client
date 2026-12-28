@@ -25,12 +25,11 @@ export function SpaceSelect({
 	onSelect,
 }: SpaceSelectProps) {
 	const { data: spaces = [] } = useListSpaces()
-	// Every space, so the current one has a label even when it isn't offered
-	const items = spaces.map(({ urlName, name }) => ({
+	const allSpaces = spaces.map(({ urlName, name }) => ({
 		value: urlName,
 		label: name,
 	}))
-	const options = spaces.filter(({ permissionType }) =>
+	const displayedOptions = spaces.filter(({ permissionType }) =>
 		isPermitted(requiredPermission, permissionType),
 	)
 
@@ -42,12 +41,12 @@ export function SpaceSelect({
 	}
 
 	return (
-		<Select items={items} value={value} onValueChange={handleChange}>
+		<Select items={allSpaces} value={value} onValueChange={handleChange}>
 			<SelectTrigger aria-label="סביבה" className={cn("h-10", className)}>
 				<SelectValue />
 			</SelectTrigger>
 			<SelectContent alignItemWithTrigger={false}>
-				{options.map(({ urlName, name }) => (
+				{displayedOptions.map(({ urlName, name }) => (
 					<SelectItem key={urlName} value={urlName}>
 						{name}
 					</SelectItem>
