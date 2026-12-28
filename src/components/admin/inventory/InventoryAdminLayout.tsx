@@ -5,7 +5,7 @@ import { useMemo, useState } from "react"
 import { getGetProductByIdQueryOptions, useGetAllProducts } from "#/api"
 import type { InventoryDto, SpaceDto, VariantDto } from "#/api/model"
 import { useFuse } from "#/hooks/useFuse"
-import { useCurrentSpace } from "#/hooks/useSpace"
+import { useAppSpace } from "#/hooks/useSpace"
 import { useSpaceInventory } from "#/hooks/useSpaceInventory"
 import { FUSE_THRESHOLD } from "#/utils/fuse-utils"
 import { SearchBar } from "../../logi/SearchBar"
@@ -24,7 +24,7 @@ import { getErrorMessage } from "../errors"
 import { PageHeader } from "../PageHeader"
 
 export default function InventoryAdminLayout() {
-	const space = useCurrentSpace()
+	const space = useAppSpace()
 	return <SpaceInventory space={space} />
 }
 
