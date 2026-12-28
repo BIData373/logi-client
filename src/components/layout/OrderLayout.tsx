@@ -13,7 +13,7 @@ const routeApi = getRouteApi("/$spaceSlug/order/$orderId")
 
 export default function OrderLayout() {
 	const { orderId } = routeApi.useParams()
-	const { space } = useAppSpace()
+	const space = useAppSpace()
 	const { data: order, isError } = useGetOrderById(
 		{ id: orderId },
 		{ query: { retry: false } },

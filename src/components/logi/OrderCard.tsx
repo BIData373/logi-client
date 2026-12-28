@@ -17,7 +17,7 @@ interface OrderCardProps {
 }
 
 export function OrderCard({ order, className }: OrderCardProps) {
-	const { spaceSlug } = useAppSpace()
+	const { urlName: spaceSlug } = useAppSpace()
 
 	return (
 		<Link
