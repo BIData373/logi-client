@@ -1,5 +1,6 @@
 import { Pencil, Trash2 } from "lucide-react"
 import type { CategoryWithImageDto } from "#/api/model"
+import { isBi } from "#/utils/env-utils"
 import { Button } from "../../ui/button"
 import { TableCell, TableRow } from "../../ui/table"
 
@@ -28,24 +29,26 @@ export function CategoryRow({ category, onEdit, onDelete }: CategoryRowProps) {
 				<span className="block text-end">{category.slug}</span>
 			</TableCell>
 			<TableCell>
-				<div className="flex justify-end gap-1">
-					<Button
-						variant="ghost"
-						size="icon-sm"
-						aria-label="עריכה"
-						onClick={() => onEdit(category)}
-					>
-						<Pencil />
-					</Button>
-					<Button
-						variant="destructive-soft"
-						size="icon-sm"
-						aria-label="מחיקה"
-						onClick={() => onDelete(category)}
-					>
-						<Trash2 />
-					</Button>
-				</div>
+				{isBi() && (
+					<div className="flex justify-end gap-1">
+						<Button
+							variant="ghost"
+							size="icon-sm"
+							aria-label="עריכה"
+							onClick={() => onEdit(category)}
+						>
+							<Pencil />
+						</Button>
+						<Button
+							variant="destructive-soft"
+							size="icon-sm"
+							aria-label="מחיקה"
+							onClick={() => onDelete(category)}
+						>
+							<Trash2 />
+						</Button>
+					</div>
+				)}
 			</TableCell>
 		</TableRow>
 	)
