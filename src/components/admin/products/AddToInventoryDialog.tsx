@@ -53,13 +53,16 @@ export function AddToInventoryDialog({
 			: `${name} (${sku})`,
 	}))
 
-	async function handleConfirm() {
-		if (variantId === null) return
-		try {
-			await addVariant(variantId)
+	function handleConfirm() {
+		if (variantId === null) {
+			return
+		}
+		addVariant(variantId, onClose)
+	}
+
+	function handleOpenChange(open: boolean) {
+		if (!open) {
 			onClose()
-		} catch {
-			// shown through `error`
 		}
 	}
 
@@ -99,7 +102,7 @@ export function AddToInventoryDialog({
 	}
 
 	return (
-		<Dialog open onOpenChange={(open) => !open && onClose()}>
+		<Dialog open onOpenChange={handleOpenChange}>
 			<DialogContent className="max-w-md">
 				<DialogHeader className="border-b-0 pb-0">
 					<DialogTitle>הוספה למלאי</DialogTitle>

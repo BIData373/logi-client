@@ -55,27 +55,32 @@ export function useSpaceInventory(space: SpaceDto) {
 
 	const variantIds = inventory?.variants.map(({ id }) => id) ?? []
 
-	function create(variants: number[] = []) {
-		return createInventory.mutateAsync({
-			data: { name: `מלאי ${space.name}`, spaceId: space.id, variants },
-		})
+	function create(variants: number[] = [], onSuccess?: () => void) {
+		createInventory.mutate(
+			{ data: { name: `מלאי ${space.name}`, spaceId: space.id, variants } },
+			{ onSuccess },
+		)
 	}
 
-	function setVariants(ids: number[]) {
-		if (!inventory) return Promise.resolve()
-		return updateInventory.mutateAsync({
-			pathParams: { id: inventory.id },
-			data: { variants: ids },
-		})
+	function setVariants(ids: number[], onSuccess?: () => void) {
+		if (!inventory) {
+			return
+		}
+		updateInventory.mutate(
+			{ pathParams: { id: inventory.id }, data: { variants: ids } },
+			{ onSuccess },
+		)
 	}
 
 	/** Adds a variant, creating the space's inventory first if it has none. */
-	async function addVariant(variantId: number) {
-		if (isSpaceLoading || isInventoryLoading) return
+	function addVariant(variantId: number, onSuccess: () => void) {
+		if (isSpaceLoading || isInventoryLoading) {
+			return
+		}
 		if (inventoryId === undefined) {
-			await create([variantId])
+			create([variantId], onSuccess)
 		} else {
-			await setVariants([...variantIds, variantId])
+			setVariants([...variantIds, variantId], onSuccess)
 		}
 	}
 

@@ -1,13 +1,9 @@
-import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router"
+import { createFileRoute, useNavigate } from "@tanstack/react-router"
 import { CategoryDialog } from "#/components/admin/categories/CategoryDialog"
-import { isBi } from "#/utils/env-utils"
+import { requireBi } from "#/utils/bi-guard"
 
 export const Route = createFileRoute("/admin/$spaceSlug/categories/new")({
-	beforeLoad: ({ params }) => {
-		if (!isBi()) {
-			throw redirect({ to: "/admin/$spaceSlug/categories", params })
-		}
-	},
+	beforeLoad: requireBi("/admin/$spaceSlug/categories"),
 	component: NewCategory,
 })
 

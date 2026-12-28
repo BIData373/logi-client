@@ -1,13 +1,9 @@
-import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router"
+import { createFileRoute, useNavigate } from "@tanstack/react-router"
 import { ProductDialog } from "#/components/admin/products/ProductDialog"
-import { isBi } from "#/utils/env-utils"
+import { requireBi } from "#/utils/bi-guard"
 
 export const Route = createFileRoute("/admin/$spaceSlug/products/$productId/")({
-	beforeLoad: ({ params }) => {
-		if (!isBi()) {
-			throw redirect({ to: "/admin/$spaceSlug/products", params })
-		}
-	},
+	beforeLoad: requireBi("/admin/$spaceSlug/products"),
 	component: EditProduct,
 })
 

@@ -1,16 +1,12 @@
-import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router"
+import { createFileRoute, useNavigate } from "@tanstack/react-router"
 import { useGetAllProducts } from "#/api"
 import { DeleteProductDialog } from "#/components/admin/products/DeleteProductDialog"
-import { isBi } from "#/utils/env-utils"
+import { requireBi } from "#/utils/bi-guard"
 
 export const Route = createFileRoute(
 	"/admin/$spaceSlug/products/$productId/delete",
 )({
-	beforeLoad: ({ params }) => {
-		if (!isBi()) {
-			throw redirect({ to: "/admin/$spaceSlug/products", params })
-		}
-	},
+	beforeLoad: requireBi("/admin/$spaceSlug/products"),
 	component: DeleteProduct,
 })
 
