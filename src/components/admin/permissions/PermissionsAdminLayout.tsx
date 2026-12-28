@@ -4,7 +4,7 @@ import { useGetCurrentUser } from "#/api"
 import type { PermissionType } from "#/api/model"
 import { Badge } from "#/components/ui/badge"
 import { usePermissions } from "#/hooks/usePermissions"
-import { useCurrentSpace } from "#/hooks/useSpace"
+import { useAppSpace } from "#/hooks/useSpace"
 import { Card } from "../../ui/card"
 import { Spinner } from "../../ui/spinner"
 import { Tabs, TabsList, TabsTrigger } from "../../ui/tabs"
@@ -23,7 +23,9 @@ function isPermissionsTab(value: unknown): value is PermissionsTab {
 }
 
 export default function PermissionsAdminLayout() {
-	const { id: spaceId } = useCurrentSpace()
+	const {
+		space: { id: spaceId },
+	} = useAppSpace()
 	const {
 		permissions,
 		isLoading,

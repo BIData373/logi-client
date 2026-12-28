@@ -9,20 +9,9 @@ export function useSpaceBySlug(spaceSlug: string) {
 	return { space, isLoading, error }
 }
 
-// Only for pages under `/admin/$spaceSlug`, which renders them once the space is found
-export function useCurrentSpace() {
-	const { spaceSlug } = useParams({ from: "/admin/$spaceSlug" })
-	const { space } = useSpaceBySlug(spaceSlug)
-
-	if (!space) {
-		throw new Error(`Space "${spaceSlug}" is not loaded`)
-	}
-
-	return space
-}
-
+// Only for pages under `/$spaceSlug` or `/admin/$spaceSlug`, which render them once the space is found
 export function useAppSpace() {
-	const { spaceSlug } = useParams({ from: "/$spaceSlug" })
+	const { spaceSlug = "" } = useParams({ strict: false })
 	const { space } = useSpaceBySlug(spaceSlug)
 
 	if (!space) {
