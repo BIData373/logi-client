@@ -2,6 +2,7 @@ import { Link, useNavigate, useRouter } from "@tanstack/react-router"
 import { cn } from "cn"
 import { LayoutDashboard, Store } from "lucide-react"
 import { PermissionType } from "#/api/model"
+import { isBi } from "#/utils/env-utils"
 import { SpaceSelect } from "../logi/SpaceSelect"
 import { Separator } from "../ui/separator"
 import { ADMIN_NAV_ROUTES } from "./admin-nav-routes"
@@ -13,7 +14,10 @@ interface AdminSidebarProps {
 export function AdminSidebar({ spaceSlug }: AdminSidebarProps) {
 	const { routesById } = useRouter()
 	const navigate = useNavigate()
-	const routesWithMeta = ADMIN_NAV_ROUTES.map(({ to, id }) => ({
+	const allowedRoutes = ADMIN_NAV_ROUTES.filter(
+		({ to }) => to !== "/admin/$spaceSlug/categories" || isBi(),
+	)
+	const routesWithMeta = allowedRoutes.map(({ to, id }) => ({
 		to,
 		...routesById[id].options.staticData,
 	}))

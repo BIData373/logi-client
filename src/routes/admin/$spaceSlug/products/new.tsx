@@ -3,7 +3,7 @@ import { ProductDialog } from "#/components/admin/products/ProductDialog"
 import { requireBi } from "#/utils/bi-guard"
 
 export const Route = createFileRoute("/admin/$spaceSlug/products/new")({
-	beforeLoad: requireBi("/admin/$spaceSlug/products"),
+	beforeLoad: requireBi,
 	component: NewProduct,
 })
 

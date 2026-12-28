@@ -2,7 +2,6 @@ import type { IFuseOptions } from "fuse.js"
 import { useListCategories } from "#/api"
 import type { CategoryWithImageDto } from "#/api/model"
 import { useCategoryActions } from "#/hooks/useCategoryActions"
-import { isBi } from "#/utils/env-utils"
 import { FUSE_THRESHOLD } from "#/utils/fuse-utils"
 import { Card } from "../../ui/card"
 import { AdminListLayout } from "../AdminListLayout"
@@ -29,7 +28,7 @@ export default function CategoriesAdminLayout() {
 			isLoading={isLoading}
 			error={error}
 			fuseOptions={FUSE_OPTIONS}
-			onCreate={isBi() ? openCreateDialog : undefined}
+			onCreate={openCreateDialog}
 			renderTable={(filtered) => (
 				<Card className="min-h-0">
 					<CategoriesTable

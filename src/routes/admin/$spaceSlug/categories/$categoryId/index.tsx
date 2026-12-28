@@ -1,12 +1,10 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router"
 import { useListCategories } from "#/api"
 import { CategoryDialog } from "#/components/admin/categories/CategoryDialog"
-import { requireBi } from "#/utils/bi-guard"
 
 export const Route = createFileRoute(
 	"/admin/$spaceSlug/categories/$categoryId/",
 )({
-	beforeLoad: requireBi("/admin/$spaceSlug/categories"),
 	component: EditCategory,
 })
 

@@ -6,7 +6,7 @@ import { requireBi } from "#/utils/bi-guard"
 export const Route = createFileRoute(
 	"/admin/$spaceSlug/products/$productId/delete",
 )({
-	beforeLoad: requireBi("/admin/$spaceSlug/products"),
+	beforeLoad: requireBi,
 	component: DeleteProduct,
 })
 
