@@ -23,9 +23,7 @@ function isPermissionsTab(value: unknown): value is PermissionsTab {
 }
 
 export default function PermissionsAdminLayout() {
-	const {
-		space: { id: spaceId },
-	} = useAppSpace()
+	const { id: spaceId } = useAppSpace()
 	const {
 		permissions,
 		isLoading,
