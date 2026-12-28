@@ -29,7 +29,7 @@ export function ChangeVariantDrawer({
 	const { changeCartItemVariant, isUpdating, updateError, resetUpdateError } =
 		useCart()
 	const [selectedId, setSelectedId] = useState<number>()
-	const { space } = useAppSpace()
+	const space = useAppSpace()
 
 	const { data: product, isError } = useGetProductById(
 		{ id: cartItem.variant.product.id },

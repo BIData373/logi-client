@@ -14,7 +14,7 @@ interface NavDrawerProps {
 
 export default function NavDrawer({ open, onOpenChange }: NavDrawerProps) {
 	const { routesById } = useRouter()
-	const { spaceSlug } = useAppSpace()
+	const { urlName: spaceSlug } = useAppSpace()
 	const routesWithMeta = useNavRoutes().map(({ to, id }) => ({
 		to,
 		...routesById[id].options.staticData,

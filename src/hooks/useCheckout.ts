@@ -13,7 +13,8 @@ import { useAppSpace } from "#/hooks/useSpace"
 export function useCheckout() {
 	const queryClient = useQueryClient()
 	const navigate = useNavigate()
-	const { space, spaceSlug } = useAppSpace()
+	const space = useAppSpace()
+	const { urlName: spaceSlug } = space
 
 	const { mutate, isPending, error } = useCreateOrder({
 		mutation: {

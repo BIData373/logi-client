@@ -17,5 +17,5 @@ export function useAppSpace() {
 		throw new Error(`Space "${spaceSlug}" is not loaded`)
 	}
 
-	return { space, spaceSlug }
+	return space
 }

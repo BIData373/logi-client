@@ -6,7 +6,7 @@ import { CategoryChip } from "../logi/CategoryChip"
 
 export default function CategoriesLayout() {
 	const navigate = useNavigate()
-	const { spaceSlug } = useAppSpace()
+	const { urlName: spaceSlug } = useAppSpace()
 	const { data: categories = [], isLoading } = useListCategories()
 
 	function handleSelectCategory(category: CategoryWithImageDto) {

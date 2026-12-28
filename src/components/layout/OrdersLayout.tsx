@@ -13,7 +13,7 @@ const tabs = [
 ]
 
 export default function OrdersLayout() {
-	const { space } = useAppSpace()
+	const space = useAppSpace()
 	const [activeTab, setActiveTab] = useState<OrderProgress>(
 		OrderProgress.in_progress,
 	)

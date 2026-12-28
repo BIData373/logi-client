@@ -11,7 +11,7 @@ import { Card, CardTitle } from "../ui/card"
 
 export default function OrderCompletedLayout() {
 	const navigate = useNavigate()
-	const { spaceSlug } = useAppSpace()
+	const { urlName: spaceSlug } = useAppSpace()
 
 	const { orderId } = useParams({
 		from: "/$spaceSlug/order-completed/$orderId",

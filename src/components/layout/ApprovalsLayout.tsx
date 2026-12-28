@@ -16,7 +16,7 @@ import { Badge } from "../ui/badge"
 import { Spinner } from "../ui/spinner"
 
 export default function ApprovalsLayout() {
-	const { space } = useAppSpace()
+	const space = useAppSpace()
 	const { groupBy: groupedBy } = useSearch({
 		from: "/$spaceSlug/_app/approvals",
 	})

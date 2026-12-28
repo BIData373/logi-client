@@ -16,7 +16,7 @@ const routeApi = getRouteApi("/$spaceSlug/products/$productId")
 
 export default function ProductLayout() {
 	const { productId } = routeApi.useParams()
-	const { space } = useAppSpace()
+	const space = useAppSpace()
 	const { data: product, isError } = useGetProductById(
 		{ id: productId },
 		{ spaceId: space.id },

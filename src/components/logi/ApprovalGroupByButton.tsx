@@ -8,7 +8,7 @@ import IconButton from "./IconButton"
 
 export default function ApprovalGroupByButton() {
 	const navigate = useNavigate()
-	const { spaceSlug } = useAppSpace()
+	const { urlName: spaceSlug } = useAppSpace()
 	const { groupBy } = useSearch({ from: "/$spaceSlug/_app/approvals" })
 	const [opened, handlers] = useDisclosure(false)
 

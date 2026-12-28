@@ -16,7 +16,7 @@ interface SpaceSelectProps {
 /** Moves between the spaces the user has joined. */
 export function SpaceSelect({ onChange }: SpaceSelectProps) {
 	const navigate = useNavigate()
-	const { space } = useAppSpace()
+	const space = useAppSpace()
 	const { data: spaces = [] } = useListSpaces()
 	const items = spaces
 		.filter(({ permissionType }) => permissionType)

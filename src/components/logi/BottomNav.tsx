@@ -9,7 +9,7 @@ interface BottomNavProps {
 
 export function BottomNav({ className }: BottomNavProps) {
 	const { routesById } = useRouter()
-	const { spaceSlug } = useAppSpace()
+	const { urlName: spaceSlug } = useAppSpace()
 	const routesWithMeta = useNavRoutes().map(({ to, id }) => ({
 		to,
 		...routesById[id].options.staticData,

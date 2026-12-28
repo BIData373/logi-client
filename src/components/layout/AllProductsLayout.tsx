@@ -18,7 +18,8 @@ const FUSE_OPTIONS = {
 
 export default function AllProductsLayout() {
 	const navigate = useNavigate()
-	const { space, spaceSlug } = useAppSpace()
+	const space = useAppSpace()
+	const { urlName: spaceSlug } = space
 	const { category: activeCategory } = useSearch({
 		from: "/$spaceSlug/_app/",
 	})
