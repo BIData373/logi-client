@@ -42,7 +42,7 @@ function AdminLayout() {
 				<AuthorizationWrapper
 					key={space.id}
 					type={PermissionType.MANAGER}
-					space={space}
+					permission={space.permissionType}
 				>
 					<Outlet />
 				</AuthorizationWrapper>

@@ -1,6 +1,7 @@
-import { Link, useRouter } from "@tanstack/react-router"
+import { Link, useNavigate, useRouter } from "@tanstack/react-router"
 import { cn } from "cn"
 import { Check, LayoutDashboard } from "lucide-react"
+import { useListSpaces } from "#/api"
 import { PermissionType } from "#/api/model"
 import { useAppSpace } from "#/hooks/useSpace"
 import { isPermitted } from "#/utils/permissions"
@@ -18,11 +19,19 @@ export default function NavDrawer({ open, onOpenChange }: NavDrawerProps) {
 	const { routesById } = useRouter()
 	const space = useAppSpace()
 	const { urlName: spaceSlug } = space
+	const navigate = useNavigate()
+	const { data: spaces = [] } = useListSpaces()
+	const joinedSpaces = spaces.filter(({ permissionType }) => permissionType)
 	const isManager = isPermitted(PermissionType.MANAGER, space.permissionType)
 	const routesWithMeta = useNavRoutes().map(({ to, id }) => ({
 		to,
 		...routesById[id].options.staticData,
 	}))
+
+	function handleSpaceSelect(nextSlug: string) {
+		navigate({ to: "/$spaceSlug", params: { spaceSlug: nextSlug } })
+		onOpenChange(false)
+	}
 
 	return (
 		<Drawer swipeDirection="right" open={open} onOpenChange={onOpenChange}>
@@ -34,7 +43,12 @@ export default function NavDrawer({ open, onOpenChange }: NavDrawerProps) {
 						className="size-12 rounded-full border border-border bg-card object-contain"
 					/>
 					<DrawerTitle className="sr-only">תפריט</DrawerTitle>
-					<SpaceSelect onChange={() => onOpenChange(false)} />
+					<SpaceSelect
+						value={space.urlName}
+						spaces={joinedSpaces}
+						className="min-w-0 flex-1"
+						onSelect={handleSpaceSelect}
+					/>
 				</DrawerHeader>
 				<Separator />
 				<nav className="flex flex-col gap-1 p-2">

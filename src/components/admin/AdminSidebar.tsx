@@ -1,9 +1,10 @@
-import { Link, useRouter } from "@tanstack/react-router"
+import { Link, useNavigate, useRouter } from "@tanstack/react-router"
 import { cn } from "cn"
 import { LayoutDashboard, Store } from "lucide-react"
+import { useListSpaces } from "#/api"
+import { SpaceSelect } from "../logi/SpaceSelect"
 import { Separator } from "../ui/separator"
 import { ADMIN_NAV_ROUTES } from "./admin-nav-routes"
-import { SpaceSelect } from "./SpaceSelect"
 
 interface AdminSidebarProps {
 	spaceSlug: string
@@ -11,6 +12,8 @@ interface AdminSidebarProps {
 
 export function AdminSidebar({ spaceSlug }: AdminSidebarProps) {
 	const { routesById } = useRouter()
+	const navigate = useNavigate()
+	const { data: spaces = [] } = useListSpaces()
 	const routesWithMeta = ADMIN_NAV_ROUTES.map(({ to, id }) => ({
 		to,
 		...routesById[id].options.staticData,
@@ -28,7 +31,17 @@ export function AdminSidebar({ spaceSlug }: AdminSidebarProps) {
 				</div>
 			</div>
 			<div className="p-2">
-				<SpaceSelect spaceSlug={spaceSlug} />
+				<SpaceSelect
+					value={spaceSlug}
+					spaces={spaces}
+					className="w-full rounded-md"
+					onSelect={(nextSlug) =>
+						navigate({
+							to: "/admin/$spaceSlug/products",
+							params: { spaceSlug: nextSlug },
+						})
+					}
+				/>
 			</div>
 			<Separator />
 			<nav className="flex flex-1 flex-col gap-1 p-2">

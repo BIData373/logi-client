@@ -1,6 +1,5 @@
-import { useNavigate } from "@tanstack/react-router"
-import { useListSpaces } from "#/api"
-import { useAppSpace } from "#/hooks/useSpace"
+import { cn } from "cn"
+import type { SpaceWithPermissionDto } from "#/api/model"
 import {
 	Select,
 	SelectContent,
@@ -10,35 +9,39 @@ import {
 } from "../ui/select"
 
 interface SpaceSelectProps {
-	onChange?(): void
+	value: string
+	spaces: SpaceWithPermissionDto[]
+	className?: string
+	onSelect(spaceSlug: string): void
 }
 
-/** Moves between the spaces the user has joined. */
-export function SpaceSelect({ onChange }: SpaceSelectProps) {
-	const navigate = useNavigate()
-	const space = useAppSpace()
-	const { data: spaces = [] } = useListSpaces()
-	const items = spaces
-		.filter(({ permissionType }) => permissionType)
-		.map(({ urlName, name }) => ({ value: urlName, label: name }))
+export function SpaceSelect({
+	value,
+	spaces,
+	className,
+	onSelect,
+}: SpaceSelectProps) {
+	const items = spaces.map(({ urlName, name }) => ({
+		value: urlName,
+		label: name,
+	}))
 
 	function handleChange(spaceSlug: string | null) {
-		if (!spaceSlug || spaceSlug === space.urlName) {
+		if (!spaceSlug || spaceSlug === value) {
 			return
 		}
-		navigate({ to: "/$spaceSlug", params: { spaceSlug } })
-		onChange?.()
+		onSelect(spaceSlug)
 	}
 
 	return (
-		<Select items={items} value={space.urlName} onValueChange={handleChange}>
-			<SelectTrigger aria-label="סביבה" className="h-10 min-w-0 flex-1">
+		<Select items={items} value={value} onValueChange={handleChange}>
+			<SelectTrigger aria-label="סביבה" className={cn("h-10", className)}>
 				<SelectValue />
 			</SelectTrigger>
 			<SelectContent alignItemWithTrigger={false}>
-				{items.map(({ value, label }) => (
-					<SelectItem key={value} value={value}>
-						{label}
+				{items.map((item) => (
+					<SelectItem key={item.value} value={item.value}>
+						{item.label}
 					</SelectItem>
 				))}
 			</SelectContent>
