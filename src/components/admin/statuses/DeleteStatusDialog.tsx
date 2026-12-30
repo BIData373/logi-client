@@ -29,7 +29,9 @@ export function DeleteStatusDialog({
 	}
 
 	function handleOpenChange(open: boolean) {
-		if (!open) onClose()
+		if (!open) {
+			onClose()
+		}
 	}
 
 	return (

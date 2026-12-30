@@ -1,13 +1,10 @@
 import { zodResolver } from "@hookform/resolvers/zod"
-import { cn } from "cn"
-import { useState } from "react"
 import { Controller, useForm } from "react-hook-form"
 import { z } from "zod"
 import { useCreateStatus, useUpdateStatus } from "#/api"
 import { OrderProgress, StatusColor, type StatusDto } from "#/api/model"
 import { useInvalidateStatuses } from "#/hooks/useInvalidateStatuses"
 import { useAppSpace } from "#/hooks/useSpace"
-import { STATUS_BAR_CLASSES } from "#/utils/order-status"
 import { Button } from "../../ui/button"
 import {
 	DialogBody,
@@ -25,7 +22,8 @@ import {
 } from "../../ui/select"
 import { getErrorMessage } from "../errors"
 import { Field } from "../Field"
-import { COLOR_ITEMS, PROGRESS_ITEMS } from "./status-labels"
+import { StatusColorSelect } from "./StatusColorSelect"
+import { PROGRESS_ITEMS } from "./status-options"
 
 const schema = z.object({
 	label: z.string().trim().min(1, "שם הסטטוס חובה"),
@@ -44,7 +42,6 @@ interface StatusFormProps {
 export function StatusForm({ status, onDone }: StatusFormProps) {
 	const space = useAppSpace()
 	const invalidateStatuses = useInvalidateStatuses()
-	const [submitError, setSubmitError] = useState<string>()
 
 	const mutationOptions = {
 		mutation: {
@@ -62,7 +59,7 @@ export function StatusForm({ status, onDone }: StatusFormProps) {
 		control,
 		handleSubmit,
 		watch,
-		formState: { errors, isSubmitting },
+		formState: { errors },
 	} = useForm<FormValues>({
 		resolver: zodResolver(schema),
 		defaultValues: {
@@ -74,24 +71,17 @@ export function StatusForm({ status, onDone }: StatusFormProps) {
 	})
 	const canBeDefault = watch("progress") === OrderProgress.in_progress
 
-	async function onSubmit(values: FormValues) {
-		setSubmitError(undefined)
+	function onSubmit(values: FormValues) {
 		const data = { ...values, default: canBeDefault && values.default }
-		try {
-			if (status) {
-				await updateStatus.mutateAsync({
-					pathParams: { id: status.id },
-					data,
-				})
-			} else {
-				await createStatus.mutateAsync({
-					data: { ...data, spaceId: space.id },
-				})
-			}
-		} catch (error) {
-			setSubmitError(getErrorMessage(error))
+		if (status) {
+			updateStatus.mutate({ pathParams: { id: status.id }, data })
+		} else {
+			createStatus.mutate({ data: { ...data, spaceId: space.id } })
 		}
 	}
+
+	const submitError = createStatus.error ?? updateStatus.error
+	const isPending = createStatus.isPending || updateStatus.isPending
 
 	return (
 		<form onSubmit={handleSubmit(onSubmit)} className="flex flex-col">
@@ -107,34 +97,10 @@ export function StatusForm({ status, onDone }: StatusFormProps) {
 						control={control}
 						name="color"
 						render={({ field }) => (
-							<Select
-								items={COLOR_ITEMS}
+							<StatusColorSelect
 								value={field.value}
-								onValueChange={field.onChange}
-							>
-								<SelectTrigger aria-label="צבע" className="h-10 w-full">
-									<span
-										className={cn(
-											"size-3 shrink-0 rounded-full",
-											STATUS_BAR_CLASSES[field.value],
-										)}
-									/>
-									<SelectValue />
-								</SelectTrigger>
-								<SelectContent alignItemWithTrigger={false}>
-									{COLOR_ITEMS.map(({ value, label }) => (
-										<SelectItem key={value} value={value}>
-											<span
-												className={cn(
-													"size-3 shrink-0 rounded-full",
-													STATUS_BAR_CLASSES[value],
-												)}
-											/>
-											{label}
-										</SelectItem>
-									))}
-								</SelectContent>
-							</Select>
+								onChange={field.onChange}
+							/>
 						)}
 					/>
 				</Field>
@@ -178,13 +144,13 @@ export function StatusForm({ status, onDone }: StatusFormProps) {
 			<DialogFooter>
 				{submitError && (
 					<p className="me-auto text-sm text-destructive-strong">
-						{submitError}
+						{getErrorMessage(submitError)}
 					</p>
 				)}
 				<Button type="button" variant="ghost" onClick={onDone}>
 					ביטול
 				</Button>
-				<Button type="submit" disabled={isSubmitting}>
+				<Button type="submit" disabled={isPending}>
 					{status ? "שמירה" : "יצירה"}
 				</Button>
 			</DialogFooter>

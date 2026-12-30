@@ -6,23 +6,47 @@ export const ORDER_PROGRESS_LABELS: Record<OrderProgress, string> = {
 	[OrderProgress.rejected]: "נדחה",
 }
 
-export const STATUS_COLOR_CLASSES: Record<StatusColor, string> = {
-	red: "bg-red-100 text-red-800",
-	orange: "bg-orange-100 text-orange-800",
-	yellow: "bg-yellow-100 text-yellow-800",
-	green: "bg-green-100 text-green-800",
-	blue: "bg-blue-100 text-blue-800",
-	purple: "bg-purple-100 text-purple-800",
-	gray: "bg-gray-100 text-gray-800",
+interface StatusColorConfig {
+	label: string
+	badgeClass: string
+	// solid variant, for marks that hold no text
+	dotClass: string
 }
 
-// Solid variants of the colors above, for marks that hold no text
-export const STATUS_BAR_CLASSES: Record<StatusColor, string> = {
-	red: "bg-red-500",
-	orange: "bg-orange-500",
-	yellow: "bg-yellow-500",
-	green: "bg-green-500",
-	blue: "bg-blue-500",
-	purple: "bg-purple-500",
-	gray: "bg-gray-500",
+export const STATUS_COLORS: Record<StatusColor, StatusColorConfig> = {
+	red: {
+		label: "אדום",
+		badgeClass: "bg-red-100 text-red-800",
+		dotClass: "bg-red-500",
+	},
+	orange: {
+		label: "כתום",
+		badgeClass: "bg-orange-100 text-orange-800",
+		dotClass: "bg-orange-500",
+	},
+	yellow: {
+		label: "צהוב",
+		badgeClass: "bg-yellow-100 text-yellow-800",
+		dotClass: "bg-yellow-500",
+	},
+	green: {
+		label: "ירוק",
+		badgeClass: "bg-green-100 text-green-800",
+		dotClass: "bg-green-500",
+	},
+	blue: {
+		label: "כחול",
+		badgeClass: "bg-blue-100 text-blue-800",
+		dotClass: "bg-blue-500",
+	},
+	purple: {
+		label: "סגול",
+		badgeClass: "bg-purple-100 text-purple-800",
+		dotClass: "bg-purple-500",
+	},
+	gray: {
+		label: "אפור",
+		badgeClass: "bg-gray-100 text-gray-800",
+		dotClass: "bg-gray-500",
+	},
 }

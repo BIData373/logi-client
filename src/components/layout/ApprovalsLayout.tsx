@@ -5,7 +5,7 @@ import { PermissionType } from "#/api/model"
 import { useOrderApproval } from "#/hooks/useOrderApproval"
 import { useAppSpace } from "#/hooks/useSpace"
 import { GROUP_BY_CONFIG } from "#/utils/order-grouping"
-import { STATUS_COLOR_CLASSES } from "#/utils/order-status"
+import { STATUS_COLORS } from "#/utils/order-status"
 import { AuthorizationWrapper } from "#/wrappers/AuthorizationWrapper"
 import { getErrorMessage } from "../admin/errors"
 import { ApprovalItem } from "../logi/ApprovalItem"
@@ -79,7 +79,9 @@ export default function ApprovalsLayout() {
 													groupedBy={groupedBy}
 												/>
 												<Badge
-													className={STATUS_COLOR_CLASSES[item.status.color]}
+													className={
+														STATUS_COLORS[item.status.color].badgeClass
+													}
 												>
 													{item.status.label}
 												</Badge>

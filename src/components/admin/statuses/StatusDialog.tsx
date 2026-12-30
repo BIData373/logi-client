@@ -9,8 +9,14 @@ interface StatusDialogProps {
 }
 
 export function StatusDialog({ status, onClose }: StatusDialogProps) {
+	function handleOpenChange(open: boolean) {
+		if (!open) {
+			onClose()
+		}
+	}
+
 	return (
-		<Dialog open onOpenChange={(open) => !open && onClose()}>
+		<Dialog open onOpenChange={handleOpenChange}>
 			<DialogContent className="max-w-md">
 				<StatusForm status={status} onDone={onClose} />
 			</DialogContent>

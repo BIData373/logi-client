@@ -1,10 +1,9 @@
 import { Check, Pencil, Trash2 } from "lucide-react"
 import type { StatusDto } from "#/api/model"
-import { STATUS_COLOR_CLASSES } from "#/utils/order-status"
+import { ORDER_PROGRESS_LABELS, STATUS_COLORS } from "#/utils/order-status"
 import { Badge } from "../../ui/badge"
 import { Button } from "../../ui/button"
 import { TableCell, TableRow } from "../../ui/table"
-import { PROGRESS_ITEMS } from "./status-labels"
 
 interface StatusRowProps {
 	status: StatusDto
@@ -16,12 +15,12 @@ export function StatusRow({ status, onEdit, onDelete }: StatusRowProps) {
 	return (
 		<TableRow>
 			<TableCell>
-				<Badge className={STATUS_COLOR_CLASSES[status.color]}>
+				<Badge className={STATUS_COLORS[status.color].badgeClass}>
 					{status.label}
 				</Badge>
 			</TableCell>
 			<TableCell className="text-muted-foreground">
-				{PROGRESS_ITEMS.find(({ value }) => value === status.progress)?.label}
+				{ORDER_PROGRESS_LABELS[status.progress]}
 			</TableCell>
 			<TableCell>
 				{status.default && (
