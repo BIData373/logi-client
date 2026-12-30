@@ -11,8 +11,6 @@ interface VariantProduct {
 
 export function useProductsByVariant() {
 	const { data: products = [] } = useGetAllProducts()
-	// A plain object, so react-query's structural sharing keeps it referentially
-	// stable between renders (the search index depends on that)
 	return useQueries({
 		queries: products.map(({ id }) => getGetProductByIdQueryOptions({ id })),
 		combine: (results) => {

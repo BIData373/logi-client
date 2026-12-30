@@ -1,5 +1,4 @@
 import type { IFuseOptions } from "fuse.js"
-import { useMemo } from "react"
 import { useProductsByVariant } from "#/hooks/useProductsByVariant"
 import { useAppSpace } from "#/hooks/useSpace"
 import { useSpaceInventory } from "#/hooks/useSpaceInventory"
@@ -27,15 +26,11 @@ export default function InventoryAdminLayout() {
 	} = useSpaceInventory(space)
 	const productsByVariant = useProductsByVariant()
 
-	const items = useMemo(
-		() =>
-			(inventory?.variants ?? []).map((variant) => ({
-				variant,
-				productName: productsByVariant[variant.id]?.name ?? "",
-				imageUrl: productsByVariant[variant.id]?.imageUrl,
-			})),
-		[inventory?.variants, productsByVariant],
-	)
+	const items = (inventory?.variants ?? []).map((variant) => ({
+		variant,
+		productName: productsByVariant[variant.id]?.name ?? "",
+		imageUrl: productsByVariant[variant.id]?.imageUrl,
+	}))
 
 	return (
 		<AdminListLayout
