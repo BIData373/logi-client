@@ -5,7 +5,7 @@ import { pageTitle } from "#/utils/page-title"
 
 const staticData = { label: "מוצרים", icon: Package }
 
-export const Route = createFileRoute("/admin/products")({
+export const Route = createFileRoute("/admin/$spaceSlug/products")({
 	staticData,
 	component: ProductsAdminLayout,
 	head: () => ({ meta: [{ title: pageTitle(`ניהול ${staticData.label}`) }] }),

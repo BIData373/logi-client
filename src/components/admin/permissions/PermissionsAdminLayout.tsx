@@ -4,10 +4,10 @@ import { useGetCurrentUser } from "#/api"
 import type { PermissionType } from "#/api/model"
 import { Badge } from "#/components/ui/badge"
 import { usePermissions } from "#/hooks/usePermissions"
+import { useAppSpace } from "#/hooks/useSpace"
 import { Card } from "../../ui/card"
 import { Spinner } from "../../ui/spinner"
 import { Tabs, TabsList, TabsTrigger } from "../../ui/tabs"
-import { CURRENT_WORKSPACE_ID } from "../current-user"
 import { getErrorMessage } from "../errors"
 import { PageHeader } from "../PageHeader"
 import { AddPermissionBar } from "./AddPermissionBar"
@@ -23,6 +23,7 @@ function isPermissionsTab(value: unknown): value is PermissionsTab {
 }
 
 export default function PermissionsAdminLayout() {
+	const { id: spaceId } = useAppSpace()
 	const {
 		permissions,
 		isLoading,
@@ -30,7 +31,7 @@ export default function PermissionsAdminLayout() {
 		isPending,
 		grantPermission,
 		revokePermission,
-	} = usePermissions(CURRENT_WORKSPACE_ID)
+	} = usePermissions(spaceId)
 	const { data: currentUser } = useGetCurrentUser()
 	const [activeTab, setActiveTab] = useState<PermissionsTab>(ALL_TAB)
 

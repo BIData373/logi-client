@@ -8,7 +8,7 @@ const ProductParamsSchema = z.object({
 
 type ProductParams = z.infer<typeof ProductParamsSchema>
 
-export const Route = createFileRoute("/admin/products/$productId")({
+export const Route = createFileRoute("/admin/$spaceSlug/products/$productId")({
 	params: {
 		parse: withSchema(ProductParamsSchema),
 		stringify: ({ productId }: ProductParams) => ({

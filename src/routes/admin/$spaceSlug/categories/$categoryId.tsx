@@ -8,7 +8,9 @@ const CategoryParamsSchema = z.object({
 
 type CategoryParams = z.infer<typeof CategoryParamsSchema>
 
-export const Route = createFileRoute("/admin/categories/$categoryId")({
+export const Route = createFileRoute(
+	"/admin/$spaceSlug/categories/$categoryId",
+)({
 	params: {
 		parse: withSchema(CategoryParamsSchema),
 		stringify: ({ categoryId }: CategoryParams) => ({

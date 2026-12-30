@@ -1,6 +1,7 @@
-import { useNavigate } from "@tanstack/react-router"
+import { cn } from "cn"
 import { useListSpaces } from "#/api"
-import { useAppSpace } from "#/hooks/useSpace"
+import type { PermissionType } from "#/api/model"
+import { isPermitted } from "#/utils/permissions"
 import {
 	Select,
 	SelectContent,
@@ -10,35 +11,44 @@ import {
 } from "../ui/select"
 
 interface SpaceSelectProps {
-	onChange?(): void
+	value: string
+	/** Only spaces where the user holds at least this permission are offered */
+	requiredPermission: PermissionType
+	className?: string
+	onSelect(spaceSlug: string): void
 }
 
-/** Moves between the spaces the user has joined. */
-export function SpaceSelect({ onChange }: SpaceSelectProps) {
-	const navigate = useNavigate()
-	const space = useAppSpace()
+export function SpaceSelect({
+	value,
+	requiredPermission,
+	className,
+	onSelect,
+}: SpaceSelectProps) {
 	const { data: spaces = [] } = useListSpaces()
-	const items = spaces
-		.filter(({ permissionType }) => permissionType)
-		.map(({ urlName, name }) => ({ value: urlName, label: name }))
+	const allSpaces = spaces.map(({ urlName, name }) => ({
+		value: urlName,
+		label: name,
+	}))
+	const displayedOptions = spaces.filter(({ permissionType }) =>
+		isPermitted(requiredPermission, permissionType),
+	)
 
 	function handleChange(spaceSlug: string | null) {
-		if (!spaceSlug || spaceSlug === space.urlName) {
+		if (!spaceSlug || spaceSlug === value) {
 			return
 		}
-		navigate({ to: "/$spaceSlug", params: { spaceSlug } })
-		onChange?.()
+		onSelect(spaceSlug)
 	}
 
 	return (
-		<Select items={items} value={space.urlName} onValueChange={handleChange}>
-			<SelectTrigger aria-label="סביבה" className="h-10 min-w-0 flex-1">
+		<Select items={allSpaces} value={value} onValueChange={handleChange}>
+			<SelectTrigger aria-label="סביבה" className={cn("h-10", className)}>
 				<SelectValue />
 			</SelectTrigger>
 			<SelectContent alignItemWithTrigger={false}>
-				{items.map(({ value, label }) => (
-					<SelectItem key={value} value={value}>
-						{label}
+				{displayedOptions.map(({ urlName, name }) => (
+					<SelectItem key={urlName} value={urlName}>
+						{name}
 					</SelectItem>
 				))}
 			</SelectContent>
