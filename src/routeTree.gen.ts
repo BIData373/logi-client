@@ -20,6 +20,7 @@ import { Route as SpaceSlugAppCategoriesRouteImport } from './routes/$spaceSlug/
 import { Route as SpaceSlugAppOrdersRouteImport } from './routes/$spaceSlug/_app/orders'
 import { Route as SpaceSlugAppProfileRouteImport } from './routes/$spaceSlug/_app/profile'
 import { Route as SpaceSlugOrderCompletedOrderIdRouteImport } from './routes/$spaceSlug/order-completed/$orderId'
+import { Route as SpaceSlugOrderOrderIdRouteImport } from './routes/$spaceSlug/order/$orderId'
 import { Route as SpaceSlugProductsProductIdRouteImport } from './routes/$spaceSlug/products/$productId'
 import { Route as AdminSpaceSlugCategoriesRouteImport } from './routes/admin/$spaceSlug/categories'
 import { Route as AdminSpaceSlugInventoryRouteImport } from './routes/admin/$spaceSlug/inventory'
@@ -95,6 +96,11 @@ const SpaceSlugOrderCompletedOrderIdRoute =
     path: '/order-completed/$orderId',
     getParentRoute: () => SpaceSlugRoute,
   } as any)
+const SpaceSlugOrderOrderIdRoute = SpaceSlugOrderOrderIdRouteImport.update({
+  id: '/order/$orderId',
+  path: '/order/$orderId',
+  getParentRoute: () => SpaceSlugRoute,
+} as any)
 const SpaceSlugProductsProductIdRoute =
   SpaceSlugProductsProductIdRouteImport.update({
     id: '/products/$productId',
@@ -217,6 +223,7 @@ export interface FileRoutesByFullPath {
   '/$spaceSlug/orders': typeof SpaceSlugAppOrdersRoute
   '/$spaceSlug/profile': typeof SpaceSlugAppProfileRoute
   '/$spaceSlug/order-completed/$orderId': typeof SpaceSlugOrderCompletedOrderIdRoute
+  '/$spaceSlug/order/$orderId': typeof SpaceSlugOrderOrderIdRoute
   '/$spaceSlug/products/$productId': typeof SpaceSlugProductsProductIdRoute
   '/admin/$spaceSlug/categories': typeof AdminSpaceSlugCategoriesRouteWithChildren
   '/admin/$spaceSlug/inventory': typeof AdminSpaceSlugInventoryRoute
@@ -248,6 +255,7 @@ export interface FileRoutesByTo {
   '/$spaceSlug/orders': typeof SpaceSlugAppOrdersRoute
   '/$spaceSlug/profile': typeof SpaceSlugAppProfileRoute
   '/$spaceSlug/order-completed/$orderId': typeof SpaceSlugOrderCompletedOrderIdRoute
+  '/$spaceSlug/order/$orderId': typeof SpaceSlugOrderOrderIdRoute
   '/$spaceSlug/products/$productId': typeof SpaceSlugProductsProductIdRoute
   '/admin/$spaceSlug/categories': typeof AdminSpaceSlugCategoriesRouteWithChildren
   '/admin/$spaceSlug/inventory': typeof AdminSpaceSlugInventoryRoute
@@ -277,6 +285,7 @@ export interface FileRoutesById {
   '/$spaceSlug/_app/orders': typeof SpaceSlugAppOrdersRoute
   '/$spaceSlug/_app/profile': typeof SpaceSlugAppProfileRoute
   '/$spaceSlug/order-completed/$orderId': typeof SpaceSlugOrderCompletedOrderIdRoute
+  '/$spaceSlug/order/$orderId': typeof SpaceSlugOrderOrderIdRoute
   '/$spaceSlug/products/$productId': typeof SpaceSlugProductsProductIdRoute
   '/admin/$spaceSlug/categories': typeof AdminSpaceSlugCategoriesRouteWithChildren
   '/admin/$spaceSlug/inventory': typeof AdminSpaceSlugInventoryRoute
@@ -310,6 +319,7 @@ export interface FileRouteTypes {
     | '/$spaceSlug/orders'
     | '/$spaceSlug/profile'
     | '/$spaceSlug/order-completed/$orderId'
+    | '/$spaceSlug/order/$orderId'
     | '/$spaceSlug/products/$productId'
     | '/admin/$spaceSlug/categories'
     | '/admin/$spaceSlug/inventory'
@@ -341,6 +351,7 @@ export interface FileRouteTypes {
     | '/$spaceSlug/orders'
     | '/$spaceSlug/profile'
     | '/$spaceSlug/order-completed/$orderId'
+    | '/$spaceSlug/order/$orderId'
     | '/$spaceSlug/products/$productId'
     | '/admin/$spaceSlug/categories'
     | '/admin/$spaceSlug/inventory'
@@ -369,6 +380,7 @@ export interface FileRouteTypes {
     | '/$spaceSlug/_app/orders'
     | '/$spaceSlug/_app/profile'
     | '/$spaceSlug/order-completed/$orderId'
+    | '/$spaceSlug/order/$orderId'
     | '/$spaceSlug/products/$productId'
     | '/admin/$spaceSlug/categories'
     | '/admin/$spaceSlug/inventory'
@@ -474,6 +486,13 @@ declare module '@tanstack/react-router' {
       path: '/order-completed/$orderId'
       fullPath: '/$spaceSlug/order-completed/$orderId'
       preLoaderRoute: typeof SpaceSlugOrderCompletedOrderIdRouteImport
+      parentRoute: typeof SpaceSlugRoute
+    }
+    '/$spaceSlug/order/$orderId': {
+      id: '/$spaceSlug/order/$orderId'
+      path: '/order/$orderId'
+      fullPath: '/$spaceSlug/order/$orderId'
+      preLoaderRoute: typeof SpaceSlugOrderOrderIdRouteImport
       parentRoute: typeof SpaceSlugRoute
     }
     '/$spaceSlug/products/$productId': {
@@ -636,6 +655,7 @@ interface SpaceSlugRouteChildren {
   SpaceSlugAppRoute: typeof SpaceSlugAppRouteWithChildren
   SpaceSlugCartRoute: typeof SpaceSlugCartRoute
   SpaceSlugOrderCompletedOrderIdRoute: typeof SpaceSlugOrderCompletedOrderIdRoute
+  SpaceSlugOrderOrderIdRoute: typeof SpaceSlugOrderOrderIdRoute
   SpaceSlugProductsProductIdRoute: typeof SpaceSlugProductsProductIdRoute
 }
 
@@ -643,6 +663,7 @@ const SpaceSlugRouteChildren: SpaceSlugRouteChildren = {
   SpaceSlugAppRoute: SpaceSlugAppRouteWithChildren,
   SpaceSlugCartRoute: SpaceSlugCartRoute,
   SpaceSlugOrderCompletedOrderIdRoute: SpaceSlugOrderCompletedOrderIdRoute,
+  SpaceSlugOrderOrderIdRoute: SpaceSlugOrderOrderIdRoute,
   SpaceSlugProductsProductIdRoute: SpaceSlugProductsProductIdRoute,
 }
 

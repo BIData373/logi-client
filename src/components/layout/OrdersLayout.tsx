@@ -19,9 +19,7 @@ export default function OrdersLayout() {
 	)
 
 	const { data: orders = [], error } = useListMyOrders({ spaceId: space.id })
-	const orderItems = orders
-		.flatMap((order) => order.orderItems)
-		.filter((item) => item.status.progress === activeTab)
+	const visibleOrders = orders.filter((order) => order.status === activeTab)
 
 	return (
 		<div className="flex flex-col gap-4 p-4">
@@ -43,8 +41,8 @@ export default function OrdersLayout() {
 				</p>
 			)}
 			<div className="flex flex-col gap-2">
-				{orderItems.map((orderItem) => (
-					<OrderCard item={orderItem} key={orderItem.id} />
+				{visibleOrders.map((order) => (
+					<OrderCard order={order} key={order.id} />
 				))}
 			</div>
 		</div>
