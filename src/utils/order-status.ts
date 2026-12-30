@@ -9,7 +9,6 @@ export const ORDER_PROGRESS_LABELS: Record<OrderProgress, string> = {
 interface StatusColorConfig {
 	label: string
 	badgeClass: string
-	// solid variant, for marks that hold no text
 	dotClass: string
 }
 
