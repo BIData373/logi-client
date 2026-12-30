@@ -138,7 +138,7 @@ export function StatusForm({ status, onDone }: StatusFormProps) {
 						disabled={status?.default || !canBeDefault}
 						{...register("default")}
 					/>
-					ברירת מחדל לפריטים חדשים
+					ברירת מחדל להזמנות חדשות
 				</label>
 			</DialogBody>
 			<DialogFooter>
