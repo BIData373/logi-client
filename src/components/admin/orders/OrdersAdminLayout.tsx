@@ -44,6 +44,34 @@ export default function OrdersAdminLayout() {
 	)
 	const [openOrderIds, setOpenOrderIds] = useState<number[]>([])
 
+	function renderAccordion(visibleOrders: OrderDto[]) {
+		if (visibleOrders.length === 0) {
+			return (
+				<p className="p-12 text-center text-muted-foreground">
+					לא נמצאו הזמנות
+				</p>
+			)
+		}
+		return (
+			<Accordion
+				multiple
+				className="gap-3"
+				value={openOrderIds}
+				onValueChange={setOpenOrderIds}
+			>
+				{visibleOrders.map((order) => (
+					<AdminOrderCard
+						key={order.id}
+						order={order}
+						statuses={statuses}
+						disabled={isPending}
+						onStatusChange={updateStatus}
+					/>
+				))}
+			</Accordion>
+		)
+	}
+
 	function renderOrders(matchingOrders: OrderDto[]) {
 		const visibleOrders = matchingOrders.filter(
 			(order) => order.status === activeTab,
@@ -59,10 +87,7 @@ export default function OrdersAdminLayout() {
 					</p>
 				)}
 
-				<Tabs
-					value={activeTab}
-					onValueChange={(tab) => setActiveTab(tab as OrderProgress)}
-				>
+				<Tabs value={activeTab} onValueChange={setActiveTab}>
 					<TabsList className="w-fit">
 						{TABS.map((tab) => (
 							<TabsTrigger key={tab} value={tab}>
@@ -74,28 +99,7 @@ export default function OrdersAdminLayout() {
 				</Tabs>
 
 				<div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
-					{visibleOrders.length === 0 ? (
-						<p className="p-12 text-center text-muted-foreground">
-							לא נמצאו הזמנות
-						</p>
-					) : (
-						<Accordion
-							multiple
-							className="gap-3"
-							value={openOrderIds}
-							onValueChange={setOpenOrderIds}
-						>
-							{visibleOrders.map((order) => (
-								<AdminOrderCard
-									key={order.id}
-									order={order}
-									statuses={statuses}
-									disabled={isPending}
-									onStatusChange={updateStatus}
-								/>
-							))}
-						</Accordion>
-					)}
+					{renderAccordion(visibleOrders)}
 				</div>
 			</div>
 		)
