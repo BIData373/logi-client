@@ -3,8 +3,10 @@ import { useEffect } from "react"
 import type { VariantDto } from "#/api/model"
 
 export function useSelectedVariant(variants: VariantDto[] = []) {
-	const navigate = useNavigate({ from: "/products/$productId" })
-	const { variant: variantId } = useSearch({ from: "/products/$productId" })
+	const navigate = useNavigate({ from: "/$spaceSlug/products/$productId" })
+	const { variant: variantId } = useSearch({
+		from: "/$spaceSlug/products/$productId",
+	})
 
 	const selectedVariant =
 		// biome-ignore lint/style/noNonNullAssertion: there is never a product without any variants

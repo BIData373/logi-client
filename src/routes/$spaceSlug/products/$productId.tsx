@@ -13,11 +13,13 @@ const ProductSearchParamsSchema = z.object({
 	variant: z.number().int().positive().optional(),
 })
 
-export const Route = createFileRoute("/products/$productId")({
+export const Route = createFileRoute("/$spaceSlug/products/$productId")({
 	component: ProductLayout,
 	params: {
 		parse: withSchema(ProductParamsSchema),
-		stringify: ({ productId }: ProductParams) => ({ productId: String(productId) }),
+		stringify: ({ productId }: ProductParams) => ({
+			productId: String(productId),
+		}),
 	},
 	validateSearch: ProductSearchParamsSchema,
 	head: () => ({

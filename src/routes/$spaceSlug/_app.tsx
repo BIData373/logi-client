@@ -12,12 +12,13 @@ import { Header } from "#/components/logi/Header"
 import IconButton from "#/components/logi/IconButton"
 import NavDrawer from "#/components/logi/NavDrawer"
 
-export const Route = createFileRoute("/_app")({
+export const Route = createFileRoute("/$spaceSlug/_app")({
 	component: AppLayout,
 })
 
 function AppLayout() {
 	const navigate = useNavigate()
+	const { spaceSlug } = Route.useParams()
 
 	const title = useMatches({
 		select: (matches) =>
@@ -33,7 +34,8 @@ function AppLayout() {
 
 	function handleOpenCart() {
 		navigate({
-			to: `/cart`,
+			to: "/$spaceSlug/cart",
+			params: { spaceSlug },
 		})
 	}
 

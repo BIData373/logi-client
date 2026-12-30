@@ -9,20 +9,22 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as AppRouteImport } from './routes/_app'
+import { Route as IndexRouteImport } from './routes/index'
+import { Route as SpaceSlugRouteImport } from './routes/$spaceSlug'
 import { Route as AdminRouteImport } from './routes/admin'
-import { Route as CartRouteImport } from './routes/cart'
-import { Route as AppAllProductsRouteImport } from './routes/_app/_all-products'
-import { Route as AppApprovalsRouteImport } from './routes/_app/approvals'
-import { Route as AppCategoriesRouteImport } from './routes/_app/categories'
-import { Route as AppOrdersRouteImport } from './routes/_app/orders'
-import { Route as AppProfileRouteImport } from './routes/_app/profile'
+import { Route as SpaceSlugAppRouteImport } from './routes/$spaceSlug/_app'
+import { Route as SpaceSlugCartRouteImport } from './routes/$spaceSlug/cart'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminCategoriesRouteImport } from './routes/admin/categories'
 import { Route as AdminPermissionsRouteImport } from './routes/admin/permissions'
 import { Route as AdminProductsRouteImport } from './routes/admin/products'
-import { Route as OrderCompletedOrderIdRouteImport } from './routes/order-completed/$orderId'
-import { Route as ProductsProductIdRouteImport } from './routes/products/$productId'
+import { Route as SpaceSlugAppIndexRouteImport } from './routes/$spaceSlug/_app/index'
+import { Route as SpaceSlugAppApprovalsRouteImport } from './routes/$spaceSlug/_app/approvals'
+import { Route as SpaceSlugAppCategoriesRouteImport } from './routes/$spaceSlug/_app/categories'
+import { Route as SpaceSlugAppOrdersRouteImport } from './routes/$spaceSlug/_app/orders'
+import { Route as SpaceSlugAppProfileRouteImport } from './routes/$spaceSlug/_app/profile'
+import { Route as SpaceSlugOrderCompletedOrderIdRouteImport } from './routes/$spaceSlug/order-completed/$orderId'
+import { Route as SpaceSlugProductsProductIdRouteImport } from './routes/$spaceSlug/products/$productId'
 import { Route as AdminCategoriesCategoryIdRouteImport } from './routes/admin/categories/$categoryId'
 import { Route as AdminCategoriesNewRouteImport } from './routes/admin/categories/new'
 import { Route as AdminProductsProductIdRouteImport } from './routes/admin/products/$productId'
@@ -32,8 +34,14 @@ import { Route as AdminCategoriesCategoryIdDeleteRouteImport } from './routes/ad
 import { Route as AdminProductsProductIdIndexRouteImport } from './routes/admin/products/$productId/index'
 import { Route as AdminProductsProductIdDeleteRouteImport } from './routes/admin/products/$productId/delete'
 
-const AppRoute = AppRouteImport.update({
-  id: '/_app',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SpaceSlugRoute = SpaceSlugRouteImport.update({
+  id: '/$spaceSlug',
+  path: '/$spaceSlug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminRoute = AdminRouteImport.update({
@@ -41,34 +49,14 @@ const AdminRoute = AdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CartRoute = CartRouteImport.update({
+const SpaceSlugAppRoute = SpaceSlugAppRouteImport.update({
+  id: '/_app',
+  getParentRoute: () => SpaceSlugRoute,
+} as any)
+const SpaceSlugCartRoute = SpaceSlugCartRouteImport.update({
   id: '/cart',
   path: '/cart',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AppAllProductsRoute = AppAllProductsRouteImport.update({
-  id: '/_all-products',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppApprovalsRoute = AppApprovalsRouteImport.update({
-  id: '/approvals',
-  path: '/approvals',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppCategoriesRoute = AppCategoriesRouteImport.update({
-  id: '/categories',
-  path: '/categories',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppOrdersRoute = AppOrdersRouteImport.update({
-  id: '/orders',
-  path: '/orders',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppProfileRoute = AppProfileRouteImport.update({
-  id: '/profile',
-  path: '/profile',
-  getParentRoute: () => AppRoute,
+  getParentRoute: () => SpaceSlugRoute,
 } as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
   id: '/',
@@ -90,16 +78,43 @@ const AdminProductsRoute = AdminProductsRouteImport.update({
   path: '/products',
   getParentRoute: () => AdminRoute,
 } as any)
-const OrderCompletedOrderIdRoute = OrderCompletedOrderIdRouteImport.update({
-  id: '/order-completed/$orderId',
-  path: '/order-completed/$orderId',
-  getParentRoute: () => rootRouteImport,
+const SpaceSlugAppIndexRoute = SpaceSlugAppIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => SpaceSlugAppRoute,
 } as any)
-const ProductsProductIdRoute = ProductsProductIdRouteImport.update({
-  id: '/products/$productId',
-  path: '/products/$productId',
-  getParentRoute: () => rootRouteImport,
+const SpaceSlugAppApprovalsRoute = SpaceSlugAppApprovalsRouteImport.update({
+  id: '/approvals',
+  path: '/approvals',
+  getParentRoute: () => SpaceSlugAppRoute,
 } as any)
+const SpaceSlugAppCategoriesRoute = SpaceSlugAppCategoriesRouteImport.update({
+  id: '/categories',
+  path: '/categories',
+  getParentRoute: () => SpaceSlugAppRoute,
+} as any)
+const SpaceSlugAppOrdersRoute = SpaceSlugAppOrdersRouteImport.update({
+  id: '/orders',
+  path: '/orders',
+  getParentRoute: () => SpaceSlugAppRoute,
+} as any)
+const SpaceSlugAppProfileRoute = SpaceSlugAppProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => SpaceSlugAppRoute,
+} as any)
+const SpaceSlugOrderCompletedOrderIdRoute =
+  SpaceSlugOrderCompletedOrderIdRouteImport.update({
+    id: '/order-completed/$orderId',
+    path: '/order-completed/$orderId',
+    getParentRoute: () => SpaceSlugRoute,
+  } as any)
+const SpaceSlugProductsProductIdRoute =
+  SpaceSlugProductsProductIdRouteImport.update({
+    id: '/products/$productId',
+    path: '/products/$productId',
+    getParentRoute: () => SpaceSlugRoute,
+  } as any)
 const AdminCategoriesCategoryIdRoute =
   AdminCategoriesCategoryIdRouteImport.update({
     id: '/$categoryId',
@@ -147,41 +162,44 @@ const AdminProductsProductIdDeleteRoute =
   } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof AppAllProductsRoute
+  '/': typeof IndexRoute
+  '/$spaceSlug': typeof SpaceSlugRouteWithChildren
   '/admin': typeof AdminRouteWithChildren
-  '/cart': typeof CartRoute
-  '/approvals': typeof AppApprovalsRoute
-  '/categories': typeof AppCategoriesRoute
-  '/orders': typeof AppOrdersRoute
-  '/profile': typeof AppProfileRoute
+  '/$spaceSlug/cart': typeof SpaceSlugCartRoute
   '/admin/categories': typeof AdminCategoriesRouteWithChildren
   '/admin/permissions': typeof AdminPermissionsRoute
   '/admin/products': typeof AdminProductsRouteWithChildren
-  '/order-completed/$orderId': typeof OrderCompletedOrderIdRoute
-  '/products/$productId': typeof ProductsProductIdRoute
   '/admin/': typeof AdminIndexRoute
+  '/$spaceSlug/approvals': typeof SpaceSlugAppApprovalsRoute
+  '/$spaceSlug/categories': typeof SpaceSlugAppCategoriesRoute
+  '/$spaceSlug/orders': typeof SpaceSlugAppOrdersRoute
+  '/$spaceSlug/profile': typeof SpaceSlugAppProfileRoute
+  '/$spaceSlug/order-completed/$orderId': typeof SpaceSlugOrderCompletedOrderIdRoute
+  '/$spaceSlug/products/$productId': typeof SpaceSlugProductsProductIdRoute
   '/admin/categories/$categoryId': typeof AdminCategoriesCategoryIdRouteWithChildren
   '/admin/categories/new': typeof AdminCategoriesNewRoute
   '/admin/products/$productId': typeof AdminProductsProductIdRouteWithChildren
   '/admin/products/new': typeof AdminProductsNewRoute
+  '/$spaceSlug/': typeof SpaceSlugAppIndexRoute
   '/admin/categories/$categoryId/delete': typeof AdminCategoriesCategoryIdDeleteRoute
   '/admin/products/$productId/delete': typeof AdminProductsProductIdDeleteRoute
   '/admin/categories/$categoryId/': typeof AdminCategoriesCategoryIdIndexRoute
   '/admin/products/$productId/': typeof AdminProductsProductIdIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof AppAllProductsRoute
-  '/cart': typeof CartRoute
-  '/approvals': typeof AppApprovalsRoute
-  '/categories': typeof AppCategoriesRoute
-  '/orders': typeof AppOrdersRoute
-  '/profile': typeof AppProfileRoute
+  '/': typeof IndexRoute
+  '/$spaceSlug': typeof SpaceSlugAppIndexRoute
+  '/$spaceSlug/cart': typeof SpaceSlugCartRoute
   '/admin/categories': typeof AdminCategoriesRouteWithChildren
   '/admin/permissions': typeof AdminPermissionsRoute
   '/admin/products': typeof AdminProductsRouteWithChildren
-  '/order-completed/$orderId': typeof OrderCompletedOrderIdRoute
-  '/products/$productId': typeof ProductsProductIdRoute
   '/admin': typeof AdminIndexRoute
+  '/$spaceSlug/approvals': typeof SpaceSlugAppApprovalsRoute
+  '/$spaceSlug/categories': typeof SpaceSlugAppCategoriesRoute
+  '/$spaceSlug/orders': typeof SpaceSlugAppOrdersRoute
+  '/$spaceSlug/profile': typeof SpaceSlugAppProfileRoute
+  '/$spaceSlug/order-completed/$orderId': typeof SpaceSlugOrderCompletedOrderIdRoute
+  '/$spaceSlug/products/$productId': typeof SpaceSlugProductsProductIdRoute
   '/admin/categories/new': typeof AdminCategoriesNewRoute
   '/admin/products/new': typeof AdminProductsNewRoute
   '/admin/categories/$categoryId/delete': typeof AdminCategoriesCategoryIdDeleteRoute
@@ -191,24 +209,26 @@ export interface FileRoutesByTo {
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/_app': typeof AppRouteWithChildren
+  '/': typeof IndexRoute
+  '/$spaceSlug': typeof SpaceSlugRouteWithChildren
   '/admin': typeof AdminRouteWithChildren
-  '/cart': typeof CartRoute
-  '/_app/_all-products': typeof AppAllProductsRoute
-  '/_app/approvals': typeof AppApprovalsRoute
-  '/_app/categories': typeof AppCategoriesRoute
-  '/_app/orders': typeof AppOrdersRoute
-  '/_app/profile': typeof AppProfileRoute
+  '/$spaceSlug/_app': typeof SpaceSlugAppRouteWithChildren
+  '/$spaceSlug/cart': typeof SpaceSlugCartRoute
   '/admin/categories': typeof AdminCategoriesRouteWithChildren
   '/admin/permissions': typeof AdminPermissionsRoute
   '/admin/products': typeof AdminProductsRouteWithChildren
-  '/order-completed/$orderId': typeof OrderCompletedOrderIdRoute
-  '/products/$productId': typeof ProductsProductIdRoute
   '/admin/': typeof AdminIndexRoute
+  '/$spaceSlug/_app/approvals': typeof SpaceSlugAppApprovalsRoute
+  '/$spaceSlug/_app/categories': typeof SpaceSlugAppCategoriesRoute
+  '/$spaceSlug/_app/orders': typeof SpaceSlugAppOrdersRoute
+  '/$spaceSlug/_app/profile': typeof SpaceSlugAppProfileRoute
+  '/$spaceSlug/order-completed/$orderId': typeof SpaceSlugOrderCompletedOrderIdRoute
+  '/$spaceSlug/products/$productId': typeof SpaceSlugProductsProductIdRoute
   '/admin/categories/$categoryId': typeof AdminCategoriesCategoryIdRouteWithChildren
   '/admin/categories/new': typeof AdminCategoriesNewRoute
   '/admin/products/$productId': typeof AdminProductsProductIdRouteWithChildren
   '/admin/products/new': typeof AdminProductsNewRoute
+  '/$spaceSlug/_app/': typeof SpaceSlugAppIndexRoute
   '/admin/categories/$categoryId/delete': typeof AdminCategoriesCategoryIdDeleteRoute
   '/admin/products/$productId/delete': typeof AdminProductsProductIdDeleteRoute
   '/admin/categories/$categoryId/': typeof AdminCategoriesCategoryIdIndexRoute
@@ -218,22 +238,24 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/$spaceSlug'
     | '/admin'
-    | '/cart'
-    | '/approvals'
-    | '/categories'
-    | '/orders'
-    | '/profile'
+    | '/$spaceSlug/cart'
     | '/admin/categories'
     | '/admin/permissions'
     | '/admin/products'
-    | '/order-completed/$orderId'
-    | '/products/$productId'
     | '/admin/'
+    | '/$spaceSlug/approvals'
+    | '/$spaceSlug/categories'
+    | '/$spaceSlug/orders'
+    | '/$spaceSlug/profile'
+    | '/$spaceSlug/order-completed/$orderId'
+    | '/$spaceSlug/products/$productId'
     | '/admin/categories/$categoryId'
     | '/admin/categories/new'
     | '/admin/products/$productId'
     | '/admin/products/new'
+    | '/$spaceSlug/'
     | '/admin/categories/$categoryId/delete'
     | '/admin/products/$productId/delete'
     | '/admin/categories/$categoryId/'
@@ -241,17 +263,18 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/cart'
-    | '/approvals'
-    | '/categories'
-    | '/orders'
-    | '/profile'
+    | '/$spaceSlug'
+    | '/$spaceSlug/cart'
     | '/admin/categories'
     | '/admin/permissions'
     | '/admin/products'
-    | '/order-completed/$orderId'
-    | '/products/$productId'
     | '/admin'
+    | '/$spaceSlug/approvals'
+    | '/$spaceSlug/categories'
+    | '/$spaceSlug/orders'
+    | '/$spaceSlug/profile'
+    | '/$spaceSlug/order-completed/$orderId'
+    | '/$spaceSlug/products/$productId'
     | '/admin/categories/new'
     | '/admin/products/new'
     | '/admin/categories/$categoryId/delete'
@@ -260,24 +283,26 @@ export interface FileRouteTypes {
     | '/admin/products/$productId'
   id:
     | '__root__'
-    | '/_app'
+    | '/'
+    | '/$spaceSlug'
     | '/admin'
-    | '/cart'
-    | '/_app/_all-products'
-    | '/_app/approvals'
-    | '/_app/categories'
-    | '/_app/orders'
-    | '/_app/profile'
+    | '/$spaceSlug/_app'
+    | '/$spaceSlug/cart'
     | '/admin/categories'
     | '/admin/permissions'
     | '/admin/products'
-    | '/order-completed/$orderId'
-    | '/products/$productId'
     | '/admin/'
+    | '/$spaceSlug/_app/approvals'
+    | '/$spaceSlug/_app/categories'
+    | '/$spaceSlug/_app/orders'
+    | '/$spaceSlug/_app/profile'
+    | '/$spaceSlug/order-completed/$orderId'
+    | '/$spaceSlug/products/$productId'
     | '/admin/categories/$categoryId'
     | '/admin/categories/new'
     | '/admin/products/$productId'
     | '/admin/products/new'
+    | '/$spaceSlug/_app/'
     | '/admin/categories/$categoryId/delete'
     | '/admin/products/$productId/delete'
     | '/admin/categories/$categoryId/'
@@ -285,20 +310,25 @@ export interface FileRouteTypes {
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  AppRoute: typeof AppRouteWithChildren
+  IndexRoute: typeof IndexRoute
+  SpaceSlugRoute: typeof SpaceSlugRouteWithChildren
   AdminRoute: typeof AdminRouteWithChildren
-  CartRoute: typeof CartRoute
-  OrderCompletedOrderIdRoute: typeof OrderCompletedOrderIdRoute
-  ProductsProductIdRoute: typeof ProductsProductIdRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/_app': {
-      id: '/_app'
-      path: ''
+    '/': {
+      id: '/'
+      path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof AppRouteImport
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$spaceSlug': {
+      id: '/$spaceSlug'
+      path: '/$spaceSlug'
+      fullPath: '/$spaceSlug'
+      preLoaderRoute: typeof SpaceSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin': {
@@ -308,47 +338,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/cart': {
-      id: '/cart'
-      path: '/cart'
-      fullPath: '/cart'
-      preLoaderRoute: typeof CartRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_app/_all-products': {
-      id: '/_app/_all-products'
+    '/$spaceSlug/_app': {
+      id: '/$spaceSlug/_app'
       path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof AppAllProductsRouteImport
-      parentRoute: typeof AppRoute
+      fullPath: '/$spaceSlug'
+      preLoaderRoute: typeof SpaceSlugAppRouteImport
+      parentRoute: typeof SpaceSlugRoute
     }
-    '/_app/approvals': {
-      id: '/_app/approvals'
-      path: '/approvals'
-      fullPath: '/approvals'
-      preLoaderRoute: typeof AppApprovalsRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/categories': {
-      id: '/_app/categories'
-      path: '/categories'
-      fullPath: '/categories'
-      preLoaderRoute: typeof AppCategoriesRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/orders': {
-      id: '/_app/orders'
-      path: '/orders'
-      fullPath: '/orders'
-      preLoaderRoute: typeof AppOrdersRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/_app/profile': {
-      id: '/_app/profile'
-      path: '/profile'
-      fullPath: '/profile'
-      preLoaderRoute: typeof AppProfileRouteImport
-      parentRoute: typeof AppRoute
+    '/$spaceSlug/cart': {
+      id: '/$spaceSlug/cart'
+      path: '/cart'
+      fullPath: '/$spaceSlug/cart'
+      preLoaderRoute: typeof SpaceSlugCartRouteImport
+      parentRoute: typeof SpaceSlugRoute
     }
     '/admin/': {
       id: '/admin/'
@@ -378,19 +380,54 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminProductsRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/order-completed/$orderId': {
-      id: '/order-completed/$orderId'
-      path: '/order-completed/$orderId'
-      fullPath: '/order-completed/$orderId'
-      preLoaderRoute: typeof OrderCompletedOrderIdRouteImport
-      parentRoute: typeof rootRouteImport
+    '/$spaceSlug/_app/': {
+      id: '/$spaceSlug/_app/'
+      path: '/'
+      fullPath: '/$spaceSlug/'
+      preLoaderRoute: typeof SpaceSlugAppIndexRouteImport
+      parentRoute: typeof SpaceSlugAppRoute
     }
-    '/products/$productId': {
-      id: '/products/$productId'
+    '/$spaceSlug/_app/approvals': {
+      id: '/$spaceSlug/_app/approvals'
+      path: '/approvals'
+      fullPath: '/$spaceSlug/approvals'
+      preLoaderRoute: typeof SpaceSlugAppApprovalsRouteImport
+      parentRoute: typeof SpaceSlugAppRoute
+    }
+    '/$spaceSlug/_app/categories': {
+      id: '/$spaceSlug/_app/categories'
+      path: '/categories'
+      fullPath: '/$spaceSlug/categories'
+      preLoaderRoute: typeof SpaceSlugAppCategoriesRouteImport
+      parentRoute: typeof SpaceSlugAppRoute
+    }
+    '/$spaceSlug/_app/orders': {
+      id: '/$spaceSlug/_app/orders'
+      path: '/orders'
+      fullPath: '/$spaceSlug/orders'
+      preLoaderRoute: typeof SpaceSlugAppOrdersRouteImport
+      parentRoute: typeof SpaceSlugAppRoute
+    }
+    '/$spaceSlug/_app/profile': {
+      id: '/$spaceSlug/_app/profile'
+      path: '/profile'
+      fullPath: '/$spaceSlug/profile'
+      preLoaderRoute: typeof SpaceSlugAppProfileRouteImport
+      parentRoute: typeof SpaceSlugAppRoute
+    }
+    '/$spaceSlug/order-completed/$orderId': {
+      id: '/$spaceSlug/order-completed/$orderId'
+      path: '/order-completed/$orderId'
+      fullPath: '/$spaceSlug/order-completed/$orderId'
+      preLoaderRoute: typeof SpaceSlugOrderCompletedOrderIdRouteImport
+      parentRoute: typeof SpaceSlugRoute
+    }
+    '/$spaceSlug/products/$productId': {
+      id: '/$spaceSlug/products/$productId'
       path: '/products/$productId'
-      fullPath: '/products/$productId'
-      preLoaderRoute: typeof ProductsProductIdRouteImport
-      parentRoute: typeof rootRouteImport
+      fullPath: '/$spaceSlug/products/$productId'
+      preLoaderRoute: typeof SpaceSlugProductsProductIdRouteImport
+      parentRoute: typeof SpaceSlugRoute
     }
     '/admin/categories/$categoryId': {
       id: '/admin/categories/$categoryId'
@@ -451,23 +488,43 @@ declare module '@tanstack/react-router' {
   }
 }
 
-interface AppRouteChildren {
-  AppAllProductsRoute: typeof AppAllProductsRoute
-  AppApprovalsRoute: typeof AppApprovalsRoute
-  AppCategoriesRoute: typeof AppCategoriesRoute
-  AppOrdersRoute: typeof AppOrdersRoute
-  AppProfileRoute: typeof AppProfileRoute
+interface SpaceSlugAppRouteChildren {
+  SpaceSlugAppApprovalsRoute: typeof SpaceSlugAppApprovalsRoute
+  SpaceSlugAppCategoriesRoute: typeof SpaceSlugAppCategoriesRoute
+  SpaceSlugAppOrdersRoute: typeof SpaceSlugAppOrdersRoute
+  SpaceSlugAppProfileRoute: typeof SpaceSlugAppProfileRoute
+  SpaceSlugAppIndexRoute: typeof SpaceSlugAppIndexRoute
 }
 
-const AppRouteChildren: AppRouteChildren = {
-  AppAllProductsRoute: AppAllProductsRoute,
-  AppApprovalsRoute: AppApprovalsRoute,
-  AppCategoriesRoute: AppCategoriesRoute,
-  AppOrdersRoute: AppOrdersRoute,
-  AppProfileRoute: AppProfileRoute,
+const SpaceSlugAppRouteChildren: SpaceSlugAppRouteChildren = {
+  SpaceSlugAppApprovalsRoute: SpaceSlugAppApprovalsRoute,
+  SpaceSlugAppCategoriesRoute: SpaceSlugAppCategoriesRoute,
+  SpaceSlugAppOrdersRoute: SpaceSlugAppOrdersRoute,
+  SpaceSlugAppProfileRoute: SpaceSlugAppProfileRoute,
+  SpaceSlugAppIndexRoute: SpaceSlugAppIndexRoute,
 }
 
-const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+const SpaceSlugAppRouteWithChildren = SpaceSlugAppRoute._addFileChildren(
+  SpaceSlugAppRouteChildren,
+)
+
+interface SpaceSlugRouteChildren {
+  SpaceSlugAppRoute: typeof SpaceSlugAppRouteWithChildren
+  SpaceSlugCartRoute: typeof SpaceSlugCartRoute
+  SpaceSlugOrderCompletedOrderIdRoute: typeof SpaceSlugOrderCompletedOrderIdRoute
+  SpaceSlugProductsProductIdRoute: typeof SpaceSlugProductsProductIdRoute
+}
+
+const SpaceSlugRouteChildren: SpaceSlugRouteChildren = {
+  SpaceSlugAppRoute: SpaceSlugAppRouteWithChildren,
+  SpaceSlugCartRoute: SpaceSlugCartRoute,
+  SpaceSlugOrderCompletedOrderIdRoute: SpaceSlugOrderCompletedOrderIdRoute,
+  SpaceSlugProductsProductIdRoute: SpaceSlugProductsProductIdRoute,
+}
+
+const SpaceSlugRouteWithChildren = SpaceSlugRoute._addFileChildren(
+  SpaceSlugRouteChildren,
+)
 
 interface AdminCategoriesCategoryIdRouteChildren {
   AdminCategoriesCategoryIdDeleteRoute: typeof AdminCategoriesCategoryIdDeleteRoute
@@ -546,11 +603,9 @@ const AdminRouteChildren: AdminRouteChildren = {
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
-  AppRoute: AppRouteWithChildren,
+  IndexRoute: IndexRoute,
+  SpaceSlugRoute: SpaceSlugRouteWithChildren,
   AdminRoute: AdminRouteWithChildren,
-  CartRoute: CartRoute,
-  OrderCompletedOrderIdRoute: OrderCompletedOrderIdRoute,
-  ProductsProductIdRoute: ProductsProductIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

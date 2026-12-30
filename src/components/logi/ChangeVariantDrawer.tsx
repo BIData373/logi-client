@@ -13,6 +13,7 @@ import {
 } from "#/components/ui/drawer"
 import { Spinner } from "#/components/ui/spinner"
 import useCart from "#/hooks/useCart"
+import { useAppSpace } from "#/hooks/useSpace"
 
 interface ChangeVariantDrawerProps {
 	cartItem: CartItemDto
@@ -28,11 +29,12 @@ export function ChangeVariantDrawer({
 	const { changeCartItemVariant, isUpdating, updateError, resetUpdateError } =
 		useCart()
 	const [selectedId, setSelectedId] = useState<number>()
+	const space = useAppSpace()
 
-	const { data: product, isLoading } = useGetProductById(
+	const { data: product, isError } = useGetProductById(
 		{ id: cartItem.variant.product.id },
-		undefined,
-		{ query: { enabled: open } },
+		{ spaceId: space.id },
+		{ query: { enabled: open, retry: false } },
 	)
 
 	function handleOpenChange(nextOpen: boolean) {
@@ -54,23 +56,33 @@ export function ChangeVariantDrawer({
 		handleOpenChange(false)
 	}
 
+	function renderContent() {
+		if (isError) {
+			return (
+				<p className="text-sm text-muted-foreground">
+					המוצר לא נמצא במלאי של הסביבה
+				</p>
+			)
+		}
+		if (!product) {
+			return <Spinner />
+		}
+		return (
+			<VariantSelector
+				variants={product.variants}
+				selectedId={selectedId ?? cartItem.variant.id}
+				onSelect={setSelectedId}
+			/>
+		)
+	}
+
 	return (
 		<Drawer open={open} onOpenChange={handleOpenChange} showSwipeHandle>
 			<DrawerContent>
 				<DrawerHeader>
 					<DrawerTitle>החלף דגם</DrawerTitle>
 				</DrawerHeader>
-				<div className="flex justify-center p-4">
-					{isLoading || !product ? (
-						<Spinner />
-					) : (
-						<VariantSelector
-							variants={product.variants}
-							selectedId={selectedId ?? cartItem.variant.id}
-							onSelect={setSelectedId}
-						/>
-					)}
-				</div>
+				<div className="flex justify-center p-4">{renderContent()}</div>
 				{updateError && (
 					<p className="px-4 text-center text-destructive text-sm">
 						שגיאה בהחלפת הדגם, נסה שוב

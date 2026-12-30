@@ -5,6 +5,7 @@ interface OrderSummaryBarProps {
 	count: number
 	countLabel?: string
 	onAction(): void
+	disabled?: boolean
 	className?: string
 }
 
@@ -12,6 +13,7 @@ export function OrderSummaryBar({
 	count,
 	countLabel = "כמות מוצרים",
 	onAction,
+	disabled,
 	className,
 }: OrderSummaryBarProps) {
 	return (
@@ -24,7 +26,12 @@ export function OrderSummaryBar({
 					{count}
 				</strong>
 			</div>
-			<Button size="lg" className="flex-1" onClick={onAction}>
+			<Button
+				size="lg"
+				className="flex-1"
+				disabled={disabled}
+				onClick={onAction}
+			>
 				בצע הזמנה
 			</Button>
 		</CheckoutBar>

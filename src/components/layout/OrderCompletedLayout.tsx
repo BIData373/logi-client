@@ -2,6 +2,7 @@ import { useNavigate, useParams } from "@tanstack/react-router"
 import { CheckCircle2, Clock, Ticket, User } from "lucide-react"
 import { useGetOrderById } from "#/api"
 import { Separator } from "#/components/ui/separator"
+import { useAppSpace } from "#/hooks/useSpace"
 import { ORDER_PROGRESS_LABELS } from "#/utils/order-status"
 import { InfoRow } from "../logi/InfoRow"
 import { OrderLineItem } from "../logi/OrderLineItem"
@@ -10,13 +11,17 @@ import { Card, CardTitle } from "../ui/card"
 
 export default function OrderCompletedLayout() {
 	const navigate = useNavigate()
+	const { urlName: spaceSlug } = useAppSpace()
 
-	const { orderId } = useParams({ from: "/order-completed/$orderId" })
+	const { orderId } = useParams({
+		from: "/$spaceSlug/order-completed/$orderId",
+	})
 	const { data: order, isLoading } = useGetOrderById({ id: orderId })
 
 	function handleGoHome() {
 		navigate({
-			to: "/",
+			to: "/$spaceSlug",
+			params: { spaceSlug },
 		})
 	}
 
