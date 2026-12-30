@@ -49,7 +49,6 @@ export function AdminOrderItem({
 							STATUS_COLORS[item.status.color].badgeClass,
 						)}
 					>
-						{/* a deleted status is no longer among the options */}
 						<SelectValue>{item.status.label}</SelectValue>
 					</SelectTrigger>
 					<SelectContent alignItemWithTrigger={false}>
