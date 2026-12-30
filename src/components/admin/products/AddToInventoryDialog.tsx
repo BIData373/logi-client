@@ -41,9 +41,11 @@ export function AddToInventoryDialog({
 		variantIds,
 		isLoading: isInventoryLoading,
 		isPending,
-		error,
+		loadError,
+		updateError,
 		addVariant,
 	} = useSpaceInventory(space)
+	const error = loadError ?? updateError
 	const [variantId, setVariantId] = useState<number | null>(null)
 
 	const variants = productWithVariants?.variants ?? []

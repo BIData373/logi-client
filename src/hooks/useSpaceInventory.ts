@@ -62,11 +62,8 @@ export function useSpaceInventory(space: SpaceDto) {
 		variantIds,
 		isLoading: isSpaceLoading || isInventoryLoading,
 		isPending: updateInventory.isPending,
-		error:
-			spaceError ??
-			missingInventoryError ??
-			inventoryError ??
-			updateInventory.error,
+		loadError: spaceError ?? missingInventoryError ?? inventoryError,
+		updateError: updateInventory.error,
 		addVariant: (variantId: number, onSuccess: () => void) =>
 			setVariants([...variantIds, variantId], onSuccess),
 		removeVariant: (variantId: number) =>
