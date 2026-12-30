@@ -3,23 +3,19 @@ import type { VariantDto } from "#/api/model"
 import { Button } from "../../ui/button"
 import { TableCell, TableRow } from "../../ui/table"
 
-export interface InventoryItem {
-	variant: VariantDto
-	productName: string
-	imageUrl?: string
-}
-
 interface InventoryRowProps {
-	item: InventoryItem
+	variant: VariantDto
 	disabled: boolean
 	onRemove(variantId: number): void
 }
 
 export function InventoryRow({
-	item: { variant, productName, imageUrl },
+	variant,
 	disabled,
 	onRemove,
 }: InventoryRowProps) {
+	const imageUrl = variant.product.images[0]?.url
+
 	return (
 		<TableRow>
 			<TableCell>
@@ -29,7 +25,7 @@ export function InventoryRow({
 					)}
 				</span>
 			</TableCell>
-			<TableCell className="font-medium">{productName || "…"}</TableCell>
+			<TableCell className="font-medium">{variant.product.name}</TableCell>
 			<TableCell>{variant.name}</TableCell>
 			<TableCell className="max-w-md truncate text-muted-foreground">
 				{variant.description}

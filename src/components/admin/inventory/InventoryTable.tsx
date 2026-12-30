@@ -1,3 +1,4 @@
+import type { VariantDto } from "#/api/model"
 import {
 	Table,
 	TableBody,
@@ -5,16 +6,16 @@ import {
 	TableHeader,
 	TableRow,
 } from "../../ui/table"
-import { type InventoryItem, InventoryRow } from "./InventoryRow"
+import { InventoryRow } from "./InventoryRow"
 
 interface InventoryTableProps {
-	items: InventoryItem[]
+	variants: VariantDto[]
 	disabled: boolean
 	onRemove(variantId: number): void
 }
 
 export function InventoryTable({
-	items,
+	variants,
 	disabled,
 	onRemove,
 }: InventoryTableProps) {
@@ -32,10 +33,10 @@ export function InventoryTable({
 					</TableRow>
 				</TableHeader>
 				<TableBody>
-					{items.map((item) => (
+					{variants.map((variant) => (
 						<InventoryRow
-							key={item.variant.id}
-							item={item}
+							key={variant.id}
+							variant={variant}
 							disabled={disabled}
 							onRemove={onRemove}
 						/>
