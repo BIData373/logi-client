@@ -23,28 +23,30 @@ export default function OrderLayout() {
 		return <NotFoundLayout />
 	}
 
+	function renderContent() {
+		if (!order) {
+			return (
+				<div className="flex justify-center p-12">
+					<Spinner className="size-6" />
+				</div>
+			)
+		}
+		return order.orderItems.map((item) => (
+			<Card key={item.id} className="shrink-0">
+				<div className="p-2">
+					<OrderLineItem variant={item.variant} quantity={item.quantity} />
+				</div>
+				<Separator />
+				<Timeline item={item} className="p-4" />
+			</Card>
+		))
+	}
+
 	return (
 		<div className="flex h-screen flex-col">
 			<Header variant="back" title={`הזמנה ${orderId}`} />
 			<main className="flex flex-1 flex-col gap-3 overflow-y-auto p-4">
-				{!order ? (
-					<div className="flex justify-center p-12">
-						<Spinner className="size-6" />
-					</div>
-				) : (
-					order.orderItems.map((item) => (
-						<Card key={item.id} className="shrink-0">
-							<div className="p-2">
-								<OrderLineItem
-									variant={item.variant}
-									quantity={item.quantity}
-								/>
-							</div>
-							<Separator />
-							<Timeline item={item} className="p-4" />
-						</Card>
-					))
-				)}
+				{renderContent()}
 			</main>
 		</div>
 	)

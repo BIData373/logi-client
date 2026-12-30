@@ -1,7 +1,7 @@
 import { cn } from "cn"
 import { type OrderItemDto, OrderProgress } from "#/api/model"
 import { formatDate } from "#/utils/date-utils"
-import { STATUS_BAR_CLASSES } from "#/utils/order-status"
+import { STATUS_COLORS } from "#/utils/order-status"
 
 interface TimelineProps {
 	item: OrderItemDto
@@ -45,7 +45,7 @@ export function Timeline({ item, className }: TimelineProps) {
 							className={cn(
 								// a status that barely lasted is still visible
 								isEnd ? "w-3 shrink-0" : "min-w-1 basis-0",
-								STATUS_BAR_CLASSES[status.color],
+								STATUS_COLORS[status.color].dotClass,
 							)}
 							style={{ flexGrow: isEnd ? 0 : duration }}
 						/>
@@ -62,7 +62,7 @@ export function Timeline({ item, className }: TimelineProps) {
 						<span
 							className={cn(
 								"size-2.5 shrink-0 rounded-full",
-								STATUS_BAR_CLASSES[status.color],
+								STATUS_COLORS[status.color].dotClass,
 							)}
 						/>
 						<span className="flex-1">{status.label}</span>
