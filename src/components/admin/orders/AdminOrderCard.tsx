@@ -1,4 +1,4 @@
-import type { OrderDto, StatusDto } from "#/api/model"
+import { type OrderDto, OrderProgress, type StatusDto } from "#/api/model"
 import {
 	AccordionContent,
 	AccordionItem,
@@ -9,6 +9,7 @@ import { formatDate } from "#/utils/date-utils"
 import { ORDER_PROGRESS_LABELS } from "#/utils/order-status"
 import { Card } from "../../ui/card"
 import { AdminOrderItem } from "./AdminOrderItem"
+import { EstimatedDatePicker } from "./EstimatedDatePicker"
 
 interface AdminOrderCardProps {
 	order: OrderDto
@@ -40,6 +41,16 @@ export function AdminOrderCard({
 					</Badge>
 				</AccordionTrigger>
 				<AccordionContent className="border-t border-border pb-0">
+					{order.status === OrderProgress.in_progress && (
+						<div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3">
+							<span className="font-medium">תאריך ניפוק משוער</span>
+							<EstimatedDatePicker
+								orderId={order.id}
+								// the server sends null until one is chosen
+								value={order.estimatedDate ?? undefined}
+							/>
+						</div>
+					)}
 					<ul>
 						{order.orderItems.map((item) => (
 							<AdminOrderItem
