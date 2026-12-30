@@ -1,54 +1,43 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-import type { UserDto } from "#/api/model"
+import { useQueryClient } from "@tanstack/react-query"
 import {
-	deletePermission,
-	getAllUsers,
-	getGetAllUsersQueryKey,
 	getListPermissionsQueryKey,
-	listPermissions,
-	type PermissionType,
-	upsertPermission,
-} from "#/mocks/permissions"
+	useDeletePermission,
+	useListPermissions,
+	useUpsertPermission,
+} from "#/api"
+import type { PermissionType, UserDto } from "#/api/model"
 
-// Backed by an in-memory mock until the server implements permissions.
-// To go live, replace the `#/mocks/permissions` imports with the orval
-// generated endpoints/hooks; the returned shape can stay the same.
-export function usePermissions(workspaceId: number) {
+export function usePermissions(spaceId: number) {
 	const queryClient = useQueryClient()
-	const queryKey = getListPermissionsQueryKey({ workspaceId })
+	const params = { spaceId }
 
 	const {
 		data: permissions = [],
 		isLoading,
 		error,
-	} = useQuery({
-		queryKey,
-		queryFn: () => listPermissions({ workspaceId }),
-	})
+	} = useListPermissions(params)
 
-	function invalidate() {
-		return queryClient.invalidateQueries({ queryKey })
+	const mutationOptions = {
+		mutation: {
+			onSuccess() {
+				return queryClient.invalidateQueries({
+					queryKey: getListPermissionsQueryKey(params),
+				})
+			},
+		},
 	}
-
-	const upsertMutation = useMutation({
-		mutationFn: upsertPermission,
-		onSuccess: invalidate,
-	})
-
-	const deleteMutation = useMutation({
-		mutationFn: deletePermission,
-		onSuccess: invalidate,
-	})
+	const upsertMutation = useUpsertPermission(mutationOptions)
+	const deleteMutation = useDeletePermission(mutationOptions)
 
 	function grantPermission(user: UserDto, type: PermissionType) {
 		upsertMutation.mutate({
-			data: { username: user.username, workspaceId, type },
+			data: { username: user.username, spaceId, type },
 		})
 	}
 
 	function revokePermission(user: UserDto) {
 		deleteMutation.mutate({
-			params: { username: user.username, workspaceId },
+			params: { username: user.username, spaceId },
 		})
 	}
 
@@ -60,11 +49,4 @@ export function usePermissions(workspaceId: number) {
 		grantPermission,
 		revokePermission,
 	}
-}
-
-export function useAllUsers() {
-	return useQuery({
-		queryKey: getGetAllUsersQueryKey(),
-		queryFn: getAllUsers,
-	})
 }

@@ -1,8 +1,7 @@
 import { UserPlus } from "lucide-react"
 import { useState } from "react"
-import type { UserDto } from "#/api/model"
-import { useAllUsers } from "#/hooks/usePermissions"
-import { type PermissionDto, PermissionType } from "#/mocks/permissions"
+import { useGetAllUsers } from "#/api"
+import { type PermissionDto, PermissionType, type UserDto } from "#/api/model"
 import { Button } from "../../ui/button"
 import {
 	Combobox,
@@ -16,7 +15,7 @@ import { PermissionSelect } from "./PermissionSelect"
 
 interface AddPermissionBarProps {
 	permissions: PermissionDto[]
-	currentUsername: string
+	currentUsername?: string
 	disabled?: boolean
 	onSubmit(user: UserDto, type: PermissionType): void
 }
@@ -56,7 +55,7 @@ export function AddPermissionBar({
 		handleUserChange(null)
 	}
 
-	const { data: users = [] } = useAllUsers()
+	const { data: users = [] } = useGetAllUsers()
 	const [selectedUser, setSelectedUser] = useState<UserDto | null>(null)
 	const [type, setType] = useState<PermissionType>(PermissionType.MEMBER)
 	const existing = findPermission(selectedUser)
