@@ -1,25 +1,9 @@
-import { useQueryClient } from "@tanstack/react-query"
-import {
-	getListMyOrdersQueryKey,
-	getListPendingApprovalsQueryKey,
-	getListSpaceOrdersQueryKey,
-	useApproveOrderItem,
-	useRejectOrderItem,
-} from "#/api"
+import { useApproveOrderItem, useRejectOrderItem } from "#/api"
+import { useInvalidateOrders } from "#/hooks/useInvalidateOrders"
 
 export function useOrderApproval() {
-	const queryClient = useQueryClient()
-	const mutation = {
-		onSuccess() {
-			return Promise.all(
-				[
-					getListPendingApprovalsQueryKey(),
-					getListMyOrdersQueryKey(),
-					getListSpaceOrdersQueryKey(),
-				].map((queryKey) => queryClient.invalidateQueries({ queryKey })),
-			)
-		},
-	}
+	const invalidateOrders = useInvalidateOrders()
+	const mutation = { onSuccess: invalidateOrders }
 
 	const approve = useApproveOrderItem({ mutation })
 	const reject = useRejectOrderItem({ mutation })
