@@ -22,6 +22,7 @@ import { Route as SpaceSlugAppProfileRouteImport } from './routes/$spaceSlug/_ap
 import { Route as SpaceSlugOrderCompletedOrderIdRouteImport } from './routes/$spaceSlug/order-completed/$orderId'
 import { Route as SpaceSlugProductsProductIdRouteImport } from './routes/$spaceSlug/products/$productId'
 import { Route as AdminSpaceSlugCategoriesRouteImport } from './routes/admin/$spaceSlug/categories'
+import { Route as AdminSpaceSlugInventoryRouteImport } from './routes/admin/$spaceSlug/inventory'
 import { Route as AdminSpaceSlugPermissionsRouteImport } from './routes/admin/$spaceSlug/permissions'
 import { Route as AdminSpaceSlugProductsRouteImport } from './routes/admin/$spaceSlug/products'
 import { Route as AdminSpaceSlugCategoriesCategoryIdRouteImport } from './routes/admin/$spaceSlug/categories/$categoryId'
@@ -31,6 +32,7 @@ import { Route as AdminSpaceSlugProductsNewRouteImport } from './routes/admin/$s
 import { Route as AdminSpaceSlugCategoriesCategoryIdIndexRouteImport } from './routes/admin/$spaceSlug/categories/$categoryId/index'
 import { Route as AdminSpaceSlugCategoriesCategoryIdDeleteRouteImport } from './routes/admin/$spaceSlug/categories/$categoryId/delete'
 import { Route as AdminSpaceSlugProductsProductIdIndexRouteImport } from './routes/admin/$spaceSlug/products/$productId/index'
+import { Route as AdminSpaceSlugProductsProductIdAddToInventoryRouteImport } from './routes/admin/$spaceSlug/products/$productId/add-to-inventory'
 import { Route as AdminSpaceSlugProductsProductIdDeleteRouteImport } from './routes/admin/$spaceSlug/products/$productId/delete'
 
 const IndexRoute = IndexRouteImport.update({
@@ -100,6 +102,11 @@ const AdminSpaceSlugCategoriesRoute =
     path: '/categories',
     getParentRoute: () => AdminSpaceSlugRoute,
   } as any)
+const AdminSpaceSlugInventoryRoute = AdminSpaceSlugInventoryRouteImport.update({
+  id: '/inventory',
+  path: '/inventory',
+  getParentRoute: () => AdminSpaceSlugRoute,
+} as any)
 const AdminSpaceSlugPermissionsRoute =
   AdminSpaceSlugPermissionsRouteImport.update({
     id: '/permissions',
@@ -153,6 +160,12 @@ const AdminSpaceSlugProductsProductIdIndexRoute =
     path: '/',
     getParentRoute: () => AdminSpaceSlugProductsProductIdRoute,
   } as any)
+const AdminSpaceSlugProductsProductIdAddToInventoryRoute =
+  AdminSpaceSlugProductsProductIdAddToInventoryRouteImport.update({
+    id: '/add-to-inventory',
+    path: '/add-to-inventory',
+    getParentRoute: () => AdminSpaceSlugProductsProductIdRoute,
+  } as any)
 const AdminSpaceSlugProductsProductIdDeleteRoute =
   AdminSpaceSlugProductsProductIdDeleteRouteImport.update({
     id: '/delete',
@@ -172,6 +185,7 @@ export interface FileRoutesByFullPath {
   '/$spaceSlug/order-completed/$orderId': typeof SpaceSlugOrderCompletedOrderIdRoute
   '/$spaceSlug/products/$productId': typeof SpaceSlugProductsProductIdRoute
   '/admin/$spaceSlug/categories': typeof AdminSpaceSlugCategoriesRouteWithChildren
+  '/admin/$spaceSlug/inventory': typeof AdminSpaceSlugInventoryRoute
   '/admin/$spaceSlug/permissions': typeof AdminSpaceSlugPermissionsRoute
   '/admin/$spaceSlug/products': typeof AdminSpaceSlugProductsRouteWithChildren
   '/$spaceSlug/': typeof SpaceSlugAppIndexRoute
@@ -180,6 +194,7 @@ export interface FileRoutesByFullPath {
   '/admin/$spaceSlug/products/$productId': typeof AdminSpaceSlugProductsProductIdRouteWithChildren
   '/admin/$spaceSlug/products/new': typeof AdminSpaceSlugProductsNewRoute
   '/admin/$spaceSlug/categories/$categoryId/delete': typeof AdminSpaceSlugCategoriesCategoryIdDeleteRoute
+  '/admin/$spaceSlug/products/$productId/add-to-inventory': typeof AdminSpaceSlugProductsProductIdAddToInventoryRoute
   '/admin/$spaceSlug/products/$productId/delete': typeof AdminSpaceSlugProductsProductIdDeleteRoute
   '/admin/$spaceSlug/categories/$categoryId/': typeof AdminSpaceSlugCategoriesCategoryIdIndexRoute
   '/admin/$spaceSlug/products/$productId/': typeof AdminSpaceSlugProductsProductIdIndexRoute
@@ -196,11 +211,13 @@ export interface FileRoutesByTo {
   '/$spaceSlug/order-completed/$orderId': typeof SpaceSlugOrderCompletedOrderIdRoute
   '/$spaceSlug/products/$productId': typeof SpaceSlugProductsProductIdRoute
   '/admin/$spaceSlug/categories': typeof AdminSpaceSlugCategoriesRouteWithChildren
+  '/admin/$spaceSlug/inventory': typeof AdminSpaceSlugInventoryRoute
   '/admin/$spaceSlug/permissions': typeof AdminSpaceSlugPermissionsRoute
   '/admin/$spaceSlug/products': typeof AdminSpaceSlugProductsRouteWithChildren
   '/admin/$spaceSlug/categories/new': typeof AdminSpaceSlugCategoriesNewRoute
   '/admin/$spaceSlug/products/new': typeof AdminSpaceSlugProductsNewRoute
   '/admin/$spaceSlug/categories/$categoryId/delete': typeof AdminSpaceSlugCategoriesCategoryIdDeleteRoute
+  '/admin/$spaceSlug/products/$productId/add-to-inventory': typeof AdminSpaceSlugProductsProductIdAddToInventoryRoute
   '/admin/$spaceSlug/products/$productId/delete': typeof AdminSpaceSlugProductsProductIdDeleteRoute
   '/admin/$spaceSlug/categories/$categoryId': typeof AdminSpaceSlugCategoriesCategoryIdIndexRoute
   '/admin/$spaceSlug/products/$productId': typeof AdminSpaceSlugProductsProductIdIndexRoute
@@ -219,6 +236,7 @@ export interface FileRoutesById {
   '/$spaceSlug/order-completed/$orderId': typeof SpaceSlugOrderCompletedOrderIdRoute
   '/$spaceSlug/products/$productId': typeof SpaceSlugProductsProductIdRoute
   '/admin/$spaceSlug/categories': typeof AdminSpaceSlugCategoriesRouteWithChildren
+  '/admin/$spaceSlug/inventory': typeof AdminSpaceSlugInventoryRoute
   '/admin/$spaceSlug/permissions': typeof AdminSpaceSlugPermissionsRoute
   '/admin/$spaceSlug/products': typeof AdminSpaceSlugProductsRouteWithChildren
   '/$spaceSlug/_app/': typeof SpaceSlugAppIndexRoute
@@ -227,6 +245,7 @@ export interface FileRoutesById {
   '/admin/$spaceSlug/products/$productId': typeof AdminSpaceSlugProductsProductIdRouteWithChildren
   '/admin/$spaceSlug/products/new': typeof AdminSpaceSlugProductsNewRoute
   '/admin/$spaceSlug/categories/$categoryId/delete': typeof AdminSpaceSlugCategoriesCategoryIdDeleteRoute
+  '/admin/$spaceSlug/products/$productId/add-to-inventory': typeof AdminSpaceSlugProductsProductIdAddToInventoryRoute
   '/admin/$spaceSlug/products/$productId/delete': typeof AdminSpaceSlugProductsProductIdDeleteRoute
   '/admin/$spaceSlug/categories/$categoryId/': typeof AdminSpaceSlugCategoriesCategoryIdIndexRoute
   '/admin/$spaceSlug/products/$productId/': typeof AdminSpaceSlugProductsProductIdIndexRoute
@@ -245,6 +264,7 @@ export interface FileRouteTypes {
     | '/$spaceSlug/order-completed/$orderId'
     | '/$spaceSlug/products/$productId'
     | '/admin/$spaceSlug/categories'
+    | '/admin/$spaceSlug/inventory'
     | '/admin/$spaceSlug/permissions'
     | '/admin/$spaceSlug/products'
     | '/$spaceSlug/'
@@ -253,6 +273,7 @@ export interface FileRouteTypes {
     | '/admin/$spaceSlug/products/$productId'
     | '/admin/$spaceSlug/products/new'
     | '/admin/$spaceSlug/categories/$categoryId/delete'
+    | '/admin/$spaceSlug/products/$productId/add-to-inventory'
     | '/admin/$spaceSlug/products/$productId/delete'
     | '/admin/$spaceSlug/categories/$categoryId/'
     | '/admin/$spaceSlug/products/$productId/'
@@ -269,11 +290,13 @@ export interface FileRouteTypes {
     | '/$spaceSlug/order-completed/$orderId'
     | '/$spaceSlug/products/$productId'
     | '/admin/$spaceSlug/categories'
+    | '/admin/$spaceSlug/inventory'
     | '/admin/$spaceSlug/permissions'
     | '/admin/$spaceSlug/products'
     | '/admin/$spaceSlug/categories/new'
     | '/admin/$spaceSlug/products/new'
     | '/admin/$spaceSlug/categories/$categoryId/delete'
+    | '/admin/$spaceSlug/products/$productId/add-to-inventory'
     | '/admin/$spaceSlug/products/$productId/delete'
     | '/admin/$spaceSlug/categories/$categoryId'
     | '/admin/$spaceSlug/products/$productId'
@@ -291,6 +314,7 @@ export interface FileRouteTypes {
     | '/$spaceSlug/order-completed/$orderId'
     | '/$spaceSlug/products/$productId'
     | '/admin/$spaceSlug/categories'
+    | '/admin/$spaceSlug/inventory'
     | '/admin/$spaceSlug/permissions'
     | '/admin/$spaceSlug/products'
     | '/$spaceSlug/_app/'
@@ -299,6 +323,7 @@ export interface FileRouteTypes {
     | '/admin/$spaceSlug/products/$productId'
     | '/admin/$spaceSlug/products/new'
     | '/admin/$spaceSlug/categories/$categoryId/delete'
+    | '/admin/$spaceSlug/products/$productId/add-to-inventory'
     | '/admin/$spaceSlug/products/$productId/delete'
     | '/admin/$spaceSlug/categories/$categoryId/'
     | '/admin/$spaceSlug/products/$productId/'
@@ -403,6 +428,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminSpaceSlugCategoriesRouteImport
       parentRoute: typeof AdminSpaceSlugRoute
     }
+    '/admin/$spaceSlug/inventory': {
+      id: '/admin/$spaceSlug/inventory'
+      path: '/inventory'
+      fullPath: '/admin/$spaceSlug/inventory'
+      preLoaderRoute: typeof AdminSpaceSlugInventoryRouteImport
+      parentRoute: typeof AdminSpaceSlugRoute
+    }
     '/admin/$spaceSlug/permissions': {
       id: '/admin/$spaceSlug/permissions'
       path: '/permissions'
@@ -464,6 +496,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/admin/$spaceSlug/products/$productId/'
       preLoaderRoute: typeof AdminSpaceSlugProductsProductIdIndexRouteImport
+      parentRoute: typeof AdminSpaceSlugProductsProductIdRoute
+    }
+    '/admin/$spaceSlug/products/$productId/add-to-inventory': {
+      id: '/admin/$spaceSlug/products/$productId/add-to-inventory'
+      path: '/add-to-inventory'
+      fullPath: '/admin/$spaceSlug/products/$productId/add-to-inventory'
+      preLoaderRoute: typeof AdminSpaceSlugProductsProductIdAddToInventoryRouteImport
       parentRoute: typeof AdminSpaceSlugProductsProductIdRoute
     }
     '/admin/$spaceSlug/products/$productId/delete': {
@@ -550,12 +589,15 @@ const AdminSpaceSlugCategoriesRouteWithChildren =
   )
 
 interface AdminSpaceSlugProductsProductIdRouteChildren {
+  AdminSpaceSlugProductsProductIdAddToInventoryRoute: typeof AdminSpaceSlugProductsProductIdAddToInventoryRoute
   AdminSpaceSlugProductsProductIdDeleteRoute: typeof AdminSpaceSlugProductsProductIdDeleteRoute
   AdminSpaceSlugProductsProductIdIndexRoute: typeof AdminSpaceSlugProductsProductIdIndexRoute
 }
 
 const AdminSpaceSlugProductsProductIdRouteChildren: AdminSpaceSlugProductsProductIdRouteChildren =
   {
+    AdminSpaceSlugProductsProductIdAddToInventoryRoute:
+      AdminSpaceSlugProductsProductIdAddToInventoryRoute,
     AdminSpaceSlugProductsProductIdDeleteRoute:
       AdminSpaceSlugProductsProductIdDeleteRoute,
     AdminSpaceSlugProductsProductIdIndexRoute:
@@ -586,12 +628,14 @@ const AdminSpaceSlugProductsRouteWithChildren =
 
 interface AdminSpaceSlugRouteChildren {
   AdminSpaceSlugCategoriesRoute: typeof AdminSpaceSlugCategoriesRouteWithChildren
+  AdminSpaceSlugInventoryRoute: typeof AdminSpaceSlugInventoryRoute
   AdminSpaceSlugPermissionsRoute: typeof AdminSpaceSlugPermissionsRoute
   AdminSpaceSlugProductsRoute: typeof AdminSpaceSlugProductsRouteWithChildren
 }
 
 const AdminSpaceSlugRouteChildren: AdminSpaceSlugRouteChildren = {
   AdminSpaceSlugCategoriesRoute: AdminSpaceSlugCategoriesRouteWithChildren,
+  AdminSpaceSlugInventoryRoute: AdminSpaceSlugInventoryRoute,
   AdminSpaceSlugPermissionsRoute: AdminSpaceSlugPermissionsRoute,
   AdminSpaceSlugProductsRoute: AdminSpaceSlugProductsRouteWithChildren,
 }

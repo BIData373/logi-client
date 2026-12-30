@@ -1,10 +1,12 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router"
 import { useGetAllProducts } from "#/api"
 import { DeleteProductDialog } from "#/components/admin/products/DeleteProductDialog"
+import { requireBi } from "#/utils/bi-guard"
 
 export const Route = createFileRoute(
 	"/admin/$spaceSlug/products/$productId/delete",
 )({
+	beforeLoad: requireBi,
 	component: DeleteProduct,
 })
 
